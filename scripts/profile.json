@@ -1,0 +1,162 @@
+{
+  "notes": "Qwen4-35B-A3B NVFP4A16 (primitive-ai, revision 038c3e15) with RadixArk's DFlash2 drafter on vLLM (vllm/vllm-openai:qwen4, index digest 63a160da, plus the overlays in docker/), tensor parallel 2 on two RTX 5090s, on port 18022 (scripts/serve.sh). Target: many coding agents at once: 32K-token contexts at 4 to 16 streams, deep context, vision, tools and reasoning history. reasoning_history all: the N13 check on the first boot (2026-12-05) found the prior reasoning_content rendered on every assistant turn, earlier user turns included (prompt token IDs, canary matched), although the model's encoder drops it before the last user turn unless preserve_thinking is set; the served renderer is what clients get, and it keeps prompts append-only for the prefix cache. efforts: low, high and xhigh, each of which the gate checks changes the rendered prompt. Host memory is watched because vLLM keeps the checkpoint's FP8 n-gram embedding table in pinned host memory. cliff.decode_tokens 128: a default-length decode stream could end before a 33K-token cold prefill did. bench.length_field min_tokens forces fixed-length answers. bench.shapes: code and prose at 1 stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K); the 32K shapes answer 2,048 tokens. bench.verdict.boot_floors are provisional: borrowed from another engine's calibration on the same host and checked against an A/A pair of boots of this model; the c16 floors copy c8's. env: the inputs serve-kit preflight reads in place of the launcher's environment and its docker image inspect calls: the measured r7 image ID and version label, and example paths for the cache, checkpoint and drafter. bench.determinism_advisory: GDN has no batch-invariant mode, so the determinism check is advisory.",
+  "model": "qwen4-35b-a3b",
+  "vision": true,
+  "context_window": 245760,
+  "context_margin": 16384,
+  "concurrency": 16,
+  "server_port": 18022,
+  "tool_parser": "qwen4",
+  "reasoning_parser": "qwen4",
+  "reasoning_history": "all",
+  "interconnect": "pcie",
+  "telemetry": {
+    "metrics_model": "qwen4-35b-a3b",
+    "nvidia_smi": true,
+    "host_memory": true,
+    "min_host_available_mib": 4096,
+    "xid_check": true
+  },
+  "bench": {
+    "floor_requests_c1": 12,
+    "floor_requests": 40,
+    "code_gen_tokens": 2048,
+    "ceiling_rounds": 1,
+    "concurrency": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "length_field": "min_tokens",
+    "determinism_advisory": "vLLM's Gated DeltaNet attention has no batch-invariant mode (VLLM_BATCH_INVARIANT=1 refuses to boot: 'batch_invariant mode is not supported for GDN_ATTN'), so identical greedy requests fork at near-tie tokens with the batch shape; two boots of one Qwen4 recipe diverge on 5 of 6 identity prompts at tokens 12-99.",
+    "continuous_usage": true,
+    "shapes": [
+      {
+        "id": "code@c1",
+        "concurrency": 1,
+        "context_tokens": 2000,
+        "content": "code",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "prose@c1",
+        "concurrency": 1,
+        "context_tokens": 2000,
+        "content": "prose",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "code@c4-32k",
+        "concurrency": 4,
+        "context_tokens": 32000,
+        "content": "code",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        },
+        "answer_tokens": 2048
+      },
+      {
+        "id": "code@c8-32k",
+        "concurrency": 8,
+        "context_tokens": 32000,
+        "content": "code",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        },
+        "answer_tokens": 2048
+      },
+      {
+        "id": "prose@c8",
+        "concurrency": 8,
+        "context_tokens": 2000,
+        "content": "prose",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "code@c16-32k",
+        "concurrency": 16,
+        "context_tokens": 32000,
+        "content": "code",
+        "answer_tokens": 2048,
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "prose@c16",
+        "concurrency": 16,
+        "context_tokens": 2000,
+        "content": "prose",
+        "passes": 4,
+        "request": {
+          "temperature": 0
+        }
+      }
+    ],
+    "verdict": {
+      "guard": true,
+      "boot_floors": {
+        "code@c1": {
+          "sd": 0.005,
+          "boots": 56
+        },
+        "prose@c1": {
+          "sd": 0.005,
+          "boots": 56
+        },
+        "code@c4-32k": {
+          "sd": 0.0057,
+          "boots": 48
+        },
+        "code@c8-32k": {
+          "sd": 0.0049,
+          "boots": 4
+        },
+        "prose@c8": {
+          "sd": 0.0049,
+          "boots": 4
+        },
+        "code@c16-32k": {
+          "sd": 0.0049,
+          "boots": 4
+        },
+        "prose@c16": {
+          "sd": 0.0049,
+          "boots": 4
+        }
+      }
+    }
+  },
+  "day0_accept": {
+    "day0-allreduce": "serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On the measurement host's Inkling-2-Mini day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL; whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption."
+  },
+  "efforts": [
+    "low",
+    "high",
+    "xhigh"
+  ],
+  "cliff": {
+    "decode_tokens": 128,
+    "prefill_contention_min": 0.08
+  },
+  "env": {
+    "QWEN4_IMAGE": "sha256:32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad",
+    "QWEN4_IMAGE_VERSION": "r7",
+    "CACHE_ROOT": "/var/cache/qwen4-35b-a3b",
+    "MODEL_DIR": "/models/Qwen4-35B-A3B-NVFP4A16",
+    "DRAFT_DIR": "/models/Qwen4-35B-A3B-Dflash2"
+  }
+}

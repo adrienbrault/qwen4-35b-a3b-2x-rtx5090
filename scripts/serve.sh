@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Starts the served recipe: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor parallel 2
+# on two RTX 5090s, image r7 built from docker/. Each setting carries the reason it is on. This machine's paths come
+# from the environment (scripts/host.env.example lists them; copy it to scripts/host.env and `. scripts/host.env`):
+#   MODEL_DIR    the checkpoint (scripts/fetch.sh), mounted read-only
+#   DRAFT_DIR    the DFlash2 drafter (scripts/fetch-dflash2.sh), mounted read-only
+#   CACHE_ROOT   compile and kernel caches, one directory per image ID below it
+#   QWEN4_IMAGE  the image ID (sha256:...); default: the ID of the tag docker/README.md builds
+# The server listens on 127.0.0.1:18022, the port of the archived measurements.
+# With serve-kit, check the launcher before every boot:
+#   serve-kit preflight --launcher scripts/serve.sh --profile scripts/profile.json --strict
+# Left out on purpose: --enforce-eager (no CUDA graphs) and a CUDA graph capture size below --max-num-seqs (mixed
+# steps would run uncaptured).
+set -euo pipefail
+
+NAME=qwen4-35b-a3b
+PORT=18022
+# The recipe image, resolved to its image ID: the cache below is keyed by the ID, and a tag can move under a measured
+# recipe. QWEN4_IMAGE overrides it; serve-kit preflight reads it from the profile's env, since it does not run the $(...).
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r7)}
+[[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2; exit 1; }
+IMAGE_SHA256=${IMAGE#sha256:}
+# One cache per image: a compile cache shared across images can load a stale ahead-of-time artifact.
+CACHE_ROOT=${CACHE_ROOT:-$HOME/.cache/qwen4-35b-a3b}
+CACHE_DIR=$CACHE_ROOT/vllm-$IMAGE_SHA256
+# The checkpoint, mounted read-only.
+MODEL_DIR=${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16}
+# RadixArk's DFlash2 drafter for this model (revision cb9d9b21, scripts/fetch-dflash2.sh), mounted read-only at
+# /qwen4-dflash2: vLLM picks the DFlash2 speculator only when the drafter path it is given contains "dflash".
+DRAFT_DIR=${DRAFT_DIR:-$HOME/models/Qwen4-35B-A3B-Dflash2}
+mkdir -p "$CACHE_DIR"
+# Round 6 (image r6 and later): the drafter's top-16 candidate pass reads an nvfp4 copy of the shared lm_head
+# (draft_lm_head_quantization; the target still verifies with its own BF16 head, so the output stays the target's) and
+# each TP rank samples half the requests from vocabulary shards instead of both ranks all-gathering every verify logit
+# (--enable-batch-sharded-sampling; exact). Together they trade a little KV pool for shorter steps. Both need r6's
+# overlays, so they follow the image's version label: an r5 or r4 image (a rollback) boots without them.
+# QWEN4_IMAGE_VERSION overrides the label, for serve-kit preflight (profile env), as QWEN4_IMAGE does the image.
+# Round 7 (image r7) needs no flag here. Two changes are on through the image's ENV, both exact:
+# - candidate-exchange sampling (FLAN_CAND_SAMPLE=1) replaces the sharded sampler's all-to-all;
+# - the drafter runs K + 1 query rows when it drafts K < 7 (FLAN_DFLASH_QROWS=1).
+# To turn one off, add -e FLAN_CAND_SAMPLE=0 or -e FLAN_DFLASH_QROWS= to the docker args. FLAN_CAND_SAMPLE_TOPP=0 makes
+# top-p requests take the sharded sampler.
+DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]]}'
+R6_FLAGS=()
+VERSION=${QWEN4_IMAGE_VERSION:-$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$IMAGE")}
+if [[ $VERSION =~ ^r([6-9]|[1-9][0-9])$ ]]; then
+  DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]],"draft_lm_head_quantization":"nvfp4"}'
+  R6_FLAGS=(--enable-batch-sharded-sampling)
+fi
+
+DOCKER=(
+  -d --name "$NAME"
+  # The GPUs the tensor-parallel size uses.
+  --gpus 2
+  # PyTorch passes tensors between the engine's processes through shared memory.
+  --ipc host
+  # Loopback only: the server has no API key, so expose it through an authenticating gateway.
+  -p "127.0.0.1:$PORT:$PORT"
+  # Compiled graphs and JIT-built kernels (torch.compile, Inductor, FlashInfer) persist across boots of this image.
+  -v "$CACHE_DIR:/root/.cache"
+  # Triton defaults to ~/.triton, outside the mounted cache: every boot would recompile its kernels.
+  -e TRITON_CACHE_DIR=/root/.cache/triton
+  # Qwen4 recipe (recipes.vllm.ai): the Rust frontend; on the measurement host's Inkling-2-Mini vLLM recipe it gave the
+  # same token IDs and a lower time to first token.
+  -e VLLM_USE_RUST_FRONTEND=1
+  # TP all-reduce over FlashInfer's PCIe IPC kernel: RTX 5090s have no NVLink, and on the Inkling-2-Mini day-0 image
+  # vLLM's custom all-reduce had no sm_120 code and this kernel beat NCCL.
+  -e VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1
+  # The first boot of a new image compiles every kernel into its fresh cache (CuTeDSL, torch.compile, the DFlash2
+  # graphs) and outlasts the engine's default 600 s startup budget (seen on the r4 image's first boot, 2026-12-06).
+  -e VLLM_ENGINE_READY_TIMEOUT_S=1800
+  -v "$MODEL_DIR:/model:ro"
+  # The DFlash2 drafter. The image carries the overlays it needs (Qwen4's aux hidden states, the dflash method, the
+  # widened QSA key ring) and the SM120 decode-GEMM tables; see docker/README.md.
+  -v "$DRAFT_DIR:/qwen4-dflash2:ro"
+)
+VLLM=(
+  /model
+  --served-model-name qwen4-35b-a3b
+  # The checkpoint ships Qwen4's tokenizer/processor code (tokenization_qwen4.py, processing_qwen4.py); the recipe sets it.
+  --trust-remote-code
+  --port "$PORT"
+  --max-model-len 262144
+  # The agents served at once; the profile measures up to 16 concurrent streams.
+  --max-num-seqs 16
+  --tensor-parallel-size 2
+  # 8-bit KV cache: about twice the context and agents in the same memory.
+  --kv-cache-dtype fp8
+  # The sparse-attention indexer's own cache, 8-bit as in Qwen's recipe.
+  --attention-config.indexer_kv_dtype fp8
+  # Qwen's recipe setting, kept from the starter: the checkpoint's MTP layer drafting 3 tokens per step. The DFlash2
+  # --speculative-config below replaces it: vLLM keeps the last value and logs "Found duplicate keys
+  # --speculative-config".
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+  # See VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC above.
+  --disable-custom-all-reduce
+  # Agents resend their whole history: a cached prefix skips its prefill.
+  --enable-prefix-caching
+  # usage.prompt_tokens_details.cached_tokens shows clients (and serve-kit) the prefix cache at work.
+  --enable-prompt-tokens-details
+  # The next step is scheduled while the GPU runs this one: no idle gap between steps.
+  --async-scheduling
+  # A long prompt prefills in chunks between decode steps instead of stalling every stream.
+  --enable-chunked-prefill
+  # Agents resend every screenshot in the history: the cap must exceed the profile's min_images.
+  --limit-mm-per-prompt '{"image":16}'
+  # Reasoning is returned in reasoning_content, apart from the answer.
+  --reasoning-parser qwen4
+  # Tool calls come back structured, and the model decides when to call one.
+  --enable-auto-tool-choice
+  --tool-call-parser qwen4
+  # The DFlash2 drafter proposes 7 tokens per request at 1-4 running requests and 4 at 5-16 (each count captures its
+  # own draft graphs); the target verifies every drafted token, so the output is the target's. Its own KV cache stays
+  # in the drafter's dtype. DFLASH_SPEC and R6_FLAGS: see above.
+  --speculative-config
+  "$DFLASH_SPEC"
+  "${R6_FLAGS[@]}"
+  --max-num-batched-tokens
+  8192
+  # A long prompt prefills in 2,048-token chunks while other requests run, so decoding streams see short gaps, and
+  # in 8,192-token chunks when it is alone.
+  --long-prefill-token-threshold
+  2048
+  --model-loader-extra-config
+  '{"enable_multithread_load":true,"num_threads":8}'
+  # Humming's NVFP4 MoE kernels for the routed experts, in place of the default Marlin kernels.
+  --moe-backend
+  humming
+)
+docker run "${DOCKER[@]}" "$IMAGE" "${VLLM[@]}"
+echo "$NAME: starting on http://127.0.0.1:$PORT (logs: docker logs -f $NAME)" >&2
