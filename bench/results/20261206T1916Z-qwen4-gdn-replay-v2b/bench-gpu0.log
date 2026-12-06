@@ -1,0 +1,3 @@
+GDNREPLAY_VERDICT protocol=pass class=ulp<=55 lazy_16x5_us=28.335 cuda_16x5_us=45.3 lazy_8x5_us=15.458 lazy_4x8_us=15.717 lazy_2x8_us=11.053 materialize_all_us=2.028 range=5-16 bar=pass tiles=2=8/1/2,3=8/1/1,4=8/1/1,5=8/1/1,6=8/1/1,8=8/1/1,10=8/1/1,12=8/1/1,16=8/1/1
+DONE cuda:0 2.14.0+cu132 174s
+gpu0 rc=0

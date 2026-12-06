@@ -4,7 +4,7 @@
 
 Every number in this repository's README and docs comes from a file under [`results/`](results), kept as the measuring tools wrote it. Each directory is named `<UTC timestamp>-<name>`; the timestamp is the earliest UTC time recorded in its files (a receipt's `created_utc`, a log line, a boot ID), or the time the files were archived when they record none. All measurements ran on 2026-12-05 and 2026-12-06 on one machine: two RTX 5090s (32,607 MiB each, stock 575 W and 600 W limits) on PCIe 5 x8/x8, a Ryzen 7 9800X3D and 64 GB of DDR5.
 
-Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. The rest come from the four probes in this directory and from microbenchmarks, described below.
+Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. The rest come from the five probes in this directory and from microbenchmarks, described below.
 
 ## What qualify measures
 
@@ -14,9 +14,31 @@ Most files come from serve-kit, the author's serving-qualification harness, whic
 - **Per-stream decode** is the median over streams of `(n - 1) / (t_last - t_first)`. **Aggregate decode** is the sum of the streams' rates while all of them decode together, measured, never the per-stream rate times the stream count. Time to first token (p50 and p99), engine step time and tokens per step are reported apart.
 - The determinism check sends identical greedy requests and compares their token IDs. Gated DeltaNet has no batch-invariant mode in this vLLM, so the check is advisory for this model (see the README's caveats); serve-kit prints it as a WARN.
 
+### Qualify runs of r7 and r8
+
+Qualify cells move from run to run: tokens per step follow the greedy text, which forks at near-ties with the batch shape and the boot, and some cells also lose time outside decode steps. The r8 qualify boot ran qualify three times; the README quotes the third (`qualify-final`), the first with a passing gate attached (`gate-r8-rerun`, 85/0/0; the first two carry `gate-r8`'s WARN, so serve-kit marks them unpublishable). An r7 repeat on its own boot followed the same evening. Per-stream p50 / aggregate decode (tok/s), then the median engine step (ms):
+
+| Run (UTC) | Image | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 | Prefill (tok/s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [17:27](results/20261206T171703Z-qwen4-r7/qualify.txt) | r7 | 636 / 616 | 435 / 1,685 | 287 / 2,320 | 211 / 3,249 | 207 / 3,182 | 844 | 287 / 4,676 | 23,444 |
+| [20:15](results/20261206T191555Z-qwen4-r8/qualify.txt) | r8 | 530 / 583 | 388 / 1,599 | 308 / 2,419 | 217 / 3,341 | 217 / 3,301 | 737 | 220 / 3,533 | 23,512 |
+| [20:19](results/20261206T191555Z-qwen4-r8/qualify-rerun.txt) | r8 | 573 / 605 | 384 / 1,565 | 299 / 2,404 | 204 / 3,297 | 212 / 3,361 | 880 | 293 / 4,728 | 23,377 |
+| [20:23](results/20261206T191555Z-qwen4-r8/qualify-final.txt) | r8 | 563 / 597 | 402 / 1,616 | 312 / 2,463 | 224 / 3,380 | 219 / 3,363 | 839 | 190 / 3,244 | 23,472 |
+| [20:30](results/20261206T191555Z-qwen4-r8/qualify-r7-repeat.txt) | r7 | 619 / 662 | 390 / 1,630 | 306 / 2,375 | 209 / 3,170 | 208 / 3,131 | 821 | 189 / 3,129 | 23,484 |
+
+| Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r7 17:27 | 5.21 | 7.57 | 8.54 | 12.16 | 12.29 | 5.37 | 11.89 |
+| r8 20:15 | 5.22 | 7.53 | 8.37 | 11.61 | 11.77 | 5.34 | 11.45 |
+| r8 20:19 | 5.23 | 7.52 | 8.36 | 11.50 | 11.75 | 5.36 | 11.45 |
+| r8 20:23 | 5.23 | 7.55 | 8.35 | 11.55 | 11.80 | 5.37 | 11.56 |
+| r7 20:30 | 5.26 | 7.56 | 8.58 | 12.14 | 12.26 | 5.41 | 12.12 |
+
+`ceiling@c16` reads about 4,700 tok/s summed in one run per image and 3,100 to 3,500 in the other three, with its tokens per step (3.38 to 3.46) and step time steady: the low runs lose time outside decode steps. The step times are the steadier signal. At 16 streams r8's steps take 11.45 to 11.61 ms in every run and r7's 11.89 to 12.16; at 8 streams 8.35 to 8.37 against 8.54 to 8.58; at 1 and 4 streams, where replay is off, they are within 0.05 ms of each other.
+
 ## Paired screens
 
-A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The served changes are all exact or lossless, so step time is the signal these screens were run for. Every screen here has two pairs; the verdict rule decides at three, so each verdict reads `MORE` and each shape `pending`. The README quotes the step column only.
+A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The served changes are all exact or lossless, so step time is the signal these screens were run for. Every screen here has two pairs except `r8img` against `r7img`, which has three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the three-pair verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin). The other five read `undecided`. The README quotes the step column only.
 
 ## Directories
 
@@ -26,14 +48,17 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261206T005208Z-qwen4-dflash2-candidate`](results/20261206T005208Z-qwen4-dflash2-candidate) | First DFlash2 boot, the r4 overlays mounted on the unmodified image: qualify (unpublishable, gate WARN 82/0/2), gate report, greedy identity record and its comparison with the MTP candidate, prefill probe. |
 | [`20261206T014641Z-qwen4-r4`](results/20261206T014641Z-qwen4-r4) | Image r4: bake record (image ID and the staged files' SHA-256), gate PASS 84/0/0, qualify, identity, prefill probe. |
 | [`20261206T084745Z-qwen4-r4-profile-boot`](results/20261206T084745Z-qwen4-r4-profile-boot) | vLLM boot log and host memory snapshot of a boot of the r4 recipe (the screens' first control arm, `p74`): KV pool size, the n-gram embedding table's placement (`EngramConfig(cpu_offload=True, ...)`), host RAM. |
-| [`20261206T085640Z-qwen4-screens`](results/20261206T085640Z-qwen4-screens) | Every paired screen behind rounds 5 to 7: `measure` blocks per arm, `verdict` files, and the prefill probe per arm. Arms below. |
+| [`20261206T085640Z-qwen4-screens`](results/20261206T085640Z-qwen4-screens) | Every paired screen behind rounds 5 to 8: `measure` blocks per arm, `verdict` files, and the prefill probe per arm. Arms below. |
 | [`20261206T1009Z-qwen4-hc-midm-bench`](results/20261206T1009Z-qwen4-hc-midm-bench) | Microbenchmarks on one card each. GPU 0: the hyper-connection down-projection + SiLU kernel's split-K partitions at 8 to 80 rows against the image's SM100 table (the r5 table). GPU 1: `docker/generators/midm_gemm_bench.py`, cuBLAS against the CuTe split-K and Triton variants for the 32-, 40- and 80-row verify GEMMs (the r5 and r6 routes). |
 | [`20261206T1055Z-qwen4-window-bench`](results/20261206T1055Z-qwen4-window-bench) | Microbenchmark of the drafter's sliding-window attention: upstream against FlashAttention-2 split-KV over a block table trimmed to the window, per layer, with exactness checks (the r5 schedule). `run1-*` is the first run, whose exactness verdict compared against the wrong copy of the upstream outputs; kept as recorded, the files without the prefix are the corrected run. |
 | [`20261206T113746Z-qwen4-r5`](results/20261206T113746Z-qwen4-r5) | Image r5: bake record, gate PASS 84/0/0, qualify, identity (against r4 as `-vs-base` and against the MTP candidate), the confirmation blocks `confirm-r5-b0`/`-b1` and their verdicts against arms `hgw` and `p74`, prefill probes. |
 | [`20261206T131659Z-qwen4-r6`](results/20261206T131659Z-qwen4-r6) | Image r6: bake record, gate PASS 85/0/0, qualify, identity, prefill probe, and the known-answer probe runs on r5 and r6 (below). |
 | [`20261206T1613Z-qwen4-cand-sample`](results/20261206T1613Z-qwen4-cand-sample) | Candidate-exchange sampling (r7) before baking. `quick/` and `full/`: a two-card microbenchmark (of the same three files as the r7 overlay, by SHA-256) that runs both samplers on the same logits: per-class `[requests, mismatches]` (greedy, top-k, top-p, the top-p residual), 4 × 100,096 sampled draws compared, and the time saved per step. The rest: a verify boot (`FLAN_CAND_SAMPLE=verify`): gate, known-answer probe, sampled probe, prefill probe and the server log's verify counters. |
 | [`20261206T1621Z-qwen4-qrows-check`](results/20261206T1621Z-qwen4-qrows-check) | The drafter's K + 1 query rows (r7) before baking: a check boot that ran the K + 1-row and the 8-row draft side by side and logged how often the drafts were identical; gate, known-answer, sampled and count probes, prefill probe, server log extract. |
-| [`20261206T171703Z-qwen4-r7`](results/20261206T171703Z-qwen4-r7) | Image r7, the served image: bake record; from its qualify boot (20261206T172324Z) the vLLM boot log (`boot-qualify.log`: KV pool, memory per card, the n-gram table's placement) and host memory snapshot (`host-mem-qualify.txt`), gate PASS 85/0/0, qualify, identity, known-answer and sampled probes, prefill probe; and an earlier verify boot of the r7 image (`sampled-verify-c2`/`-c4`/`-c8`, `serverlog-verify.txt`). |
+| [`20261206T171703Z-qwen4-r7`](results/20261206T171703Z-qwen4-r7) | Image r7: bake record; from its qualify boot (20261206T172324Z) the vLLM boot log (`boot-qualify.log`: KV pool, memory per card, the n-gram table's placement) and host memory snapshot (`host-mem-qualify.txt`), gate PASS 85/0/0, qualify, identity, known-answer and sampled probes, prefill probe; and an earlier verify boot of the r7 image (`sampled-verify-c2`/`-c4`/`-c8`, `serverlog-verify.txt`). |
+| [`20261206T1747Z-qwen4-gdn-replay-v2`](results/20261206T1747Z-qwen4-gdn-replay-v2) | Gated DeltaNet state replay (r8) before baking. `bench-gpu0`: the microbenchmark (below) on GPU 0; `bench-gpu1` is the same run on GPU 1, which wrote nothing (repeated in v2b). The rest: a canary boot of the r7 image with the r8 overlay mounted and `FLAN_GDN_REPLAY_CANARY=1` (arm `grc`): gate, known-answer, sampled, count and prefill probes. |
+| [`20261206T191555Z-qwen4-r8`](results/20261206T191555Z-qwen4-r8) | Image r8, the served image: bake record. From its qualify boot (20261206T201056Z): the vLLM boot log, host memory snapshot, two gate runs (`gate-r8`: 84 pass and one WARN; `gate-r8-rerun`: PASS 85/0/0) and three qualify runs (below). Also on the r8 image: identity, the known-answer and prefill probes, and decode-agreement runs with decode logprobs (`decode-agree-r8-lp-*`). From a canary boot of the r8 image (`FLAN_GDN_REPLAY_CANARY=1`, files `*-r8c*`): gate, known-answer, count, sampled, prefill and decode-agreement probes. On the r7 image the same evening: decode-agreement runs without (`decode-agree-r7-run*`) and with decode logprobs (`decode-agree-r7-lp-*`), and a repeat qualify on its own boot (`qualify-r7-repeat`). |
+| [`20261206T1916Z-qwen4-gdn-replay-v2b`](results/20261206T1916Z-qwen4-gdn-replay-v2b) | The same microbenchmark repeated on both cards, with the sizes where replay pays read by tokens per launch. |
 
 ### Screen arms
 
@@ -52,8 +77,11 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | `cand` | r6 + candidate-exchange sampling | `r6img` |
 | `qr` | r6 + the drafter's K + 1 query rows | `r6img` |
 | `s7` | r6 + `cand` + `qr`: the configuration baked as r7 | `r6img`, `cand` |
+| `r7img` | the r7 image | — |
+| `gr` | r7 + Gated DeltaNet state replay at 5 to 16 running requests (the r8 overlay mounted, its switches as the r8 image sets them) | `r7img` |
+| `r8img` | the r8 image | `r7img` |
 
-The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
+The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). `r7img` ran on two boots: the `gr` verdict compares against the blocks of the first boot (20261206T175220Z), kept in [`r7img-20261206T175220Z/`](results/20261206T085640Z-qwen4-screens/r7img-20261206T175220Z) with that boot's prefill probe; the `r7img-b0` to `-b2` files beside the verdicts are the second boot's (20261206T192409Z), which the `r8img` verdict compares against. The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
 
 ## Probes
 
@@ -79,6 +107,8 @@ Repeats serve-kit's three greedy chat known-answer prompts (17 × 23, the capita
 | `known-answer-candv.jsonl` | `--n 4 --concurrency 1,8` | 23/24: one `**Canberra**` at one stream |
 | `known-answer-qrc.jsonl` | `--n 4 --concurrency 1,8` | 24/24 |
 | `known-answer-r7.jsonl` | `--n 6 --concurrency 1,4,8` | 54/54 |
+| `known-answer-grc.jsonl` (v2 directory), `known-answer-r8.jsonl` | `--n 6 --concurrency 1,4,8` | 54/54 each |
+| `known-answer-r8c.jsonl` | `--n 6 --concurrency 1,4,8` | 53/54: one `**Canberra**` at one stream, where replay is off |
 
 ### `sampled_probe.py`
 
@@ -88,11 +118,40 @@ Sends a shuffled mix of sampling classes at once (the checkpoint's default sampl
 | --- | --- | --- |
 | `sampled-probe-candv.jsonl`, `sampled-probe-qrc.jsonl` | defaults: `--rounds 6 --concurrency 16`, 13 classes | 77/78 completed each; the one error is the `min_tokens` class asking for 300 tokens in a request whose `max_tokens` was below that, which the server refuses (HTTP 400). The probe now asks for 150. |
 | `sampled-probe-r7.jsonl` | `--rounds 3 --concurrency 8`, 13 classes | 39/39 |
+| `sampled-probe-grc.jsonl` (v2 directory), `sampled-probe-r8c.jsonl` | `--rounds 3 --concurrency 16`, 13 classes | 39/39 each |
 | `sampled-verify-c2.jsonl`, `-c4`, `-c8` | `--rounds 3 --concurrency 2`, `4`, `8`, `--classes defaults,greedy,k20_t07,k64_t07,p08,p095,minp` | 21/21 each |
 
 ### `count_probe.py`
 
-Long greedy counting streams at once: each stream counts from 1 to M, one number per line, after a filler prefix of a different length, so decode crosses Gated DeltaNet's 2,240-token block boundaries at a different step in every stream. `count-probe-qrc.jsonl`: 8 streams counting to 1,500, all exact.
+Long greedy counting streams at once: each stream counts from 1 to M, one number per line, after a filler prefix of a different length, so decode crosses Gated DeltaNet's 2,240-token block boundaries at a different step in every stream. With `churn:<seconds>`, stream i starts i × that many seconds in and counts to a length between M / 4 and M, so streams start and finish all the time and the number of running requests crosses 4 ↔ 5, the lower edge of r8's replay range, while replayed tokens are outstanding.
+
+| File | Arguments | Result |
+| --- | --- | --- |
+| `count-probe-qrc.jsonl` | `8 1500` | 8/8 exact |
+| `count-probe-grc.jsonl`, `count-probe-r8c.jsonl` | `12 2500` | 12/12 exact each |
+| `count-probe-grc-c6.jsonl` | `6 1500` | 6/6 exact |
+| `count-probe-r8c-churn.jsonl` | `24 1500 churn:2.5` | 24/24 exact |
+
+### `decode_agree.py`
+
+Checks that speculative decode on a running server emits the tokens the model itself ranks first, a check that a NaN canary cannot make (a finite but wrong state would shift the next tokens' distribution; prefill never takes the replay path). Phase 1 sends N greedy chat requests (code and prose prompts, reasoning off) at `--concurrency`, so the server runs 5 to 16 requests per step and the tail walks the count down through every size; each response returns its prompt and completion token IDs, and with `--decode-logprobs` each token's logprob as decode computed it. Phase 2 resends each prompt + completion, one request at a time, as a `/v1/completions` prompt with `prompt_logprobs=1`: per completion token, its rank under prefill (1 = prefill's argmax) and its logprob. Agreement compares each run's own text, so it carries the trajectories' noise. The logprob gap (`gap_mean`, `gap_p99`: decode's logprob against prefill's for the same token) compares two computations of the same tokens and does not. Decode reads the fp8 KV cache and reduces in another order than prefill, so neither number is 0 or 100 % on a correct engine; compare runs against a repeat of the control.
+
+All runs: `--n 32 --concurrency 16 --max-tokens 384`; the `-lp` runs add `--decode-logprobs`.
+
+| Files | Image | Agreement (%) | Gap mean | Gap p99 |
+| --- | --- | ---: | ---: | ---: |
+| `decode-agree-r7-run1`, `-run2` | r7 | 94.97, 95.20 | — | — |
+| `decode-agree-r8c-run1`, `-run2` | r8, canary boot | 94.80, 94.57 | — | — |
+| `decode-agree-r8-lp-run1`, `-run2` | r8 | 94.93, 94.69 | 0.0800, 0.0797 | 1.111, 1.111 |
+| `decode-agree-r7-lp-run1`, `-run2` | r7 | 95.12, 94.43 | 0.0816, 0.0870 | 1.167, 1.210 |
+
+## Gated DeltaNet replay microbenchmark
+
+`bench-gpu*.jsonl` and `.log` in the `qwen4-gdn-replay-v2` and `-v2b` directories come from the author's microbenchmark (not included), run inside the recipe's vLLM image on one idle card. It imports the r8 kernel by the generator's text (`kernel_sha256` `8741f897…` in each header, the first 16 hex digits of the r8 overlay file's SHA-256), vLLM's CUDA op, its Triton port and its generic spec-decode path.
+
+- **Timing** (`sweep`, `TILE` rows): per running-request count and drafted-token count, every tile (value rows / warps / stages) of the replay kernel on cold and warm caches; the fastest cold tile per size makes a tile table (r8 sets the v2 run's as `FLAN_GDN_REPLAY_TILES`; v2b's tables differ from it at two sizes on each card), and the range is the sizes where that tile is faster than the CUDA op's time measured inside the engine. At 16 requests × 5 tokens: 28.3 µs against 45.3 µs; at 8 × 5: 15.2 to 15.5 µs against 19.3 µs. The `GDNREPLAY_VERDICT` line gives the range: 5 to 16 in the v2 run and v2b's GPU 0 run, 4 to 16 in v2b's GPU 1 run; r8 serves 5 to 16.
+- **Protocol** (`PROTOCOL` row): a toy engine with vLLM's state-slot protocol runs 4,000 steps (requests joining and finishing, prefix-cache hits, block boundaries, random acceptance), once with the replay kernel forced to write every state and once lazy with the canary on; steps outside the range run vLLM's own kernels after `materialize_all`, as in the engine. `result: pass` means outputs and accepted states were bit-identical at every step. `class_vs_U` compares, on the same inputs, vLLM's Triton port (`tport`, on the steps whose tile is the port's: 0 mismatches in 140, 102 and 93 steps) and its CUDA op (`cuda`: at most 36, 55 and 53 ulp of each state's largest element in the three runs) with the forced-eager replay kernel.
+
 
 ## Server log extracts
 

@@ -1,0 +1,25 @@
+{"stream": 0, "prompt_tokens": 351, "completion_tokens": 4708, "lines": 1163, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 1, "prompt_tokens": 820, "completion_tokens": 2492, "lines": 650, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 2, "prompt_tokens": 1290, "completion_tokens": 1852, "lines": 490, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 3, "prompt_tokens": 1760, "completion_tokens": 3340, "lines": 862, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 4, "prompt_tokens": 2230, "completion_tokens": 3324, "lines": 858, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 5, "prompt_tokens": 2700, "completion_tokens": 3484, "lines": 898, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 6, "prompt_tokens": 3170, "completion_tokens": 2052, "lines": 540, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 7, "prompt_tokens": 3641, "completion_tokens": 4083, "lines": 1038, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 8, "prompt_tokens": 4110, "completion_tokens": 3248, "lines": 839, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 9, "prompt_tokens": 4581, "completion_tokens": 5508, "lines": 1323, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 10, "prompt_tokens": 5050, "completion_tokens": 1656, "lines": 441, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 11, "prompt_tokens": 5521, "completion_tokens": 5398, "lines": 1301, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 12, "prompt_tokens": 5991, "completion_tokens": 5623, "lines": 1346, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 13, "prompt_tokens": 6460, "completion_tokens": 3512, "lines": 905, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 14, "prompt_tokens": 6930, "completion_tokens": 2264, "lines": 593, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 15, "prompt_tokens": 7400, "completion_tokens": 3100, "lines": 802, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 16, "prompt_tokens": 7871, "completion_tokens": 4468, "lines": 1115, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 17, "prompt_tokens": 8341, "completion_tokens": 6113, "lines": 1444, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 18, "prompt_tokens": 8810, "completion_tokens": 2876, "lines": 746, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 19, "prompt_tokens": 9280, "completion_tokens": 1744, "lines": 463, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 20, "prompt_tokens": 9750, "completion_tokens": 2628, "lines": 684, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 21, "prompt_tokens": 10220, "completion_tokens": 2740, "lines": 712, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 22, "prompt_tokens": 10690, "completion_tokens": 2540, "lines": 662, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 23, "prompt_tokens": 11160, "completion_tokens": 3764, "lines": 968, "first_bad": null, "bad_text": null, "ok": true}
+COUNT_PROBE n=24 m=1500 churn=2.5s ok=24/24

@@ -1,0 +1,13 @@
+               total        used        free      shared  buff/cache   available
+Mem:           61824       52716        1986       33032       40848        9108
+Swap:           8191        4214        3977
+MemAvailable:    9327176 kB
+SwapFree:        4072664 kB
+AnonPages:      13691764 kB
+Shmem:          33824856 kB
+2173670 vllm Rss: 979412 kB Pss_Anon: 968344 kB Pss_File: 2684 kB Pss_Shmem: 0 kB 
+2259073 python3 Rss: 7772 kB Pss_Anon: 6404 kB Pss_File: 287 kB Pss_Shmem: 0 kB 
+2259077 VLLM::EngineCor Rss: 1220604 kB Pss_Anon: 1171052 kB Pss_File: 19937 kB Pss_Shmem: 59 kB 
+2259113 vllm-rs Rss: 114288 kB Pss_Anon: 103492 kB Pss_File: 9917 kB Pss_Shmem: 0 kB 
+2270121 VLLM::Worker_TP Rss: 21778720 kB Pss_Anon: 4453476 kB Pss_File: 246639 kB Pss_Shmem: 16883729 kB 
+2270123 VLLM::Worker_TP Rss: 21797680 kB Pss_Anon: 4471360 kB Pss_File: 247899 kB Pss_Shmem: 16883725 kB 
