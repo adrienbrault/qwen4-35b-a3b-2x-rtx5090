@@ -82,7 +82,7 @@ Repeats serve-kit's three greedy chat known-answer prompts (17 × 23, the capita
 
 ### `sampled_probe.py`
 
-Sends a shuffled mix of sampling classes at once (the checkpoint's default sampling, greedy, top-k 20/64/200/300 at T 0.7, top-p 0.8 and 0.95, min-p, `min_tokens`, logprobs, presence penalty, a JSON schema), so a verify boot compares candidate-exchange sampling with the batch-sharded sampler on real logits for every class. The verdict is in the server log's counters (`serverlog-*.txt`); the probe's own output only shows that every request completed.
+Sends a shuffled mix of sampling classes at once (the checkpoint's default sampling, greedy, top-k 20/64/200/300 at T 0.7, top-p 0.8 and 0.95, min-p, `min_tokens`, logprobs, presence penalty, a JSON schema), so a verify boot compares candidate-exchange sampling with the batch-sharded sampler on real logits for every class. The comparison's result is in the server log's counters (`serverlog-*.txt`); the probe's own output shows that every request completed.
 
 | File | Arguments | Result |
 | --- | --- | --- |
