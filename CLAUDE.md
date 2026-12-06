@@ -19,7 +19,7 @@ This repository is public: treat every file and every commit as published. Commi
 
 ## Overlays
 
-`docker/overlay/` holds the files the measured images were built from, byte for byte. The Dockerfile checks each stage's `SHA256SUMS` at build time and `scripts/check-overlay.sh` repeats those checks without Docker. Never edit an overlay file in place: a change is a new stage with its own directory, `SHA256SUMS` and generator, measured before it is served. Keep the previous served stage as the rollback target.
+`docker/overlay/` holds the files the measured images were built from, byte for byte. The Dockerfile checks each stage's `SHA256SUMS` at build time and `scripts/check-overlay.py` repeats those checks without Docker. Never edit an overlay file in place: a change is a new stage with its own directory, `SHA256SUMS` and generator, measured before it is served. Keep the previous served stage as the rollback target.
 
 ## README
 
