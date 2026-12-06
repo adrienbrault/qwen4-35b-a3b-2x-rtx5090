@@ -1,0 +1,7 @@
+SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+DONE 33s
+CANDSAMPLE_VERDICT exact=pass residual_rows=36 residual_mismatch=0 save_us_8=26.6 save_us_32=130.0 save_us_40=181.2 save_us_80=345.1 bar=pass
+all rc=0

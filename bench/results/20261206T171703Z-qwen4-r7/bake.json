@@ -1,0 +1,97 @@
+{
+  "schema": "serve-kit/bake/v1",
+  "tag": "qwen4-35b-a3b-dflash2:r7",
+  "image_id": "sha256:32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad",
+  "dockerfile_sha256": "f597c11647b98dcc46045e5645b30fadff09d3d5b1e44b85b6eb285b87968e94",
+  "staged": [
+    [
+      "overlay/low_latency_gemm.py",
+      "3a6cd2293aa6416f97fb243967c5f65d12c1cf808447d8c9ac343d46f8f40343"
+    ],
+    [
+      "overlay/skinny_gemm_plans.py",
+      "d6e23f2200dbc578b65748c6fd7fcb4b25b81712a730b96125ce631778948d2e"
+    ],
+    [
+      "overlay/model.py",
+      "c2eed3f7226e78e4f2237a4bcebbff76fbb939038efd841441fe3c2e7649df60"
+    ],
+    [
+      "overlay/config.py",
+      "98632307d9476a04c9641456736bc9bd54f1143cb6c7009e735b146bb4097c24"
+    ],
+    [
+      "overlay/qsa_indexer.py",
+      "a719bcef470a1119a5efb6cef6da62c2bf73dc5fa2158c89c7a7cd7878f432b3"
+    ],
+    [
+      "overlay/r5/hc_down_silu.py",
+      "564a815491184f7d6019c17449bc017aef7684abf8a5c91bc22f4bd214d55b91"
+    ],
+    [
+      "overlay/r5/low_latency_gemm.py",
+      "5cc9fbc120d000c6cee45458e68cca19f7f1acb001b35b6a76f9f390b44d875e"
+    ],
+    [
+      "overlay/r5/flash_attn.py",
+      "b75d75607d79b090ca3fcf36fb9c5fcd4b4ebdeb8343add8b792466bda683462"
+    ],
+    [
+      "overlay/r5/flan_window_split.py",
+      "881e9e5263c2f4f3973c940098e841db222664ee35f524ea071f51883e40dd23"
+    ],
+    [
+      "overlay/r5/speculator.py",
+      "fbea37a7778b2cf31adb88a52d71f7a966501380934f99db67b082ef370bebda"
+    ],
+    [
+      "overlay/r5/SHA256SUMS",
+      "ff2512b797c20a081a16331ed9dd7ae57e04e5c8786b416fe01fe78f5b312d8d"
+    ],
+    [
+      "overlay/r6/low_latency_gemm.py",
+      "87a305d6d29378beff77535d54adedbb56c39b211cbe10ee44605986170d8b71"
+    ],
+    [
+      "overlay/r6/model.py",
+      "69f61783354cc50c796c578303a882c7708274c61d43e65fc83e50b4334599a0"
+    ],
+    [
+      "overlay/r6/config.py",
+      "75d93372be059d4e09f7f712c4f599a1015a45bbcbf96860e0463b9ab25c6204"
+    ],
+    [
+      "overlay/r6/utils.py",
+      "74002edb1ff57fde39207496b44e9af7f60f180acca0c803433d7953db089126"
+    ],
+    [
+      "overlay/r6/SHA256SUMS",
+      "b214dbd11fb542161b577ae3e0179f6b882af84914acd684443b10ba9fdae2d7"
+    ],
+    [
+      "overlay/r7/cand_exchange.py",
+      "05d7fa3f519aa29a6e0629acae68cf5c49f31dcef7a3596cb81f35f9bd7d2c59"
+    ],
+    [
+      "overlay/r7/model_runner.py",
+      "0cab3470aa75b14d4bed3051b7e73007fb90b36bbb10405d77147885117ce1d1"
+    ],
+    [
+      "overlay/r7/topk_topp_sampler.py",
+      "b62bceae76fcc1bf8936c0fa7d188126f03ba5dd97b0d21c9dc3ff835f6f6d56"
+    ],
+    [
+      "overlay/r7/speculator.py",
+      "98b7c6caf0c20abfcefb89c790e758347d1ebab641bb27dd2c60f5a83f3a32dc"
+    ],
+    [
+      "overlay/r7/SHA256SUMS",
+      "53b3533f2fdafe2ab726fa77a46cb381147443e0d37f37ef9bf70163c4a944d7"
+    ],
+    [
+      "overlay/SHA256SUMS",
+      "86d001ec70426c7c43276c5828f430b257b9b052fc55fbdbec03fa5f60f0326b"
+    ]
+  ],
+  "built_utc": "2026-12-06T17:17:03Z"
+}

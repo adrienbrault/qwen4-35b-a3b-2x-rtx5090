@@ -1,0 +1,106 @@
+{
+  "schema": "serve-kit/identity-compare/v1",
+  "need": "N12",
+  "status": "FAIL",
+  "identical": 1,
+  "diverged": 5,
+  "missing": 0,
+  "results": [
+    {
+      "name": "count",
+      "result": "identical",
+      "evidence": "token_ids",
+      "units": 128
+    },
+    {
+      "name": "primes",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 111,
+        "base": "12321",
+        "cand": "3798",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 341,
+          "base": "to your desired limit, a",
+          "cand": "to your limit (say 37 or"
+        }
+      }
+    },
+    {
+      "name": "code",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 51,
+        "base": "10033",
+        "cand": "4479",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 243,
+          "base": "nction, explain briefly,",
+          "cand": "nction, docstring, and m"
+        }
+      }
+    },
+    {
+      "name": "json",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 38,
+        "base": "318",
+        "cand": "11",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 141,
+          "base": " in 2006 (started 2006, ",
+          "cand": " in 2006, first publishe"
+        }
+      }
+    },
+    {
+      "name": "translate",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 10,
+        "base": "64498",
+        "cand": "328",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 50,
+          "base": " pangram-ish sentence: \"",
+          "cand": " pangram \"The quick brow"
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 81,
+        "base": "71",
+        "cand": "304",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 179,
+          "base": " Total 3h45m = 225 minut",
+          "cand": " Total 3 h 45 min.\n\nAlte"
+        }
+      }
+    }
+  ]
+}

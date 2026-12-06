@@ -1,0 +1,63 @@
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+SUMMARY r7 chat-mult c1: 6/6 match; answers {"391": 6}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+SUMMARY r7 chat-canberra c1: 6/6 match; answers {"Canberra": 6}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+SUMMARY r7 chat-reverse c1: 6/6 match; answers {"TNAHPELE": 6}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 4, "pass": true, "content": "391"}
+SUMMARY r7 chat-mult c4: 6/6 match; answers {"391": 6}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 4, "pass": true, "content": "Canberra"}
+SUMMARY r7 chat-canberra c4: 6/6 match; answers {"Canberra": 6}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 4, "pass": true, "content": "TNAHPELE"}
+SUMMARY r7 chat-reverse c4: 6/6 match; answers {"TNAHPELE": 6}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "r7", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+SUMMARY r7 chat-mult c8: 6/6 match; answers {"391": 6}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "r7", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+SUMMARY r7 chat-canberra c8: 6/6 match; answers {"Canberra": 6}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "r7", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+SUMMARY r7 chat-reverse c8: 6/6 match; answers {"TNAHPELE": 6}

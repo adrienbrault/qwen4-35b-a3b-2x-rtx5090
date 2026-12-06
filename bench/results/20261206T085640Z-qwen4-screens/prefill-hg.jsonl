@@ -1,0 +1,8 @@
+{"tag": "hg", "rep": 0, "prompt_tokens": 24049, "ttft_s": 1.028, "prefill_tok_s": 23386, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "hg", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.018, "prefill_tok_s": 23618, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "hg", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.016, "prefill_tok_s": 23658, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "hg", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23618, "max_bg_gap_ms_median": null}
+{"tag": "hg", "rep": 0, "prompt_tokens": 24049, "ttft_s": 1.24, "prefill_tok_s": 19400, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "hg", "rep": 1, "prompt_tokens": 24047, "ttft_s": 1.231, "prefill_tok_s": 19541, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "hg", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.23, "prefill_tok_s": 19553, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "hg", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19541, "max_bg_gap_ms_median": 96}

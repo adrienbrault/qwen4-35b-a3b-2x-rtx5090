@@ -1,0 +1,15 @@
+shape            conc  pass   step ms   cv %  ex-stall stalls  miss % tok/step    decode decode agg tail %  ttft s  flags
+code@c1             1     4     5.749   0.56     5.749      0   0.09~    3.959     688.4      688.4   5.80   0.096  -
+prose@c1            1     4     5.745   0.72     5.745      0   0.06~    3.518     611.7      611.7   5.14   0.095  -
+code@c4-32k         4     4     8.378   0.05     8.378      0    0.00    4.566     548.2     2179.9   9.24   0.224  -
+code@c8-32k         8     4     9.447   0.41     9.447      0    0.14    3.653     392.5     3093.6   7.30   0.438  -
+prose@c8            8     4     9.651   0.54     9.651      0    0.28    2.933     289.9     2431.3  31.62   0.698  -
+code@c16-32k       16     4    13.216   0.05    13.216      0    0.05    3.714     282.5     4495.9  44.02  16.315  -
+prose@c16          16     4    13.538   0.59    13.538      0    0.07    3.053     210.2     3607.5  35.29   1.190  -
+means over passes; step ms: the steady window (all streams decoding) over its engine steps, rebuilt from every stream's frames, ex-stall without step gaps over 3x the median; miss %: stream-steps without a frame (text held back), ~ at one stream: gaps of about two steps (a skipped frame or a slow step); decode: per-stream tokens inside the window over its time, median per pass; decode agg: the sum over the concurrent streams; tail %: decode time outside the window; * from whole requests (no usage on every frame): tokens over each stream's steps, decode (n-1)/(t_last-t_first) over each stream, tail included. A flagged shape is decided on decode, never on step time.
+note: code@c1: 3 of 4 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c1: 4 of 4 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c8: 32 of 32 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: code@c16-32k: 48 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c16: 64 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-screen1/hg-b0.json

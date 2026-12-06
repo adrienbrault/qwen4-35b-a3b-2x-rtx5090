@@ -1,0 +1,314 @@
+{
+  "outcome": "more",
+  "reasons": [
+    "code@c1: 2 pairs, the first look comes at 3",
+    "prose@c1: 2 pairs, the first look comes at 3",
+    "code@c4-32k: 2 pairs, the first look comes at 3",
+    "code@c8-32k: 2 pairs, the first look comes at 3",
+    "prose@c8: 2 pairs, the first look comes at 3",
+    "code@c16-32k: 2 pairs, the first look comes at 3",
+    "prose@c16: 2 pairs, the first look comes at 3"
+  ],
+  "warnings": [],
+  "notes": [
+    "code@c1: skipped_frames within chance: double gaps 0.05 % of the hgw's one-stream steps against 0.78 % of the p74's, averaged over 2 block pairs, not credibly more in the flagged arm; step time kept, no PASS refused"
+  ],
+  "seed": "20261205",
+  "class": "numerics",
+  "design": "one_boot_per_arm",
+  "guard": {
+    "margin": 0.04,
+    "source": "bench.verdict.guard"
+  },
+  "arm_gap_s": 8827.559000015259,
+  "base": {
+    "label": "p74",
+    "blocks": 2,
+    "boot": "20261206T084745Z-p74",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348"
+    ]
+  },
+  "candidate": {
+    "label": "hgw",
+    "blocks": 2,
+    "boot": "20261206T112015Z-hgw",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348"
+    ]
+  },
+  "pairs": 2,
+  "min_pairs": 3,
+  "max_pairs": 12,
+  "gain_shapes": [],
+  "shapes": [
+    {
+      "id": "code@c1",
+      "concurrency": 1,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.005,
+        "boots": 56,
+        "bound": 0.005940908650971422
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.004449194870045581,
+        0.1859337251781632
+      ],
+      "lag1": null,
+      "step": 0.07840472187169245,
+      "tokens_per_step": 0.01542800602110439,
+      "step_with_stalls": 0.08012815402528495,
+      "stalls": {
+        "base": 1,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0016651870154586136,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [
+          "skipped_frames"
+        ],
+        "candidate": []
+      },
+      "chance_flags": [
+        "skipped_frames"
+      ],
+      "skipped_share": {
+        "base": 0.007751937984496124,
+        "candidate": 0.000508646998982706
+      }
+    },
+    {
+      "id": "prose@c1",
+      "concurrency": 1,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.005,
+        "boots": 56,
+        "bound": 0.005940908650971422
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.04684738055668447,
+        0.15527759944230102
+      ],
+      "lag1": null,
+      "step": 0.0663951069507801,
+      "tokens_per_step": 0.03450470705066988,
+      "step_with_stalls": 0.0663951069507801,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c4-32k",
+      "concurrency": 4,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0057,
+        "boots": 48,
+        "bound": 0.0068792375643673825
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.013326797206981489,
+        0.04246257562676892
+      ],
+      "lag1": null,
+      "step": 0.05155979331673266,
+      "tokens_per_step": -0.01487512530843127,
+      "step_with_stalls": 0.05155979331673266,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c8-32k",
+      "concurrency": 8,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.03488091749434741,
+        0.0611696821771357
+      ],
+      "lag1": null,
+      "step": 0.06491801409046083,
+      "tokens_per_step": -0.007699837197269299,
+      "step_with_stalls": 0.06491801409046083,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "prose@c8",
+      "concurrency": 8,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.05704342505122817,
+        0.03743017738164145
+      ],
+      "lag1": null,
+      "step": 0.0721628508483878,
+      "tokens_per_step": -0.03671803041633204,
+      "step_with_stalls": 0.0721628508483878,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c16-32k",
+      "concurrency": 16,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        0.019222385052930058,
+        0.014264307520510222
+      ],
+      "lag1": null,
+      "step": 0.012423217045289148,
+      "tokens_per_step": 0.003851196959490988,
+      "step_with_stalls": 0.012423217045289148,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "prose@c16",
+      "concurrency": 16,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": null,
+      "all_pairs": null,
+      "d": [
+        -0.04141445469638594,
+        0.010234886238708718
+      ],
+      "lag1": null,
+      "step": 0.010564320177244513,
+      "tokens_per_step": -0.03295826452206674,
+      "step_with_stalls": 0.010564320177244513,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    }
+  ],
+  "controls": [],
+  "next": {
+    "block": 2,
+    "arms": [
+      "p74",
+      "hgw"
+    ]
+  }
+}

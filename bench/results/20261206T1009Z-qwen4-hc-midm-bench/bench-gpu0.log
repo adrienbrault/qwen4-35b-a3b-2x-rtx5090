@@ -1,0 +1,5 @@
+[W1206 10:09:42.681550297 CUDAEvent.h:57] Warning: CUDA warning: unspecified launch failure (function ~CUDAEvent)
+[W1206 10:09:42.681597145 CUDAEvent.h:57] Warning: CUDA warning: unspecified launch failure (function ~CUDAEvent)
+HC_VERDICT saving_us_per_step_at_M8=201.4 M32=313.3 M40=530.8
+DONE NVIDIA GeForce RTX 5090 2.14.0+cu132 36s
+gpu0 rc=0

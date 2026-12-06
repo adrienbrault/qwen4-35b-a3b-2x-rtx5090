@@ -1,0 +1,7 @@
+count      token_ids   128 token_ids:sha256:006b6effbbd5b4d61d563a8f3fb36fd404194fef80587bdb33fe505526e759b4
+primes     token_ids   128 token_ids:sha256:dd7b6bb32a99351cffdfdec09c33c23259948aacda6b2bfdf34a26ad42505c0f
+code       token_ids   128 token_ids:sha256:64b85f1aa6d5721bc9e3b81aec98998ba53b44102ee62adc7bff119325c67c8d
+json       token_ids   128 token_ids:sha256:70943a5218120c06282f3f9ebf1de595c25088ae2f3d072abd513f6762a23a06
+translate  token_ids   128 token_ids:sha256:d9d1e38be81b20034364de9ec3c851b8aa8130b7c5849980cb57b5f845e54aa3
+reason     token_ids   128 token_ids:sha256:93b66b3629ebab54d11f0726cb64d4df07f86c473124fd9405301f31750dfd8c
+record: flan/serve-kit-targets/results/2026-12-06/qwen4-dflash2-r4/final/identity.json

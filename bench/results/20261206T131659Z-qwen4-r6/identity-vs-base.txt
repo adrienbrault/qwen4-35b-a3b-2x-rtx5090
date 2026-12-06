@@ -1,0 +1,12 @@
+IDENTICAL count      token_ids 128 units
+DIVERGED  primes     token_ids first divergence at token 113 (lengths 128 vs 128): base "35571" vs cand "68"
+          text from char 348: base " limit (say 37 or higher" vs cand " limit (e.g., 37 or high"
+DIVERGED  code       token_ids first divergence at token 40 (lengths 128 vs 128): base "264" vs cand "449"
+          text from char 199: base "on and a brief example.\n" vs cand "on and an example.\n\nI'll"
+DIVERGED  json       token_ids first divergence at token 38 (lengths 128 vs 128): base "11" vs cand "318"
+          text from char 141: base " in 2006, first publishe" vs cand " in 2006 (started 2006, "
+DIVERGED  translate  token_ids first divergence at token 32 (lengths 128 vs 128): base "13" vs cand "25"
+          text from char 152: base "nslation.\n\n\"Le rapide re" vs cand "nslation: \"Le rapide ren"
+DIVERGED  reason     token_ids first divergence at token 43 (lengths 128 vs 128): base "814" vs cand "9764"
+          text from char 87: base "nutes.\n\nExplain step by " vs cand "nutes.\n\nLet me explain s"
+FAIL: 1 identical, 5 diverged, 0 missing (need N12)

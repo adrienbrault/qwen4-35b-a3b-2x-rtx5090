@@ -1,0 +1,22 @@
+{"cls": "greedy", "finish": "length", "tokens": 277, "error": null}
+{"cls": "p08", "finish": "stop", "tokens": 361, "error": null}
+{"cls": "minp", "finish": "length", "tokens": 402, "error": null}
+{"cls": "p095", "finish": "length", "tokens": 308, "error": null}
+{"cls": "minp", "finish": "stop", "tokens": 363, "error": null}
+{"cls": "k64_t07", "finish": "length", "tokens": 343, "error": null}
+{"cls": "defaults", "finish": "length", "tokens": 365, "error": null}
+{"cls": "defaults", "finish": "length", "tokens": 459, "error": null}
+{"cls": "k20_t07", "finish": "length", "tokens": 316, "error": null}
+{"cls": "k64_t07", "finish": "stop", "tokens": 471, "error": null}
+{"cls": "greedy", "finish": "stop", "tokens": 311, "error": null}
+{"cls": "p08", "finish": "stop", "tokens": 325, "error": null}
+{"cls": "greedy", "finish": "length", "tokens": 215, "error": null}
+{"cls": "defaults", "finish": "length", "tokens": 326, "error": null}
+{"cls": "minp", "finish": "length", "tokens": 446, "error": null}
+{"cls": "k20_t07", "finish": "length", "tokens": 342, "error": null}
+{"cls": "p08", "finish": "stop", "tokens": 479, "error": null}
+{"cls": "k20_t07", "finish": "length", "tokens": 266, "error": null}
+{"cls": "k64_t07", "finish": "stop", "tokens": 400, "error": null}
+{"cls": "p095", "finish": "length", "tokens": 489, "error": null}
+{"cls": "p095", "finish": "stop", "tokens": 422, "error": null}
+SUMMARY requests=21 errors=0 classes=7 concurrency=4

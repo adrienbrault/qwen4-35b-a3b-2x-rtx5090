@@ -1,0 +1,30 @@
+{"label": "qrc", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+SUMMARY qrc chat-mult c1: 4/4 match; answers {"391": 4}
+{"label": "qrc", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+SUMMARY qrc chat-canberra c1: 4/4 match; answers {"Canberra": 4}
+{"label": "qrc", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+SUMMARY qrc chat-reverse c1: 4/4 match; answers {"TNAHPELE": 4}
+{"label": "qrc", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "qrc", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+SUMMARY qrc chat-mult c8: 4/4 match; answers {"391": 4}
+{"label": "qrc", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "qrc", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+SUMMARY qrc chat-canberra c8: 4/4 match; answers {"Canberra": 4}
+{"label": "qrc", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "qrc", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+SUMMARY qrc chat-reverse c8: 4/4 match; answers {"TNAHPELE": 4}

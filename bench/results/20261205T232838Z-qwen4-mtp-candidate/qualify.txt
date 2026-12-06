@@ -1,0 +1,16 @@
+cell               ok  err early decode p50 decode agg     burst   prefill  ttft p50  ttft p99
+floor@c1           12    0     0      473.6      476.5     455.9         —       0.1       0.1
+floor@c4           40    0     0      324.2     1293.7    1178.9         —       0.1       0.4
+floor@c8           40    0     0      239.9     1901.4    1724.9         —       0.1       0.8
+floor@c16          40    0     0      176.3     2750.1    2335.0         —       0.2       1.5
+floor-long@c16     43    0     0      176.5     2716.6    2348.9         —       0.2       1.5
+ceiling@c1          1    0     0      508.3      508.3     495.8         —       0.1       0.1
+ceiling@c16        16    0     0      229.3     3682.4    3137.0         —       0.8       2.5
+prefill             3    0     0          —          —         —   22431.2       2.9       2.9
+FAIL [bench/determinism] N12 runtime: two identical greedy requests differ (token_ids:sha256:9a09d6f8392462a220bea4863c76b22caec78f7a665a79fb439e5a6c492ad676 after token_ids:sha256:791580d047215d0bb814c619dd4a202cc48eac6507621cc5ff6db1a9cedaaa7a) (evidence: token_ids)
+     fix: Greedy output changed between identical requests or against the recorded reference: look for batch-variant kernels, a changed checkpoint or quantization, or a sampler that ignores temperature 0. Record a new bench.reference_digest only after the change is understood.
+     {"determinism":{"digest":"token_ids:sha256:791580d047215d0bb814c619dd4a202cc48eac6507621cc5ff6db1a9cedaaa7a","evidence":"token_ids","repeat_identical":false,"reference":null,"matches_reference":null},"runs":[{"t_submit":0.0,"wall_s":0.504,"ttft_s":0.504,"prompt_tokens":46,"gen_tokens":256,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false},{"t_submit":0.504,"wall_s":0.53,"ttft_s":0.53,"prompt_tokens":46,"gen_tokens":256,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}],"excerpts":[{"content":"**The first twelve prime number
+by category: correctness 1 fail
+FAIL: 0 pass, 1 fail, 0 warn, 0 skip (205.615s)
+not publishable: the gate report is WARN; greedy output not deterministic or not matching its reference
+receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-candidate-r3/qualify.json

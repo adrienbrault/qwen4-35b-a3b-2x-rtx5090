@@ -1,0 +1,106 @@
+{
+  "schema": "serve-kit/identity-compare/v1",
+  "need": "N12",
+  "status": "FAIL",
+  "identical": 1,
+  "diverged": 5,
+  "missing": 0,
+  "results": [
+    {
+      "name": "count",
+      "result": "identical",
+      "evidence": "token_ids",
+      "units": 128
+    },
+    {
+      "name": "primes",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 111,
+        "base": "12321",
+        "cand": "3798",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 341,
+          "base": "to your desired limit, a",
+          "cand": "to your limit (say 37 or"
+        }
+      }
+    },
+    {
+      "name": "code",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 34,
+        "base": "11",
+        "cand": "13",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 161,
+          "base": "ocstring, maybe include ",
+          "cand": "ocstring.\n\nI should deci"
+        }
+      }
+    },
+    {
+      "name": "json",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 30,
+        "base": "506",
+        "cand": "303",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 123,
+          "base": "n Hoare at Mozilla in 20",
+          "cand": "n Hoare in 2006 (started"
+        }
+      }
+    },
+    {
+      "name": "translate",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 10,
+        "base": "64498",
+        "cand": "328",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 50,
+          "base": " pangram-ish sentence: \"",
+          "cand": " pangram \"The quick brow"
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 43,
+        "base": "814",
+        "cand": "9764",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 87,
+          "base": "nutes.\n\nExplain step by ",
+          "cand": "nutes.\n\nLet me explain s"
+        }
+      }
+    }
+  ]
+}

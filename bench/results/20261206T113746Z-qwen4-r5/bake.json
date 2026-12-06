@@ -1,0 +1,57 @@
+{
+  "schema": "serve-kit/bake/v1",
+  "tag": "qwen4-35b-a3b-dflash2:r5",
+  "image_id": "sha256:94a0fbec8d1e9bfd1b352d71cd093d20c5eccf2fdc1355ba14f234086eefeb02",
+  "dockerfile_sha256": "465749e642d2a41c67aa972a92fb5f8d2cb347fd0ead380b90703776c35aa1dd",
+  "staged": [
+    [
+      "overlay/low_latency_gemm.py",
+      "3a6cd2293aa6416f97fb243967c5f65d12c1cf808447d8c9ac343d46f8f40343"
+    ],
+    [
+      "overlay/skinny_gemm_plans.py",
+      "d6e23f2200dbc578b65748c6fd7fcb4b25b81712a730b96125ce631778948d2e"
+    ],
+    [
+      "overlay/model.py",
+      "c2eed3f7226e78e4f2237a4bcebbff76fbb939038efd841441fe3c2e7649df60"
+    ],
+    [
+      "overlay/config.py",
+      "98632307d9476a04c9641456736bc9bd54f1143cb6c7009e735b146bb4097c24"
+    ],
+    [
+      "overlay/qsa_indexer.py",
+      "a719bcef470a1119a5efb6cef6da62c2bf73dc5fa2158c89c7a7cd7878f432b3"
+    ],
+    [
+      "overlay/r5/hc_down_silu.py",
+      "564a815491184f7d6019c17449bc017aef7684abf8a5c91bc22f4bd214d55b91"
+    ],
+    [
+      "overlay/r5/low_latency_gemm.py",
+      "5cc9fbc120d000c6cee45458e68cca19f7f1acb001b35b6a76f9f390b44d875e"
+    ],
+    [
+      "overlay/r5/flash_attn.py",
+      "b75d75607d79b090ca3fcf36fb9c5fcd4b4ebdeb8343add8b792466bda683462"
+    ],
+    [
+      "overlay/r5/flan_window_split.py",
+      "881e9e5263c2f4f3973c940098e841db222664ee35f524ea071f51883e40dd23"
+    ],
+    [
+      "overlay/r5/speculator.py",
+      "fbea37a7778b2cf31adb88a52d71f7a966501380934f99db67b082ef370bebda"
+    ],
+    [
+      "overlay/r5/SHA256SUMS",
+      "ff2512b797c20a081a16331ed9dd7ae57e04e5c8786b416fe01fe78f5b312d8d"
+    ],
+    [
+      "overlay/SHA256SUMS",
+      "86d001ec70426c7c43276c5828f430b257b9b052fc55fbdbec03fa5f60f0326b"
+    ]
+  ],
+  "built_utc": "2026-12-06T11:37:46Z"
+}

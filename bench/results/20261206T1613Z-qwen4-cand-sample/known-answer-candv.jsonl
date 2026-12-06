@@ -1,0 +1,30 @@
+{"label": "candv", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 1, "pass": true, "content": "391"}
+SUMMARY candv chat-mult c1: 4/4 match; answers {"391": 4}
+{"label": "candv", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "candv", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+{"label": "candv", "case": "chat-canberra", "c": 1, "pass": false, "content": "**Canberra**"}
+{"label": "candv", "case": "chat-canberra", "c": 1, "pass": true, "content": "Canberra"}
+SUMMARY candv chat-canberra c1: 3/4 match; answers {"Canberra": 3, "**Canberra**": 1}
+{"label": "candv", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 1, "pass": true, "content": "TNAHPELE"}
+SUMMARY candv chat-reverse c1: 4/4 match; answers {"TNAHPELE": 4}
+{"label": "candv", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+{"label": "candv", "case": "chat-mult", "c": 8, "pass": true, "content": "391"}
+SUMMARY candv chat-mult c8: 4/4 match; answers {"391": 4}
+{"label": "candv", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "candv", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "candv", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+{"label": "candv", "case": "chat-canberra", "c": 8, "pass": true, "content": "Canberra"}
+SUMMARY candv chat-canberra c8: 4/4 match; answers {"Canberra": 4}
+{"label": "candv", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+{"label": "candv", "case": "chat-reverse", "c": 8, "pass": true, "content": "TNAHPELE"}
+SUMMARY candv chat-reverse c8: 4/4 match; answers {"TNAHPELE": 4}

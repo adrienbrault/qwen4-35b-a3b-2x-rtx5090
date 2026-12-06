@@ -1,0 +1,33 @@
+{
+  "schema": "serve-kit/bake/v1",
+  "tag": "qwen4-35b-a3b-dflash2:r4",
+  "image_id": "sha256:f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348",
+  "dockerfile_sha256": "38eb4b76e8c7bc78431a48bc898d8df35c7ec8258a4565015749752a8341ce18",
+  "staged": [
+    [
+      "overlay/low_latency_gemm.py",
+      "3a6cd2293aa6416f97fb243967c5f65d12c1cf808447d8c9ac343d46f8f40343"
+    ],
+    [
+      "overlay/skinny_gemm_plans.py",
+      "d6e23f2200dbc578b65748c6fd7fcb4b25b81712a730b96125ce631778948d2e"
+    ],
+    [
+      "overlay/model.py",
+      "c2eed3f7226e78e4f2237a4bcebbff76fbb939038efd841441fe3c2e7649df60"
+    ],
+    [
+      "overlay/config.py",
+      "98632307d9476a04c9641456736bc9bd54f1143cb6c7009e735b146bb4097c24"
+    ],
+    [
+      "overlay/qsa_indexer.py",
+      "a719bcef470a1119a5efb6cef6da62c2bf73dc5fa2158c89c7a7cd7878f432b3"
+    ],
+    [
+      "overlay/SHA256SUMS",
+      "86d001ec70426c7c43276c5828f430b257b9b052fc55fbdbec03fa5f60f0326b"
+    ]
+  ],
+  "built_utc": "2026-12-06T01:46:41Z"
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "serve-kit/identity-compare/v1",
+  "need": "N12",
+  "status": "FAIL",
+  "identical": 1,
+  "diverged": 5,
+  "missing": 0,
+  "results": [
+    {
+      "name": "count",
+      "result": "identical",
+      "evidence": "token_ids",
+      "units": 128
+    },
+    {
+      "name": "primes",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 113,
+        "base": "35571",
+        "cand": "68",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 348,
+          "base": " limit (say 37 or higher",
+          "cand": " limit (e.g., 37 or high"
+        }
+      }
+    },
+    {
+      "name": "code",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 40,
+        "base": "264",
+        "cand": "449",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 199,
+          "base": "on and a brief example.\n",
+          "cand": "on and an example.\n\nI'll"
+        }
+      }
+    },
+    {
+      "name": "json",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 38,
+        "base": "11",
+        "cand": "318",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 141,
+          "base": " in 2006, first publishe",
+          "cand": " in 2006 (started 2006, "
+        }
+      }
+    },
+    {
+      "name": "translate",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 32,
+        "base": "13",
+        "cand": "25",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 152,
+          "base": "nslation.\n\n\"Le rapide re",
+          "cand": "nslation: \"Le rapide ren"
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 43,
+        "base": "814",
+        "cand": "9764",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 87,
+          "base": "nutes.\n\nExplain step by ",
+          "cand": "nutes.\n\nLet me explain s"
+        }
+      }
+    }
+  ]
+}

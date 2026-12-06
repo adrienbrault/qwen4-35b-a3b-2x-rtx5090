@@ -1,0 +1,106 @@
+{
+  "schema": "serve-kit/identity-compare/v1",
+  "need": "N12",
+  "status": "FAIL",
+  "identical": 1,
+  "diverged": 5,
+  "missing": 0,
+  "results": [
+    {
+      "name": "count",
+      "result": "identical",
+      "evidence": "token_ids",
+      "units": 128
+    },
+    {
+      "name": "primes",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 89,
+        "base": "6681",
+        "cand": "264",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 251,
+          "base": "e write exactly three se",
+          "cand": "e write a clear three-se"
+        }
+      }
+    },
+    {
+      "name": "code",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 40,
+        "base": "449",
+        "cand": "264",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 199,
+          "base": "on and an example.\n\nI'll",
+          "cand": "on and a brief example.\n"
+        }
+      }
+    },
+    {
+      "name": "json",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 30,
+        "base": "303",
+        "cand": "506",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 123,
+          "base": "n Hoare in 2006 (at Mozi",
+          "cand": "n Hoare at Mozilla in 20"
+        }
+      }
+    },
+    {
+      "name": "translate",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 26,
+        "base": "32",
+        "cand": "9764",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 119,
+          "base": "bank.\"\n\nA good translati",
+          "cand": "bank.\"\n\nLet me produce a"
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "result": "diverged",
+      "evidence": "token_ids",
+      "units": 128,
+      "divergence": {
+        "index": 50,
+        "base": "8046",
+        "cand": "3407",
+        "base_len": 128,
+        "cand_len": 128,
+        "text": {
+          "char_index": 110,
+          "base": " step.\n\nStep 1: hours: 1",
+          "cand": " step.\n\nMethod: hours 17"
+        }
+      }
+    }
+  ]
+}

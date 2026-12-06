@@ -1,0 +1,155 @@
+PASS [preflight/vision-served] N01 flan/day0/qwen4-35b-dflash2/serve.sh:107: vision served=true, expected=true
+PASS [preflight/image-history-cap] N02 flan/day0/qwen4-35b-dflash2/serve.sh:107: image cap=16; must exceed min_images=5
+PASS [preflight/prefix-caching] N04 flan/day0/qwen4-35b-dflash2/serve.sh:107: Explicit prefix caching required
+PASS [preflight/cached-token-usage] N03 flan/day0/qwen4-35b-dflash2/serve.sh:107: cached_tokens must reach the client
+PASS [preflight/tool-call-parser] N08 flan/day0/qwen4-35b-dflash2/serve.sh:107: --tool-call-parser=qwen4; expected=qwen4
+PASS [preflight/reasoning-parser] N07 flan/day0/qwen4-35b-dflash2/serve.sh:107: --reasoning-parser=qwen4; expected=qwen4
+PASS [preflight/auto-tools] N08 flan/day0/qwen4-35b-dflash2/serve.sh:107: Automatic tool selection must be enabled
+PASS [preflight/day0-kv-dtype] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: --kv-cache-dtype=fp8 (8 bits or fewer)
+PASS [preflight/day0-async-scheduling] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: --async-scheduling=true
+PASS [preflight/day0-chunked-prefill] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: --enable-chunked-prefill=true
+PASS [preflight/day0-allreduce] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: accepted by the profile: serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On flan's Inkling day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL (Spec-Bench c1/c4/c8 351/205/140 vs 319/184/115 tok/s); whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption. (without it WARN: --disable-custom-all-reduce with tensor parallel 2 over PCIe: all-reduce falls back to NCCL)
+PASS [preflight/day0-cuda-graphs] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+PASS [preflight/day0-compile-cache] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: cache root /root/.cache/vllm is in mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache, keyed by the image digest f61542722ca9
+PASS [preflight/day0-triton-cache] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: TRITON_CACHE_DIR=/root/.cache/triton is inside mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache
+PASS [preflight/day0-reasoning-history] N17 flan/day0/qwen4-35b-dflash2/serve.sh:107: --reasoning-parser qwen4; profile reasoning_history=all
+PASS [preflight/context-margin] N09 flan/day0/qwen4-35b-dflash2/serve.sh:107: client window 245760 + margin 16384 <= server 262144
+PASS [preflight/agent-capacity] N11 flan/day0/qwen4-35b-dflash2/serve.sh:107: configured slots=16; need=16
+PASS [preflight/serving-port] N10 flan/day0/qwen4-35b-dflash2/serve.sh:107: listener 18022; expected port 18022
+PASS [discovery/models] N10 runtime: model qwen4-35b-a3b listed; max_model_len Some(262144)
+     {"model":"qwen4-35b-a3b","max_model_len":262144,"models_listed":1,"mode":"profile"}
+PASS [live/raw-paris] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.0,"wall_s":0.107,"ttft_s":0.107,"prompt_tokens":5,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/raw-apollo] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.114,"wall_s":0.201,"ttft_s":0.201,"prompt_tokens":11,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/raw-fib] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.316,"wall_s":0.099,"ttft_s":0.099,"prompt_tokens":15,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/chat-mult] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.426,"wall_s":0.033,"ttft_s":0.033,"prompt_tokens":37,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/chat-canberra] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.46,"wall_s":0.056,"ttft_s":0.056,"prompt_tokens":31,"gen_tokens":22,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/chat-reverse] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.516,"wall_s":0.128,"ttft_s":0.128,"prompt_tokens":39,"gen_tokens":91,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/image-read] N01 runtime: Generated red PNG must be read correctly
+     {"t_submit":0.645,"wall_s":0.155,"ttft_s":0.155,"prompt_tokens":97,"gen_tokens":52,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/image-history] N02 runtime: Whole conversation with 6 screenshots (min_images 5 + 1) accepted and read
+     {"t_submit":0.8,"wall_s":1.02,"ttft_s":1.02,"prompt_tokens":560,"gen_tokens":47,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/prefix-cache] N03,N04 runtime: Warm TTFT < 0.7 x cold; cached_tokens >= 0.9 x prompt_tokens; both produced output; warm output identical to cold on text (180 chars); prompt 23234 tokens (91 cache pages)
+     {"cold":{"t_submit":1.821,"wall_s":1.175,"ttft_s":0.998,"prompt_tokens":23234,"gen_tokens":84,"cached_tokens":0,"decode_tok_s":468.836,"frames":33,"finish":"stop","cancelled":false},"warm":{"t_submit":2.996,"wall_s":0.425,"ttft_s":0.425,"prompt_tokens":23234,"gen_tokens":84,"cached_tokens":22400,"decode_tok_s":215281.344,"frames":29,"finish":"stop","cancelled":false},"warm_vs_cold":{"name":"prefix-cache","result":"identical","evidence":"text","units":180},"prompt_pages":91}
+PASS [live/effort-and-reasoning] N05,N07 runtime: Every declared effort changes chat prompt_token_ids (return_token_ids) (aliases rendering alike: none)
+     {"efforts":{"low":{"t_submit":3.424,"wall_s":0.076,"ttft_s":0.02,"prompt_tokens":40,"gen_tokens":71,"cached_tokens":0,"decode_tok_s":1244.867,"frames":14,"finish":"stop","cancelled":false},"high":{"t_submit":3.501,"wall_s":0.2,"ttft_s":0.025,"prompt_tokens":40,"gen_tokens":184,"cached_tokens":0,"decode_tok_s":1042.168,"frames":35,"finish":"stop","cancelled":false},"xhigh":{"t_submit":3.702,"wall_s":0.22,"ttft_s":0.023,"prompt_tokens":41,"gen_tokens":205,"cached_tokens":0,"decode_tok_s":1034.487,"frames":39,"finish":"stop","cancelled":false}},"tokenize_errors":[]}
+PASS [live/tools-json] N08 runtime: Structured read_file arguments, id and tool_calls finish required
+     {"t_submit":3.922,"wall_s":0.08,"ttft_s":0.08,"prompt_tokens":183,"gen_tokens":40,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"tool_calls","cancelled":false}
+PASS [live/tools-stream] N08 runtime: Structured read_file arguments, id and tool_calls finish required
+     {"t_submit":4.003,"wall_s":0.085,"ttft_s":0.028,"prompt_tokens":183,"gen_tokens":44,"cached_tokens":0,"decode_tok_s":750.085,"frames":10,"finish":"tool_calls","cancelled":false}
+PASS [live/tools-literal-tags] N08 runtime: write_file content kept byte for byte: "a </think> b <tool_call> c"
+     {"t_submit":4.088,"wall_s":0.161,"ttft_s":0.03,"prompt_tokens":217,"gen_tokens":96,"cached_tokens":0,"decode_tok_s":725.83,"frames":17,"finish":"tool_calls","cancelled":false,"content_argument":"a </think> b <tool_call> c","tag_in_answer":false}
+PASS [live/reasoning-history] N13 runtime: reasoning_history=all, client field=reasoning_content, request=stream
+     tool loop (expected to render): reasoning_content=renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +130
+     plain earlier turn (expected to render): reasoning_content=renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +130
+     tool loop before new user (expected to render): reasoning_content=renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +130
+     canary token check: tokenizer parity proven
+     {"tool loop":"renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched)","plain earlier turn":"renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched)","tool loop before new user":"renders (+130 tokens, canary-dependent prompt IDs, canary tokens matched)","evidence":"prompt_token_ids"}
+PASS [live/stream-usage] N03 runtime: SSE usage block and first token required
+     {"t_submit":4.963,"wall_s":0.042,"ttft_s":0.023,"prompt_tokens":37,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":814.714,"frames":7,"finish":"stop","cancelled":false}
+PASS [live/long-visible-answer] N06,N07 runtime: Visible substantive answer after reasoning; no chained repetition at temperature 0.6
+     {"t_submit":5.005,"wall_s":1.323,"ttft_s":0.019,"prompt_tokens":58,"gen_tokens":911,"cached_tokens":0,"decode_tok_s":698.103,"frames":232,"finish":"stop","cancelled":false}
+PASS [replay/agent2.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.668,"ttft_s":0.567,"prompt_tokens":595,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":147.856,"frames":7,"finish":"stop","cancelled":false,"turn":"agent2.turn0","cache":"cold"}
+PASS [replay/agent3.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.669,"ttft_s":0.565,"prompt_tokens":600,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":144.056,"frames":7,"finish":"stop","cancelled":false,"turn":"agent3.turn0","cache":"cold"}
+PASS [replay/agent4.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.669,"ttft_s":0.567,"prompt_tokens":609,"gen_tokens":15,"cached_tokens":0,"decode_tok_s":138.334,"frames":7,"finish":"stop","cancelled":false,"turn":"agent4.turn0","cache":"cold"}
+PASS [replay/agent12.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.669,"ttft_s":0.569,"prompt_tokens":599,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":150.603,"frames":7,"finish":"stop","cancelled":false,"turn":"agent12.turn0","cache":"cold"}
+PASS [replay/agent13.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.729,"ttft_s":0.171,"prompt_tokens":607,"gen_tokens":45,"cached_tokens":0,"decode_tok_s":78.799,"frames":15,"finish":"stop","cancelled":false,"turn":"agent13.turn0","cache":"cold"}
+PASS [replay/agent5.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.749,"ttft_s":0.564,"prompt_tokens":602,"gen_tokens":45,"cached_tokens":0,"decode_tok_s":238.47,"frames":15,"finish":"stop","cancelled":false,"turn":"agent5.turn0","cache":"cold"}
+PASS [replay/agent6.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.768,"ttft_s":0.564,"prompt_tokens":600,"gen_tokens":43,"cached_tokens":0,"decode_tok_s":206.139,"frames":17,"finish":"stop","cancelled":false,"turn":"agent6.turn0","cache":"cold"}
+PASS [replay/agent9.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.778,"ttft_s":0.237,"prompt_tokens":612,"gen_tokens":44,"cached_tokens":0,"decode_tok_s":79.504,"frames":19,"finish":"stop","cancelled":false,"turn":"agent9.turn0","cache":"cold"}
+PASS [replay/agent7.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.778,"ttft_s":0.564,"prompt_tokens":597,"gen_tokens":43,"cached_tokens":0,"decode_tok_s":196.399,"frames":18,"finish":"stop","cancelled":false,"turn":"agent7.turn0","cache":"cold"}
+PASS [replay/agent8.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.779,"ttft_s":0.565,"prompt_tokens":604,"gen_tokens":44,"cached_tokens":0,"decode_tok_s":200.753,"frames":18,"finish":"stop","cancelled":false,"turn":"agent8.turn0","cache":"cold"}
+PASS [replay/agent14.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.787,"ttft_s":0.564,"prompt_tokens":607,"gen_tokens":44,"cached_tokens":0,"decode_tok_s":192.758,"frames":19,"finish":"stop","cancelled":false,"turn":"agent14.turn0","cache":"cold"}
+PASS [replay/agent0.tool0] N02,N08,N11 runtime: Whole history includes 0 screenshots; structured tool call
+     {"t_submit":6.339,"wall_s":0.796,"ttft_s":0.645,"prompt_tokens":1819,"gen_tokens":41,"cached_tokens":0,"decode_tok_s":265.62,"frames":14,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool0","cache":"cold"}
+PASS [replay/agent10.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.803,"ttft_s":0.567,"prompt_tokens":600,"gen_tokens":43,"cached_tokens":0,"decode_tok_s":178.24,"frames":22,"finish":"stop","cancelled":false,"turn":"agent10.turn0","cache":"cold"}
+PASS [replay/agent15.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.803,"ttft_s":0.564,"prompt_tokens":603,"gen_tokens":44,"cached_tokens":0,"decode_tok_s":180.47,"frames":21,"finish":"stop","cancelled":false,"turn":"agent15.turn0","cache":"cold"}
+PASS [replay/agent1.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":0.93,"ttft_s":0.564,"prompt_tokens":597,"gen_tokens":55,"cached_tokens":0,"decode_tok_s":147.779,"frames":25,"finish":"stop","cancelled":false,"turn":"agent1.turn0","cache":"cold"}
+PASS [replay/agent0.tool1] N02,N08,N11 runtime: Whole history includes 1 screenshots; structured tool call
+     {"t_submit":7.135,"wall_s":0.262,"ttft_s":0.134,"prompt_tokens":2099,"gen_tokens":54,"cached_tokens":0,"decode_tok_s":413.415,"frames":17,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool1","cache":"cold"}
+PASS [replay/agent11.turn0] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":6.339,"wall_s":1.205,"ttft_s":1.205,"prompt_tokens":607,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":197153.109,"frames":7,"finish":"stop","cancelled":false,"turn":"agent11.turn0","cache":"cold"}
+PASS [replay/agent0.tool2] N02,N08,N11 runtime: Whole history includes 2 screenshots; structured tool call
+     {"t_submit":7.397,"wall_s":0.779,"ttft_s":0.779,"prompt_tokens":2394,"gen_tokens":27,"cached_tokens":0,"decode_tok_s":251411.774,"frames":5,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool2","cache":"cold"}
+PASS [replay/agent0.tool3] N02,N08,N11 runtime: Whole history includes 3 screenshots; structured tool call
+     {"t_submit":8.176,"wall_s":0.178,"ttft_s":0.07,"prompt_tokens":2657,"gen_tokens":51,"cached_tokens":2240,"decode_tok_s":462.433,"frames":15,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool3","cache":"cached"}
+PASS [replay/agent0.tool4] N02,N08,N11 runtime: Whole history includes 4 screenshots; structured tool call
+     {"t_submit":8.355,"wall_s":0.142,"ttft_s":0.136,"prompt_tokens":2943,"gen_tokens":27,"cached_tokens":2240,"decode_tok_s":4458.862,"frames":5,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool4","cache":"cached"}
+PASS [replay/agent0.tool5] N02,N08,N11 runtime: Whole history includes 5 screenshots; structured tool call
+     {"t_submit":8.497,"wall_s":0.153,"ttft_s":0.153,"prompt_tokens":3209,"gen_tokens":27,"cached_tokens":2240,"decode_tok_s":361739.13,"frames":5,"finish":"tool_calls","cancelled":false,"turn":"agent0.tool5","cache":"cached"}
+PASS [replay/agent4.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.575,"ttft_s":0.098,"prompt_tokens":651,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":31.457,"frames":7,"finish":"stop","cancelled":false,"turn":"agent4.turn1","cache":"cold"}
+PASS [replay/agent11.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.676,"ttft_s":0.207,"prompt_tokens":650,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":31.997,"frames":8,"finish":"stop","cancelled":false,"turn":"agent11.turn1","cache":"cold"}
+PASS [replay/agent3.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":643,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.641,"frames":7,"finish":"stop","cancelled":false,"turn":"agent3.turn1","cache":"cold"}
+PASS [replay/agent7.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":667,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.65,"frames":7,"finish":"stop","cancelled":false,"turn":"agent7.turn1","cache":"cold"}
+PASS [replay/agent14.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":678,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.628,"frames":7,"finish":"stop","cancelled":false,"turn":"agent14.turn1","cache":"cold"}
+PASS [replay/agent6.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":670,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.683,"frames":7,"finish":"stop","cancelled":false,"turn":"agent6.turn1","cache":"cold"}
+PASS [replay/agent9.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":683,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.699,"frames":7,"finish":"stop","cancelled":false,"turn":"agent9.turn1","cache":"cold"}
+PASS [replay/agent8.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.714,"ttft_s":0.533,"prompt_tokens":675,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":82.536,"frames":7,"finish":"stop","cancelled":false,"turn":"agent8.turn1","cache":"cold"}
+PASS [replay/agent2.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.811,"ttft_s":0.533,"prompt_tokens":638,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":53.842,"frames":9,"finish":"stop","cancelled":false,"turn":"agent2.turn1","cache":"cold"}
+PASS [replay/agent15.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.811,"ttft_s":0.533,"prompt_tokens":674,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":53.823,"frames":8,"finish":"stop","cancelled":false,"turn":"agent15.turn1","cache":"cold"}
+PASS [replay/agent13.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.811,"ttft_s":0.533,"prompt_tokens":679,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":53.824,"frames":8,"finish":"stop","cancelled":false,"turn":"agent13.turn1","cache":"cold"}
+PASS [replay/agent5.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.837,"ttft_s":0.575,"prompt_tokens":674,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":57.211,"frames":8,"finish":"stop","cancelled":false,"turn":"agent5.turn1","cache":"cold"}
+PASS [replay/agent10.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.933,"ttft_s":0.533,"prompt_tokens":670,"gen_tokens":27,"cached_tokens":0,"decode_tok_s":64.903,"frames":11,"finish":"stop","cancelled":false,"turn":"agent10.turn1","cache":"cold"}
+PASS [replay/agent1.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.959,"ttft_s":0.533,"prompt_tokens":679,"gen_tokens":27,"cached_tokens":0,"decode_tok_s":61.057,"frames":12,"finish":"stop","cancelled":false,"turn":"agent1.turn1","cache":"cold"}
+PASS [replay/agent12.turn1] N11,N12 runtime: Concurrent growing second-agent conversation
+     {"t_submit":9.963,"wall_s":0.959,"ttft_s":0.533,"prompt_tokens":642,"gen_tokens":20,"cached_tokens":0,"decode_tok_s":44.604,"frames":12,"finish":"stop","cancelled":false,"turn":"agent12.turn1","cache":"cold"}
+PASS [replay/deep-context] N09,N11,N12 runtime: Prompt must reach 102400 actual tokens; tokenizer count=Some(103191); visible known answer required
+     {"t_submit":9.963,"wall_s":5.106,"ttft_s":5.087,"prompt_tokens":103191,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":779.342,"frames":7,"finish":"stop","cancelled":false,"turn":"deep-context","cache":"cold"}
+PASS [replay/agent-overlap] N11 runtime: Requests from distinct agents must overlap in wall time
+PASS [replay/midstream-cancel] N11 runtime: Close the response after its first generated delta, before finish
+     {"t_submit":15.07,"wall_s":0.021,"ttft_s":0.021,"prompt_tokens":null,"gen_tokens":null,"cached_tokens":null,"decode_tok_s":null,"frames":2,"finish":null,"cancelled":true,"turn":"midstream-cancel","cache":"unknown"}
+PASS [replay/after-cancel] N11 runtime: Server must complete a new turn after disconnect
+     {"t_submit":15.091,"wall_s":0.042,"ttft_s":0.025,"prompt_tokens":37,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":883.041,"frames":7,"finish":"stop","cancelled":false,"turn":"after-cancel","cache":"cold"}
+PASS [replay/session-metrics] N04,N11 runtime: 3 turn(s) reused the prefix cache; client-side rates: decode excludes time to first token, aggregate is generated tokens over the session's wall time
+     {"requests":38,"aggregate_tok_s":119.84744864324706,"ttft_median_s":0.5326862500000002,"ttft_p90_s":0.5749532500000001,"decode_clean_median":2670.9516941382144,"decode_mixed_median":82.69109029231794,"cached_turns":3,"uncached_turns":35,"unknown_cache_turns":0}
+PASS [cliff/long-concurrency] N14 runtime: tokens/s while all streams decode, one 254708-token stream among 16: 4072.4 vs 4188.1 short-only (ratio 0.97, floor 0.5); the long stream itself 252.5
+     {"concurrency":16,"long_target_tokens":256262,"long_prompt_tokens":254708,"cold_prefill_s":11.5,"cold_prefill_tok_s":22234.2,"short_prompt_tokens":1060,"baseline_window_tok_s":4188.1,"loaded_window_tok_s":4072.4,"long_stream_window_tok_s":252.5,"ratio":0.972,"min_ratio":0.5,"baseline_stream_tok_s":[320.5,121.1,273.3,165.9,161.7,262.5,165.8,158.1,262.5,156.7,254.6,294.3,156.7,267.8,163.6,279.6],"loaded_short_stream_tok_s":[167.0,164.3,159.6,159.6,164.3,159.6,257.8,159.6,269.1,308.8,249.8,263.0,246.0,242.4,245.9],"prompt_sizing":"/tokenize","window":262144}
+PASS [cliff/deep-prefix-reuse] N04 runtime: N14's 254708-token prompt resent after its stream ended: warm TTFT 0.11 s vs 11.46 s cold (ratio 0.010, limit 0.5 x cold); usage: 253120 of 254708 prompt tokens cached
+     {"evidence":"TTFT","cold_s":11.456,"warm_s":0.112,"ratio":0.01,"max_ratio":0.5,"max_s":null,"prompt_tokens":254708,"cached_tokens":253120}
+PASS [cliff/deep-needle] N12 runtime: code stated at 10 % depth of 254712 prompt tokens: answer "8125"
+     {"t_submit":29.274,"wall_s":0.132,"ttft_s":0.108,"prompt_tokens":254712,"gen_tokens":20,"cached_tokens":253120,"decode_tok_s":776.6,"frames":9,"finish":"stop","cancelled":false,"answer":"8125"}
+PASS [cliff/mixed-prefill] N15 runtime: 15 decode stream(s) during a 32751-token cold prefill (2.3s): gap p99 101 ms (max 2000), longest 101 ms (stall at 10s)
+     {"decode_streams":15,"prefill_target_tokens":32768,"prefill_prompt_tokens":32751,"prefill_s":2.3,"prefill_tok_s":14209.1,"gap_p50_before_ms":11.6,"gap_p99_during_ms":101.4,"gap_max_during_ms":101.5,"streams_frozen_at_close":0,"itl_p99_max_ms":2000.0,"stall_s":10.0,"prompt_sizing":"/tokenize"}
+PASS [cliff/prefill-contention] N15 runtime: one decode stream beside a 60796-token cold prefill (3.1s): 19.1 steps/s during it vs 168.7 before (0.11x; floor 0.08)
+     {"prefill_target_tokens":61440,"prefill_prompt_tokens":60796,"prefill_s":3.1,"prefill_tok_s":19395.6,"unit":"steps/s","decode_before":168.7,"decode_during":19.1,"ratio":0.113,"floor":0.08,"advisory_floor":null,"decode_stream":{"t_submit":37.365,"wall_s":5.201,"ttft_s":0.061,"prompt_tokens":null,"gen_tokens":null,"cached_tokens":null,"decode_tok_s":null,"frames":403,"finish":null,"cancelled":true},"prompt_sizing":"/tokenize"}
+PASS [cliff/telemetry] N16,N04 runtime: preemptions during the run: 0; warm-turn prefix hit rate 0.000; KV usage after 3.7 %
+     {"preemptions":0.0,"prefix_hit_rate":0.0,"kv_usage":0.03717135086128742,"requests_counted":53.0,"metrics_url":"http://127.0.0.1:18122/metrics","metrics_model":"qwen4-35b-a3b"}
+PASS [cliff/gpu-health] N16 runtime: VRAM free >= 1024 MiB on every GPU during the deep prefill and after the run, same GPUs after, ECC not reported by GPU(s) [0, 1], no Xids, lowest VRAM free over 13 sample(s) during the deep prefill: GPU 0 2031 MiB, GPU 1 2027 MiB
+     {"gpus":[{"index":0,"name":"NVIDIA GeForce RTX 5090","total_mib":32607,"free_mib":2031,"ecc_uncorrected":null},{"index":1,"name":"NVIDIA GeForce RTX 5090","total_mib":32607,"free_mib":2027,"ecc_uncorrected":null}],"xid":[],"vram_sampled":{"samples":13,"min_free_mib":{"0":2031,"1":2027},"errors":0,"last_error":null}}
+PASS [cliff/host-memory] N16 runtime: host RAM available 9370 MiB before, 9313 MiB after; swap used 4144 MiB before, 4132 MiB after
+     {"available_mib_before":9370,"available_mib_after":9313,"swap_used_mib_before":4144,"swap_used_mib_after":4132,"min_host_available_mib":4096}
+by category: agent 58 pass | correctness 7 pass | interactivity 5 pass | speed 1 pass | hardware 3 pass | operations 10 pass
+PASS: 84 pass, 0 fail, 0 warn, 0 skip (43.003s)

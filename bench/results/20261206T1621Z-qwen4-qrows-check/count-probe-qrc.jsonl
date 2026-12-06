@@ -1,0 +1,9 @@
+{"stream": 0, "prompt_tokens": 351, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 1, "prompt_tokens": 821, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 2, "prompt_tokens": 1291, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 3, "prompt_tokens": 1761, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 4, "prompt_tokens": 2231, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 5, "prompt_tokens": 2701, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 6, "prompt_tokens": 3171, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 7, "prompt_tokens": 3641, "completion_tokens": 6393, "lines": 1500, "first_bad": null, "bad_text": null, "ok": true}
+COUNT_PROBE n=8 m=1500 ok=8/8

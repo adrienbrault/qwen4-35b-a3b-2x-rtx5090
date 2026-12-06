@@ -1,0 +1,8 @@
+{"tag": "dflash2", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.031, "prefill_tok_s": 23320, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "dflash2", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.023, "prefill_tok_s": 23510, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "dflash2", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.015, "prefill_tok_s": 23704, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "dflash2", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23510, "max_bg_gap_ms_median": null}
+{"tag": "dflash2", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.235, "prefill_tok_s": 19474, "bg": 4, "max_bg_gap_ms": 97}
+{"tag": "dflash2", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.239, "prefill_tok_s": 19416, "bg": 4, "max_bg_gap_ms": 97}
+{"tag": "dflash2", "rep": 2, "prompt_tokens": 24049, "ttft_s": 5.083, "prefill_tok_s": 4731, "bg": 4, "max_bg_gap_ms": 95}
+{"tag": "dflash2", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19416, "max_bg_gap_ms_median": 97}
