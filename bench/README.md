@@ -33,7 +33,7 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261206T131659Z-qwen4-r6`](results/20261206T131659Z-qwen4-r6) | Image r6: bake record, gate PASS 85/0/0, qualify, identity, prefill probe, and the known-answer probe runs on r5 and r6 (below). |
 | [`20261206T1613Z-qwen4-cand-sample`](results/20261206T1613Z-qwen4-cand-sample) | Candidate-exchange sampling (r7) before baking. `quick/` and `full/`: a two-card microbenchmark (of the same three files as the r7 overlay, by SHA-256) that runs both samplers on the same logits: per-class `[requests, mismatches]` (greedy, top-k, top-p, the top-p residual), 4 × 100,096 sampled draws compared, and the time saved per step. The rest: a verify boot (`FLAN_CAND_SAMPLE=verify`): gate, known-answer probe, sampled probe, prefill probe and the server log's verify counters. |
 | [`20261206T1621Z-qwen4-qrows-check`](results/20261206T1621Z-qwen4-qrows-check) | The drafter's K + 1 query rows (r7) before baking: a check boot that ran the K + 1-row and the 8-row draft side by side and logged how often the drafts were identical; gate, known-answer, sampled and count probes, prefill probe, server log extract. |
-| [`20261206T171703Z-qwen4-r7`](results/20261206T171703Z-qwen4-r7) | Image r7, the served image: bake record, gate PASS 85/0/0, qualify, identity, known-answer and sampled probes, prefill probe, and a verify boot of the r7 image (`sampled-verify-c2`/`-c4`/`-c8`, `serverlog-verify.txt`). |
+| [`20261206T171703Z-qwen4-r7`](results/20261206T171703Z-qwen4-r7) | Image r7, the served image: bake record; from its qualify boot (20261206T172324Z) the vLLM boot log (`boot-qualify.log`: KV pool, memory per card, the n-gram table's placement) and host memory snapshot (`host-mem-qualify.txt`), gate PASS 85/0/0, qualify, identity, known-answer and sampled probes, prefill probe; and an earlier verify boot of the r7 image (`sampled-verify-c2`/`-c4`/`-c8`, `serverlog-verify.txt`). |
 
 ### Screen arms
 
@@ -67,7 +67,7 @@ Cold prefill rate, alone and beside decoding streams: each rep sends a salted pr
 for bg in 0 4; do python3 -I bench/prefill_probe.py --base http://127.0.0.1:18022 --ctx 32000 --reps 3 --bg $bg --tag <arm>; done
 ```
 
-on the arm's own boot, after its screen blocks or after its gate. `prefill-r7.jsonl` ran on the r7 image's first boot, after the gate and before qualify, while kernels were still compiling into the new image's cache (13,260 tok/s median alone); the README's prefill figure is qualify's own prefill cell.
+on the arm's own boot, after its screen blocks or after its gate. `prefill-r7.jsonl` ran on the r7 qualify boot, after the gate and before qualify. Alone it read 13,260 tok/s median, against 23,378 to 23,798 on every other archived boot; beside four streams its first run read 8,934 and the next two 19,837 and 19,808. The recorded explanation is kernels compiling at their first use on that boot, which these files do not measure. The README's prefill figure is qualify's own prefill cell, measured afterwards on the same boot.
 
 ### `known_answer_probe.py`
 
