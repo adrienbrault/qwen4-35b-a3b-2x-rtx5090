@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+# Image and overlays
+
+The served image is the public `vllm/vllm-openai:qwen4` image (index digest `sha256:63a160da…`, pulled 2026-12-04) with 14 Python files replaced or added under `/usr/local/lib/python3.14/dist-packages/vllm`, from 18 overlay files in four stages (a later stage can replace an earlier stage's file). [`Dockerfile`](Dockerfile) builds them; each stage copies its files, checks them against the stage's `SHA256SUMS`, parses them, greps for the marker each overlay carries and imports vLLM.
+
+```bash
+docker build --target r7 -t qwen4-35b-a3b-dflash2:r7 docker/
+```
+
+The build context is this directory: every `COPY` source lies under [`overlay/`](overlay). The measured r7 image has the ID `sha256:32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad` ([bake record](../bench/results/20261206T171703Z-qwen4-r7/bake.json)); its 22 staged files are the files in `overlay/`, byte for byte. A rebuild from the same files and base digest is not guaranteed to reproduce that ID, because the ID also covers layer metadata.
+
+`scripts/check-overlay.py` repeats the build-time checks without Docker: it replays each stage's `COPY` lines into a scratch tree and runs the stage's `sha256sum -c`, `ast.parse` and `grep -q` checks there.
+
+## Stages
+
+| Stage | Files (path under the vllm package) | What it changes | Switch at run time |
+| --- | --- | --- | --- |
+| r4 | `models/qwen4_exp/nvidia/model.py`, `model_executor/models/config.py`, `models/qwen4_exp/common/qsa_indexer.py` | Qwen4's decoder hands the DFlash2 drafter the attention-branch input of layers 20, 24, 28, 32 and 36 (the drafter's `target_layer_ids` plus one, as vLLM numbers them); the speculative-method guard admits `dflash`; the QSA indexer's raw-key ring rounds up to a size that divides the 2,240-token attention block, so 5 to 8 drafted tokens boot | none: the launcher's speculative config selects DFlash2 |
+| r4 | `models/qwen4_exp/nvidia/low_latency_gemm.py`, `model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py` | an SM120 entry in Qwen4's decode-GEMM table (vLLM pull request #71869's table, with configs from the author's cold-L2 microbench replacing or adding token counts) and SM120 plans for vLLM's CuTe skinny GEMM | none |
+| r5 | `models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py` | the fused hyper-connection down-projection + SiLU picks its split-K partition from an SM120 table instead of the SM100 one; the kernel and its bf16 epilogue are unchanged | `FLAN_HC_SM120_TABLE=0` |
+| r5 | `models/qwen4_exp/nvidia/low_latency_gemm.py` | the 32-, 40- and 80-row verify GEMMs on the image's CuTe split-K kernel | `FLAN_LLGEMM_MIDM=0` |
+| r5 | `v1/attention/backends/flash_attn.py`, `v1/attention/backends/flan_window_split.py`, `v1/worker/gpu/spec_decode/dflash/speculator.py` | the drafter's sliding-window attention runs as FlashAttention-2 split-KV over a block table trimmed to the 2,048-token window; schedule `FLAN_DFLASH_WINDOW_SPLITS=1-2:16,3-8:8` (16 KV splits at 1 to 2 running requests, 8 at 3 to 8, upstream attention above) | `FLAN_DFLASH_WINDOW_SPLITS=0` |
+| r6 | `models/qwen4_exp/nvidia/low_latency_gemm.py` | Triton split-K for the verify GEMMs the CuTe kernel does not win | `FLAN_LLGEMM_MIDM_TRITON=0` |
+| r6 | `v1/worker/gpu/spec_decode/dflash/config.py`, `v1/worker/gpu/spec_decode/dflash/utils.py` | the drafter's top-16 candidate pass reads an nvfp4 copy of the shared lm_head (`"draft_lm_head_quantization":"nvfp4"`); the target verifies with its own BF16 head | the launcher adds the option only for images labelled r6 or later |
+| r6 | `models/qwen4_exp/nvidia/model.py` | adds `compute_logits_local`, which `--enable-batch-sharded-sampling` needs: each card samples half of the requests from vocabulary shards | the launcher adds the flag only for images labelled r6 or later |
+| r7 | `v1/worker/gpu/sample/cand_exchange.py`, `v1/worker/gpu/model_runner.py`, `v1/sample/ops/topk_topp_sampler.py` | candidate-exchange sampling: each card sends its peer the top-K candidates of its vocabulary shard for the rows the peer samples, instead of half of every logit row (the docstring of `cand_exchange.py` has the mechanism and the exactness argument) | `FLAN_CAND_SAMPLE=0`; `FLAN_CAND_SAMPLE_TOPP=0` makes steps with top-p rows take the r6 path |
+| r7 | `v1/worker/gpu/spec_decode/dflash/speculator.py` | the drafter computes K + 1 query rows when the scheduler drafts K < 7 (5 rows at 5 to 16 running requests), instead of 8 | `FLAN_DFLASH_QROWS=` (empty) |
+
+The `FLAN_` prefix of the switches and the marker comments and log lines inside the files are what the measured image carries; they are kept as built. `FLAN_CAND_SAMPLE=verify` runs both sampling paths on every eligible step, serves the r6 path's tokens and logs mismatch counters; it is the mode of the verification boots in `bench/results/`.
+
+## Generators
+
+[`generators/`](generators) holds the scripts that wrote the generated overlays from the base image's own files. Each one asserts every edit against the upstream text and fails when an anchor is missing. Get the base image's package directory with:
+
+```bash
+docker create --name qwen4-base vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286
+docker cp qwen4-base:/usr/local/lib/python3.14/dist-packages/vllm ./vllm-base
+docker rm qwen4-base
+```
+
+| Overlay file | Generator and inputs |
+| --- | --- |
+| r4 `model.py` | `make_dflash_overlay.py vllm-base/models/qwen4_exp/nvidia/model.py out.py` |
+| r4 `config.py` | `make_dflash_overlay.py --config vllm-base/model_executor/models/config.py out.py` |
+| r4 `qsa_indexer.py` | `make_dflash_overlay.py --qsa-ring vllm-base/models/qwen4_exp/common/qsa_indexer.py out.py` |
+| r4 `low_latency_gemm.py` | `make_llgemm_overlay.py <upstream file> <pr71869.diff> out.py <bench.jsonl>...`: needs the diff of vLLM pull request #71869 and the skinny-GEMM microbench outputs, which this repository does not include; the overlay carries the resulting table and each config's measured speed-up inline |
+| r4 `skinny_gemm_plans.py` | `make_skinny_overlay.py <upstream file> out.py <boot.log> <bench.jsonl>...`: needs a boot log of the shape-logging overlay and the same microbench outputs, not included; the overlay carries its table inline |
+| r5 `hc_down_silu.py` | `make_hc_table_overlay.py vllm-base/models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py out.py` |
+| r5 `low_latency_gemm.py` | an earlier revision of `make_llgemm_midm_overlay.py`, before the Triton routes, which this repository does not include |
+| r5 `flash_attn.py` | `make_dflash_window_overlay.py --flash-attn vllm-base/v1/attention/backends/flash_attn.py out.py` |
+| r5 `speculator.py` | `make_dflash_window_overlay.py --speculator vllm-base/v1/worker/gpu/spec_decode/dflash/speculator.py out.py` |
+| r5 `flan_window_split.py` | `make_dflash_window_overlay.py --helper out.py` |
+| r6 `low_latency_gemm.py` | `make_llgemm_midm_overlay.py overlay/low_latency_gemm.py out.py` (from r4's file; it reads the Triton kernels from `midm_gemm_bench.py` beside it) |
+| r6 `config.py`, `utils.py` | `make_dflash_lmq_overlay.py --config vllm-base/v1/worker/gpu/spec_decode/dflash/config.py out.py` and `--utils vllm-base/v1/worker/gpu/spec_decode/dflash/utils.py out.py` |
+| r6 `model.py` | `make_bss_overlay.py overlay/model.py out.py` (from r4's file) |
+| r7 `model_runner.py`, `topk_topp_sampler.py` | `make_cand_overlay.py vllm-base out-dir` |
+| r7 `cand_exchange.py` | hand-written |
+| r7 `speculator.py` | `make_dflash_qrows_overlay.py overlay/r5/speculator.py out-dir` |
+
+Run them with `python3 -I` from this directory. On 2026-12-06 four of them were re-run from this checkout without the base image, and their outputs equal the files in `overlay/` byte for byte: r6 `model.py`, r6 `low_latency_gemm.py`, r7 `speculator.py` and r5 `flan_window_split.py`. The others read the base image's files and were not re-run here.
+
+## Credits
+
+The upstream code, pull requests and ideas each overlay builds on are listed in [THIRD_PARTY.md](../THIRD_PARTY.md).

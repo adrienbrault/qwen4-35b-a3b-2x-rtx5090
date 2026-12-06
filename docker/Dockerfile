@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: MIT
+# Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
+# Build the served release from the repository root with this directory as the context, so the COPY sources resolve
+# to docker/overlay/:  docker build --target r7 -t qwen4-35b-a3b-dflash2:r7 docker/
+# Stages:
+#   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
+#                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
+#                   the checkpoint and the compile caches stay runtime mounts (scripts/serve.sh).
+#   r5  2026-12-06  round 5 (README.md, progression): the fused hyper-connection down+SiLU on an SM120 split-K table
+#                   (hc_down_silu.py, generators/make_hc_table_overlay.py); the 32/40/80-row verify GEMMs on the CuTe
+#                   split-K kernel (low_latency_gemm.py from generators/make_llgemm_midm_overlay.py, over r4's own copy);
+#                   the drafter's sliding-window attention as FA2 split-KV over a window-trimmed block table
+#                   (flash_attn.py, speculator.py, flan_window_split.py from generators/make_dflash_window_overlay.py) with
+#                   its per-batch split schedule set below.
+#   r6  2026-12-06  round 6: Triton split-K for the 32/40/80-row verify GEMMs the CuTe kernel does not win
+#                   (low_latency_gemm.py, the extended generators/make_llgemm_midm_overlay.py, over r4's copy); the
+#                   drafter's top-16 candidate pass on an nvfp4 copy of the shared lm_head (dflash config.py and utils.py
+#                   from generators/make_dflash_lmq_overlay.py; on with "draft_lm_head_quantization":"nvfp4" in the
+#                   speculative config); batch-sharded sampling (model.py, r4's copy plus compute_logits_local from
+#                   generators/make_bss_overlay.py; on with --enable-batch-sharded-sampling). The two flags live in the
+#                   launcher (scripts/serve.sh), which adds them when the image's version label is r6 or later.
+#   r7  2026-12-06  round 7: candidate-exchange sampling (cand_exchange.py, hand-written; model_runner.py and
+#                   topk_topp_sampler.py from generators/make_cand_overlay.py) and the drafter's K + 1 query rows
+#                   (speculator.py from generators/make_dflash_qrows_overlay.py, over r5's copy), both on through ENV.
+#                   The last stage is the served release.
+# Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
+# base digest below is the only image they fit.
+
+# vllm/vllm-openai:qwen4, pulled 2026-12-04 (index digest).
+FROM vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286 AS r4
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/low_latency_gemm.py ${V}/models/qwen4_exp/nvidia/low_latency_gemm.py
+COPY overlay/skinny_gemm_plans.py ${V}/model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py
+COPY overlay/model.py ${V}/models/qwen4_exp/nvidia/model.py
+COPY overlay/config.py ${V}/model_executor/models/config.py
+COPY overlay/qsa_indexer.py ${V}/models/qwen4_exp/common/qsa_indexer.py
+COPY overlay/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS
+# The copies landed byte for byte, parse, carry their overlay markers, and the engine still imports.
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        models/qwen4_exp/nvidia/low_latency_gemm.py model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py \
+        models/qwen4_exp/nvidia/model.py model_executor/models/config.py models/qwen4_exp/common/qsa_indexer.py \
+    && grep -q "class Qwen4ExpModel(nn.Module, EagleModelMixin)" models/qwen4_exp/nvidia/model.py \
+    && grep -q '"dflash",' model_executor/models/config.py \
+    && grep -q "capacity += self.compress_ratio" models/qwen4_exp/common/qsa_indexer.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r4 AS r5
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r5/hc_down_silu.py ${V}/models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py
+COPY overlay/r5/low_latency_gemm.py ${V}/models/qwen4_exp/nvidia/low_latency_gemm.py
+COPY overlay/r5/flash_attn.py ${V}/v1/attention/backends/flash_attn.py
+COPY overlay/r5/flan_window_split.py ${V}/v1/attention/backends/flan_window_split.py
+COPY overlay/r5/speculator.py ${V}/v1/worker/gpu/spec_decode/dflash/speculator.py
+COPY overlay/r5/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r5
+# The drafter's split schedule (window bench, round 5): 16 KV splits at 1-2 running requests, 8 at 3-8, upstream
+# attention at 9-16. FLAN_HC_SM120_TABLE=0 / FLAN_LLGEMM_MIDM=0 / FLAN_DFLASH_WINDOW_SPLITS=0 at run time give back
+# r4's dispatch for each change.
+ENV FLAN_DFLASH_WINDOW_SPLITS=1-2:16,3-8:8
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r5 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py models/qwen4_exp/nvidia/low_latency_gemm.py \
+        v1/attention/backends/flash_attn.py v1/attention/backends/flan_window_split.py \
+        v1/worker/gpu/spec_decode/dflash/speculator.py \
+    && grep -q "make_hc_table_overlay.py" models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py \
+    && grep -q "make_llgemm_midm_overlay.py" models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "make_llgemm_overlay.py" models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "def flan_enable_window_split" v1/attention/backends/flash_attn.py \
+    && grep -q "flan_enable_window_split(self.vllm_config" v1/worker/gpu/spec_decode/dflash/speculator.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r5" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r5 AS r6
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r6/low_latency_gemm.py ${V}/models/qwen4_exp/nvidia/low_latency_gemm.py
+COPY overlay/r6/model.py ${V}/models/qwen4_exp/nvidia/model.py
+COPY overlay/r6/config.py ${V}/v1/worker/gpu/spec_decode/dflash/config.py
+COPY overlay/r6/utils.py ${V}/v1/worker/gpu/spec_decode/dflash/utils.py
+COPY overlay/r6/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r6
+# FLAN_LLGEMM_MIDM_TRITON=0 at run time gives back r5's GEMM dispatch; the lm_head copy and the sharded sampler are off
+# unless the launcher's flags ask for them.
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r6 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        models/qwen4_exp/nvidia/low_latency_gemm.py models/qwen4_exp/nvidia/model.py \
+        v1/worker/gpu/spec_decode/dflash/config.py v1/worker/gpu/spec_decode/dflash/utils.py \
+    && grep -q "FLAN_LLGEMM_MIDM_TRITON" models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "make_llgemm_midm_overlay.py" models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "make_bss_overlay.py" models/qwen4_exp/nvidia/model.py \
+    && grep -q "class Qwen4ExpModel(nn.Module, EagleModelMixin)" models/qwen4_exp/nvidia/model.py \
+    && grep -q "make_dflash_lmq_overlay.py" v1/worker/gpu/spec_decode/dflash/config.py \
+    && grep -q "make_dflash_lmq_overlay.py" v1/worker/gpu/spec_decode/dflash/utils.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r6" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r6 AS r7
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r7/cand_exchange.py ${V}/v1/worker/gpu/sample/cand_exchange.py
+COPY overlay/r7/model_runner.py ${V}/v1/worker/gpu/model_runner.py
+COPY overlay/r7/topk_topp_sampler.py ${V}/v1/sample/ops/topk_topp_sampler.py
+COPY overlay/r7/speculator.py ${V}/v1/worker/gpu/spec_decode/dflash/speculator.py
+COPY overlay/r7/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r7
+# Candidate-exchange sampling (generators/make_cand_overlay.py) and the drafter's K + 1 query rows
+# (generators/make_dflash_qrows_overlay.py), on by default like the window split; FLAN_CAND_SAMPLE=0 and an empty
+# FLAN_DFLASH_QROWS at run time give back r6's paths.
+ENV FLAN_CAND_SAMPLE=1 FLAN_DFLASH_QROWS=1
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r7 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        v1/worker/gpu/sample/cand_exchange.py v1/worker/gpu/model_runner.py v1/sample/ops/topk_topp_sampler.py \
+        v1/worker/gpu/spec_decode/dflash/speculator.py \
+    && grep -q "make_cand_overlay.py" v1/worker/gpu/model_runner.py \
+    && grep -q "make_cand_overlay.py" v1/sample/ops/topk_topp_sampler.py \
+    && grep -q "^class CandExchange" v1/worker/gpu/sample/cand_exchange.py \
+    && grep -q "make_dflash_qrows_overlay.py" v1/worker/gpu/spec_decode/dflash/speculator.py \
+    && grep -q "flan_enable_window_split(self.vllm_config" v1/worker/gpu/spec_decode/dflash/speculator.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r7" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"

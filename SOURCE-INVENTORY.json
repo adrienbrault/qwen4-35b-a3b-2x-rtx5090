@@ -1,0 +1,21 @@
+{
+  "schema": "serve-kit/source-inventory/v1",
+  "files": [
+    {
+      "path": "docker/overlay/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r5/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r6/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r7/SHA256SUMS",
+      "spdx": "MIT"
+    }
+  ]
+}
