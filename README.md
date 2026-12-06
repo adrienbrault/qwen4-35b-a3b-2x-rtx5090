@@ -2,7 +2,7 @@
 
 <!-- serve-kit:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2, measured 2026-12-06](docs/img/recipe-card-eb9a1973.png)
+![Recipe card: qwen4-35b-a3b-dflash2, measured 2026-12-06](docs/img/recipe-card-2cd9b4b7.png)
 
 <!-- serve-kit:card:end -->
 
@@ -14,16 +14,18 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - [`primitive-ai/Qwen4-35B-A3B-NVFP4A16`](https://huggingface.co/primitive-ai/Qwen4-35B-A3B-NVFP4A16) (revision `038c3e15`: NVFP4 W4A16 routed experts, FP8 n-gram embedding table, BF16 elsewhere; text and image inputs; Apache-2.0).
   - Paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (revision `cb9d9b21`, downloaded from source rather than redistributed).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
-  - `vllm/vllm-openai:qwen4` (`sha256:63a160da…`, TP2) with 18 overlay files across four stages; served release `r7` (`sha256:32686201…`) adds SM120 GEMM tables, split-K verify GEMMs, split-KV drafter window attention and candidate-exchange sampling.
+  - `vllm/vllm-openai:qwen4` (`sha256:63a160da…`, TP2) with 21 overlay files across five stages; served release `r8` (`sha256:e5e167b5…`) adds SM120 GEMM tables, split-K verify GEMMs, split-KV drafter window attention, candidate-exchange sampling and Gated DeltaNet state replay.
 - **Window and KV pool** ([Boot log][boot-log])
   - `262,144` tokens per request (`245,760` client window plus `16,384` output margin), across `16` concurrent slots sharing `1,730,150` FP8 KV tokens (`6.60×` the full window).
-  - `12.94 GiB` weights, `0.75 GiB` CUDA graphs, and `16.6 GiB` KV cache per GPU; minimum free VRAM during a 257K cold prefill was `2,019 MiB`.
+  - `12.94 GiB` weights, `0.75 GiB` CUDA graphs, and `16.6 GiB` KV cache per GPU; minimum free VRAM during a 256K cold prefill was `2,017 MiB`.
 - **Enabled features** ([Served configuration](#served-configuration))
-  - DFlash2 speculative decoding (`7` drafts at 1–4 requests, `4` at 5–16), prefix caching with `cached_tokens` in usage, chunked prefill, vision inputs (up to 16 images per prompt), reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh`), and automatic tool calls.
+  - DFlash2 speculative decoding (`7` drafts at 1–4 requests, `4` at 5–16), Gated DeltaNet state replay at 5–16 requests, prefix caching with `cached_tokens` in usage, chunked prefill, vision inputs (up to 16 images per prompt), reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh`), and automatic tool calls.
 
 ## Numbers
 
-Measured on December 6, 2026 UTC (`17:27 UTC`) on one boot of release `r7` (`sha256:32686201…`) at stock GPU power limits (`575 W` / `600 W`) and temperature zero. Per-stream decode is the median output rate from first to last token; aggregate decode is summed over the concurrent overlap window (never per-stream rate multiplied by concurrency). [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
+Measured on December 6, 2026 UTC (`20:23 UTC`) on one boot of release `r8` (`sha256:e5e167b5…`) at stock GPU power limits (`575 W` / `600 W`) and temperature zero. Per-stream decode is the median output rate from first to last token; aggregate decode is summed over the concurrent overlap window (never per-stream rate multiplied by concurrency). [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
+
+This is the third of three qualify runs on that boot, and the first with a passing gate attached. Between runs, per-stream rates moved by up to 20 % at one stream, and cached code at 16 streams read 3,129 to 4,728 tok/s summed, on r7 as on r8, while each cell's median engine step moved by at most 0.12 ms across r8's three runs. Every run is listed in [bench/README.md](bench/README.md#qualify-runs-of-r7-and-r8).
 
 ![Decode: per-stream rate and summed rate at 1, 4, 8 and 16 streams, for fresh prompts, fresh prompts with one long-context stream, and cached code](docs/img/decode.svg)
 
@@ -32,32 +34,38 @@ Measured on December 6, 2026 UTC (`17:27 UTC`) on one boot of release `r7` (`sha
 
 **Fresh prompts (floor cells):** ~2,100-token uncached prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~65K cached code prompts per stream, 2,048 forced output tokens. [Full table][qualify-txt]
 
-| Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 635.8 | 615.8 | 581.9 | 0.10 / 0.10 |
-| Fresh prompts | 4 | 40 | 434.9 | 1,684.9 | 1,526.3 | 0.13 / 0.38 |
-| Fresh prompts | 8 | 40 | 287.0 | 2,320.3 | 2,099.7 | 0.13 / 0.74 |
-| Fresh prompts | 16 | 40 | 210.8 | 3,249.4 | 2,708.7 | 0.15 / 1.40 |
-| Fresh + 1 long stream | 16 | 44 | 207.0 | 3,181.7 | 2,748.5 | 0.20 / 1.40 |
-| Cached code (`65K`) | 1 | 1 | 843.5 | 843.5 | 829.7 | 0.04 / 0.04 |
-| Cached code (`65K`) | 16 | 16 | 286.9 | 4,675.9 | 4,193.6 | 0.48 / 1.11 |
+| Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) | Step (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh prompts | 1 | 12 | 562.9 | 597.0 | 564.8 | 0.10 / 0.11 | 5.23 |
+| Fresh prompts | 4 | 40 | 402.2 | 1,616.3 | 1,460.5 | 0.12 / 0.37 | 7.55 |
+| Fresh prompts | 8 | 40 | 311.9 | 2,463.3 | 2,143.3 | 0.13 / 0.74 | 8.35 |
+| Fresh prompts | 16 | 40 | 224.2 | 3,379.6 | 2,833.9 | 0.15 / 1.44 | 11.55 |
+| Fresh + 1 long stream | 16 | 45 | 218.7 | 3,363.4 | 2,824.1 | 0.22 / 1.41 | 11.80 |
+| Cached code (`65K`) | 1 | 1 | 839.3 | 839.3 | 818.1 | 0.06 / 0.06 | 5.37 |
+| Cached code (`65K`) | 16 | 16 | 190.1 | 3,244.3 | 2,722.0 | 0.37 / 1.85 | 11.56 |
+
+Step is the engine's median decode step. Cached code at 16 streams steps at 11.56 ms here and at 11.45 ms in the run that read 4,728 tok/s summed, with 3.40 and 3.44 tokens per step: this run lost its time outside decode steps.
 
 | Cold prefill | Requests | Input tok/s | TTFT p50 / p99 (s) |
 | --- | ---: | ---: | ---: |
-| `65,681` tokens, uncached | 3 | 23,443.6 | 2.80 / 2.80 |
-| `257,167` tokens, uncached ([Gate report][gate-txt]) | 1 | 22,336 | 11.5 / 11.5 |
+| `65,908` tokens, uncached | 3 | 23,471.6 | 2.81 / 2.81 |
+| `256,297` tokens, uncached ([Gate report][gate-txt]) | 1 | 22,260 | 11.5 / 11.5 |
 
 </details>
 
 ![Time to first token, p50 and p99, per cell](docs/img/ttft.svg)
 
+- **Engine step time against r7, same evening** ([r8 qualify][qualify-txt] · [r7 repeat][r7-repeat-txt] · [screen][verdict-r8])
+  - Median decode step at 16 streams: `11.55 ms` against `12.14 ms` on fresh prompts and `11.56` against `12.12` on cached code; at 8 streams `8.35` against `8.58`; at 1 and 4 streams within `0.04 ms`, since replay is off below 5 requests.
+  - A three-pair screen against the r7 image reads steps `4.7%` (code) and `4.8%` (prose) shorter at 16 streams and `1.0%` / `2.0%` at 8; at 1 to 4 streams `0.8–1.1%` longer, where its verdict is undecided.
 - **Long context and prefix reuse (2026-12-06 UTC)** ([Gate report][gate-txt])
-  - Cold `257,167`-token prefill reached first token in `11.5 s` (`22,336 tok/s`); resent, it hit `0.12 s` TTFT with `255,360` tokens served from the prefix cache, and recalled a needle at `10%` depth.
-  - With that 257K stream decoding among 16 concurrent streams, aggregate decode held `4,516 tok/s` against `4,674 tok/s` for 16 short streams alone.
+  - Cold `256,297`-token prefill reached first token in `11.5 s` (`22,260 tok/s`); resent, it hit `0.10 s` TTFT with `255,360` tokens served from the prefix cache, and recalled a needle at `10%` depth.
+  - With that 256K stream decoding among 16 concurrent streams, aggregate decode held `4,812 tok/s` against `4,953 tok/s` for 16 short streams alone.
 - **Mixed prefill contention (2026-12-06 UTC)** ([Gate report][gate-txt])
-  - While a `33,321`-token cold prompt prefilled in `2.0 s` (`2,048`-token chunks), the longest inter-token gap across 15 concurrent decoding streams was `99 ms`.
+  - While a `33,070`-token cold prompt prefilled in `2.0 s` (`2,048`-token chunks), the longest inter-token gap across 15 concurrent decoding streams was `100 ms`.
 - **Verification gate (2026-12-06 UTC)** ([Gate report][gate-txt])
-  - Full strict gate passed `85 / 85` (`0` fail, `0` warn): vision history, prefix cache, efforts (`low`/`high`/`xhigh`), reasoning history, tool calls, 16-agent replay, mid-stream cancellation, long-context concurrency, and GPU/host health.
+  - Full strict gate passed `85 / 85` (`0` fail, `0` warn) on its second run on the qualify boot: vision history, prefix cache, efforts (`low`/`high`/`xhigh`), reasoning history, tool calls, 16-agent replay, mid-stream cancellation, long-context concurrency, and GPU/host health.
+  - The first run passed `84` with one warning: a `32,961`-token cold prefill took `6.1 s`, and 14 of the 15 decoding streams finished before it did, so the mixed-prefill check had no window to measure ([first gate report][gate-first-txt]).
 
 ## Quick start
 
@@ -67,7 +75,7 @@ Requires x86-64 Linux, two RTX 5090s (32 GB each), 64 GB host RAM, CUDA 13 drive
 cp scripts/host.env.example scripts/host.env   # set MODEL_DIR, DRAFT_DIR, CACHE_ROOT
 . scripts/host.env
 scripts/fetch.sh && scripts/fetch-dflash2.sh   # downloads pinned revisions (SHA-256 verified)
-docker build --target r7 -t qwen4-35b-a3b-dflash2:r7 docker/
+docker build --target r8 -t qwen4-35b-a3b-dflash2:r8 docker/
 scripts/serve.sh                               # listens on 127.0.0.1:18022 (no API key)
 docker logs -f qwen4-35b-a3b
 ```
@@ -76,9 +84,13 @@ docker logs -f qwen4-35b-a3b
 
 ## How the configuration fits and scales
 
+- **Gated DeltaNet state replay (`r8`)**
+  - At 5–16 running requests each Gated DeltaNet layer stores one fp32 state per request per step, plus a log of the drafted tokens' update terms, and replays the accepted tokens at the next step, instead of storing a state per drafted token. At 1–4 requests vLLM's own kernel runs.
+  - The replay kernel starts from vLLM's Triton port of the decode kernel and updates the state with the same operations in the same order, so a replayed state equals the one it would have stored ([lossless checks](#method-caveats-and-repository-map)).
+  - Shortens decode steps by `4.7–4.8%` at `c16` and `1.0–2.0%` at `c8` against `r7` ([r8 verdict][verdict-r8]); an earlier two-pair screen of the same overlay on the r7 image read `5.4%` at `c16` ([verdict][verdict-gr]).
 - **Lossless DFlash2 speculative decoding (`r4`)**
   - Proposes `7` draft tokens per step at 1–4 active requests and `4` at 5–16, while the target model verifies every token against its own distribution.
-  - Replaces the checkpoint's 3-token MTP layer, lifting `c1` fresh decode from `474` to `636 tok/s` and `c16` cached code from `3,682` to `4,676 tok/s` ([MTP baseline][mtp-qualify] vs [r7 qualify][qualify-txt]).
+  - Replaces the checkpoint's 3-token MTP layer, lifting `c1` fresh decode from `474` to `612 tok/s` and `c16` cached code from `3,682` to `4,316 tok/s` ([MTP baseline][mtp-qualify] vs [r4 qualify][qualify-r4-txt]).
 - **SM120 GEMM tables and split-K verify kernels (`r5`–`r6`)**
   - Adds SM120 split-K tables for the hyper-connection down-projection + SiLU, routes 32/40/80-row verify GEMMs to CuTe split-K, and uses Triton split-K for the remaining verify GEMMs.
   - Cuts decode step time by `5.8–8.1%` at `c1–c8` in `r5` with zero KV pool loss ([r5 verdict][verdict-r5]).
@@ -90,16 +102,18 @@ docker logs -f qwen4-35b-a3b
   - Together cut step time by `4.1–6.7%` across `c4–c16` (`r6` + `r7`) while costing `1.4%` KV pool (`1.75M → 1.73M` tokens) ([r6 verdict][verdict-r6] · [r7 verdict][verdict-r7]).
 - **Chunked prefill and host-RAM n-gram table**
   - Caps concurrent prefill chunks at `2,048` tokens (`--long-prefill-token-threshold 2048`) while allowing `8,192`-token batches when a prompt runs alone.
-  - Keeps the FP8 n-gram embedding table in pinned host memory (`~33 GiB` shared across both TP workers on the 64 GB host, leaving `~8.5 GiB` available during the gate run; [memory snapshot][host-mem]).
+  - Keeps the FP8 n-gram embedding table in pinned host memory (`~33 GiB` shared across both TP workers on the 64 GB host, leaving `8.9 GiB` available after the r8 boot ([memory snapshot][host-mem]) and `7.3–8.4 GiB` around the gate run).
 
 ## Progression across served configurations
 
-Newest first. Earlier configurations appear only in this section; every other section describes release `r7`.
+Newest first. Earlier configurations appear only in this section; every other section describes release `r8`. The `20:30` r7 row is not a later release: it is a repeat qualify of the r7 image on its own boot after r8's, run as a same-evening control.
 
 <!-- serve-kit:progression:start variant=base -->
 
 | Measured (UTC) | Model | Image | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT p50 c1 (s) | TTFT p50 c16 (s) | Receipt |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2026-12-06 20:30 | qwen4-35b-a3b | r7 | 662.4 (618.5) | 1,629.8 (390.1) | 2,374.9 (305.8) | 3,170.3 (209.3) | 0.10 | 0.22 | `03ce8972` |
+| 2026-12-06 20:23 | qwen4-35b-a3b | r8 | 597.0 (562.9) | 1,616.3 (402.2) | 2,463.3 (311.9) | 3,379.6 (224.2) | 0.10 | 0.15 | `b44ef1aa` |
 | 2026-12-06 17:27 | qwen4-35b-a3b | r7 | 615.8 (635.8) | 1,684.9 (434.9) | 2,320.3 (287.0) | 3,249.4 (210.8) | 0.10 | 0.15 | `3de03f33` |
 | 2026-12-06 13:23 | qwen4-35b-a3b | r6 | 623.8 (580.1) | 1,597.3 (410.8) | 2,288.6 (279.4) | 3,061.6 (197.8) | 0.10 | 0.24 | `a87b12de` |
 | 2026-12-06 12:01 | qwen4-35b-a3b | r5 | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10 | 0.31 | `6ecf0f28` |
@@ -113,16 +127,17 @@ Each stage below was gated on paired alternating-block screens by engine step ti
 
 | Stage | What changed | Step-time gain vs previous stage | Evidence |
 | --- | --- | --- | --- |
-| **r7** | Candidate-exchange sampling + `K + 1` drafter query rows | `+0.6%` c1 · `+1.4%` c4 · `+2.8%` c8 · `+4.5%` c16 | [Verdict][verdict-r7] · [Qualify][qualify-dir] |
+| **r8** | Gated DeltaNet state replay at 5–16 requests | `−1.0%` c1 · `−0.8%` c4 · `+1.0%` c8 · `+4.7%` c16 (three pairs) | [Verdict][verdict-r8] · [Qualify][qualify-dir] |
+| **r7** | Candidate-exchange sampling + `K + 1` drafter query rows | `+0.6%` c1 · `+1.4%` c4 · `+2.8%` c8 · `+4.5%` c16 | [Verdict][verdict-r7] · [Qualify][qualify-r7] |
 | **r6** | NVFP4 drafter `lm_head` + batch-sharded sampling + Triton split-K | `+2.9%` c1 · `+6.2%` c4 · `+6.7%` c8 · `+6.0%` c16 | [Verdict][verdict-r6] · [Qualify][qualify-r6] |
 | **r5** | SM120 split-K `hc` table + CuTe split-K verify GEMMs + split-KV drafter attention | `+8.1%` c1 · `+5.8%` c4 · `+6.8%` c8 · `+1.3%` c16 | [Verdict][verdict-r5] · [Qualify][qualify-r5] |
-| **r4** | DFlash2 drafter (`7/4` drafts) + QSA indexer ring fix + SM120 decode GEMM tables | First served DFlash2 image (`+34%` c1 vs MTP¹) | [Qualify][qualify-r4] |
+| **r4** | DFlash2 drafter (`7/4` drafts) + QSA indexer ring fix + SM120 decode GEMM tables | First served DFlash2 image (`+29%` c1 vs MTP¹) | [Qualify][qualify-r4] |
 
 ¹ Pre-DFlash2 baseline on unmodified `vllm/vllm-openai:qwen4` with 3-token MTP (2026-12-05 `23:28 UTC`): `474 tok/s` c1 fresh, `2,750 tok/s` c16 fresh, `3,682 tok/s` c16 cached code ([MTP qualify][mtp-qualify]).
 
 ## Served configuration
 
-[`scripts/serve.sh`](scripts/serve.sh) launches release `r7` (`sha256:32686201…`) on `127.0.0.1:18022` with every overlay enabled via image environment variables ([all switches and rollbacks](docs/CONFIGURATION.md)).
+[`scripts/serve.sh`](scripts/serve.sh) launches release `r8` (`sha256:e5e167b5…`) on `127.0.0.1:18022` with every overlay enabled via image environment variables ([all switches and rollbacks](docs/CONFIGURATION.md)).
 
 | Item | Setting |
 | --- | --- |
@@ -130,7 +145,7 @@ Each stage below was gated on paired alternating-block screens by engine step ti
 | Request and cache | <ul><li>`262,144` max context (`245,760` client window + `16,384` margin), `16` concurrent slots</li><li>`fp8` KV cache (`1,730,150` tokens, `6.60×` window) and `fp8` sparse-attention indexer cache</li><li>Prefix caching on with `cached_tokens` reported (`--enable-prefix-caching --enable-prompt-tokens-details`)</li></ul> |
 | Scheduling | <ul><li>Async scheduling and chunked prefill (`--async-scheduling --enable-chunked-prefill`)</li><li>`8,192`-token max batch budget paired with `--long-prefill-token-threshold 2048`</li></ul> |
 | Speculative decode | <ul><li>RadixArk DFlash2 drafter: `7` draft tokens at 1–4 active requests, `4` at 5–16</li><li>NVFP4 drafter `lm_head` for proposals (BF16 target verification), split-KV 2,048-token drafter window attention, `K + 1` query rows</li></ul> |
-| GPU execution | <ul><li>Humming NVFP4 MoE backend (`--moe-backend humming`)</li><li>SM120 split-K `hc` table, CuTe and Triton split-K verify GEMMs, batch-sharded + candidate-exchange sampling</li><li>`VLLM_USE_RUST_FRONTEND=1`, `VLLM_ENGINE_READY_TIMEOUT_S=1800`</li></ul> |
+| GPU execution | <ul><li>Humming NVFP4 MoE backend (`--moe-backend humming`)</li><li>SM120 split-K `hc` table, CuTe and Triton split-K verify GEMMs, batch-sharded + candidate-exchange sampling</li><li>Gated DeltaNet state replay at 5–16 running requests (`FLAN_GDN_REPLAY=5-16`)</li><li>`VLLM_USE_RUST_FRONTEND=1`, `VLLM_ENGINE_READY_TIMEOUT_S=1800`</li></ul> |
 | API and multimodal | <ul><li>OpenAI-compatible endpoint with `qwen4` reasoning and tool-call parsers (`--enable-auto-tool-choice`)</li><li>Up to `16` images per prompt (`--limit-mm-per-prompt`), keeping full screenshot history across turns</li></ul> |
 
 ## Hardware
@@ -138,34 +153,43 @@ Each stage below was gated on paired alternating-block screens by engine step ti
 | Part | Details |
 | --- | --- |
 | GPUs | <ul><li>Two NVIDIA RTX 5090 (`32,607 MiB` GDDR7 each), PCIe Gen5 x8/x8, no NVLink</li><li>Stock power limits (`575 W` and `600 W`); power draw not logged</li></ul> |
-| Host and memory | <ul><li>AMD Ryzen 7 9800X3D</li><li>64 GB DDR5 (`61,824 MiB` visible; `~33 GiB` pinned shared memory for the FP8 n-gram table, `~8.5 GiB` available under serving load)</li></ul> |
+| Host and memory | <ul><li>AMD Ryzen 7 9800X3D</li><li>64 GB DDR5 (`61,824 MiB` visible; `~33 GiB` pinned shared memory for the FP8 n-gram table, `8.9 GiB` available after the r8 boot)</li></ul> |
 
 ## Method, caveats and repository map
 
 - **Method** ([Benchmark docs](bench/README.md))
-  - All `## Numbers` figures come from one `2026-12-06` boot of `r7` (`85/85` strict gate followed by `qualify`). Overlay bytes in `docker/overlay/` match the measured images (`python3 scripts/check-overlay.py` verifies them without Docker).
+  - All `## Numbers` figures come from one `2026-12-06` boot of `r8` (the `85/85` strict gate run followed by the third `qualify` run; the other runs are in [bench/README.md](bench/README.md#qualify-runs-of-r7-and-r8)). Overlay bytes in `docker/overlay/` match the measured images (`python3 scripts/check-overlay.py` verifies them without Docker).
 - **Non-deterministic greedy forks (GDN attention)**
   - vLLM's Gated DeltaNet attention does not support `VLLM_BATCH_INVARIANT=1`, so identical greedy runs can fork at near-tie tokens across batch shapes (5 of 6 identity prompts diverged at tokens 12–99 between boots of the same image; [qualify table][qualify-txt]).
 - **Lossless verification and sampling fast path**
   - Target verification preserves the target distribution; `r7` candidate-exchange sampling is bit-identical for greedy and top-k and recorded `0` mismatches across `847` greedy + `6,712` top-p verified request-steps on `r7` (with opt-out env switches documented in [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
+  - `r8` state replay ([measurements](bench/README.md#gated-deltanet-replay-microbenchmark)): in a 4,000-step microbenchmark on each card, replayed states and outputs were bit-identical to the replay kernel's direct path. That kernel matches vLLM's Triton port bit for bit (on the steps that share the port's tile) and differs from vLLM's CUDA kernel, which `r7` runs at 5–16 requests, by at most `36–55` ulp of each state's largest element, a rounding-order difference.
+  - A canary boot that fills every state cell replay leaves stale with NaN passed its probes: counting to 2,500 in 12 streams and up to 1,500 in 24 staggered streams, `39/39` sampled requests, gate `84` + one host-swap warning, and known answers `53/54`, the miss a bold `**Canberra**` at one stream, where replay is off ([canary files][qualify-dir]).
+  - Decode against prefill on the same tokens, at 16 streams: logprob gap `0.080` mean and `1.11` p99 on `r8`, against `0.082–0.087` and `1.17–1.21` on `r7` ([decode agreement](bench/README.md#decode_agreepy)).
 - **Host RAM and prefill contention**
-  - The pinned n-gram table leaves `~8.5 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside the server. Beside a `61,486`-token cold prefill, a concurrent decoding stream ran at `19.7` steps/s vs `192.9` uncontended ([Gate report][gate-txt]).
+  - The pinned n-gram table leaves about `7–9 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside the server. Beside a `61,284`-token cold prefill, a concurrent decoding stream ran at `19.0` steps/s vs `190.1` uncontended ([Gate report][gate-txt]).
 - **Repository map**
   - **Build and config:** [Docker & overlays](docker/README.md) · [Launcher & profile](scripts) · [Switches & rollbacks](docs/CONFIGURATION.md)
   - **Benchmarks and licences:** [Probes & raw results](bench/README.md) · [Third-party licences](THIRD_PARTY.md)
 
 Original work in this repository uses the [MIT licence](LICENSE). Third-party components and model assets keep their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-[boot-log]: bench/results/20261206T171703Z-qwen4-r7/boot-qualify.log
-[qualify-dir]: bench/results/20261206T171703Z-qwen4-r7
-[qualify-json]: bench/results/20261206T171703Z-qwen4-r7/qualify.json
-[qualify-txt]: bench/results/20261206T171703Z-qwen4-r7/qualify.txt
-[gate-txt]: bench/results/20261206T171703Z-qwen4-r7/gate-r7.txt
-[host-mem]: bench/results/20261206T171703Z-qwen4-r7/host-mem-qualify.txt
+[boot-log]: bench/results/20261206T191555Z-qwen4-r8/boot-qualify.log
+[qualify-dir]: bench/results/20261206T191555Z-qwen4-r8
+[qualify-json]: bench/results/20261206T191555Z-qwen4-r8/qualify-final.json
+[qualify-txt]: bench/results/20261206T191555Z-qwen4-r8/qualify-final.txt
+[gate-txt]: bench/results/20261206T191555Z-qwen4-r8/gate-r8-rerun.txt
+[gate-first-txt]: bench/results/20261206T191555Z-qwen4-r8/gate-r8.txt
+[host-mem]: bench/results/20261206T191555Z-qwen4-r8/host-mem-qualify.txt
+[r7-repeat-txt]: bench/results/20261206T191555Z-qwen4-r8/qualify-r7-repeat.txt
 [mtp-qualify]: bench/results/20261205T232838Z-qwen4-mtp-candidate/qualify.txt
 [qualify-r4]: bench/results/20261206T014641Z-qwen4-r4
+[qualify-r4-txt]: bench/results/20261206T014641Z-qwen4-r4/qualify.txt
 [qualify-r5]: bench/results/20261206T113746Z-qwen4-r5
 [qualify-r6]: bench/results/20261206T131659Z-qwen4-r6
+[qualify-r7]: bench/results/20261206T171703Z-qwen4-r7
 [verdict-r5]: bench/results/20261206T113746Z-qwen4-r5/verdict-r5-vs-p74.md
 [verdict-r6]: bench/results/20261206T085640Z-qwen4-screens/verdict-r6img-vs-r5.md
 [verdict-r7]: bench/results/20261206T085640Z-qwen4-screens/verdict-s7-vs-r6img.md
+[verdict-r8]: bench/results/20261206T085640Z-qwen4-screens/verdict-r8img-vs-r7img.md
+[verdict-gr]: bench/results/20261206T085640Z-qwen4-screens/verdict-gr-vs-r7img.md
