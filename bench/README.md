@@ -16,7 +16,7 @@ Most files come from serve-kit, the author's serving-qualification harness, whic
 
 ### Qualify runs of r7 and r8
 
-Qualify cells move from run to run: tokens per step follow the greedy text, which forks at near-ties with the batch shape and the boot, and some cells also lose time outside decode steps. The r8 qualify boot ran qualify three times; the README quotes the third (`qualify-final`), the first with a passing gate attached (`gate-r8-rerun`, 85/0/0; the first two carry `gate-r8`'s WARN, so serve-kit marks them unpublishable). An r7 repeat on its own boot followed the same evening. Per-stream p50 / aggregate decode (tok/s), then the median engine step (ms):
+Qualify cells move from run to run: tokens per step follow the greedy text, which forks at near-ties with the batch shape and the boot, and `ceiling@c16` also depends on whether a request is preempted (below). The r8 qualify boot ran qualify three times; the README quotes the third (`qualify-final`), the first with a passing gate attached (`gate-r8-rerun`, 85/0/0; the first two carry `gate-r8`'s WARN, so serve-kit marks them unpublishable). An r7 repeat on its own boot followed the same evening. Per-stream p50 / aggregate decode (tok/s), then the median engine step (ms):
 
 | Run (UTC) | Image | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 | Prefill (tok/s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -34,7 +34,22 @@ Qualify cells move from run to run: tokens per step follow the greedy text, whic
 | r8 20:23 | 5.23 | 7.55 | 8.35 | 11.55 | 11.80 | 5.37 | 11.56 |
 | r7 20:30 | 5.26 | 7.56 | 8.58 | 12.14 | 12.26 | 5.41 | 12.12 |
 
-`ceiling@c16` reads about 4,700 tok/s summed in one run per image and 3,100 to 3,500 in the other three, with its tokens per step (3.38 to 3.46) and step time steady: the low runs lose time outside decode steps. The step times are the steadier signal. At 16 streams r8's steps take 11.45 to 11.61 ms in every run and r7's 11.89 to 12.16; at 8 streams 8.35 to 8.37 against 8.54 to 8.58; at 1 and 4 streams, where replay is off, they are within 0.05 ms of each other.
+`ceiling@c16` reads about 4,700 tok/s summed in one run per image and 3,100 to 3,500 in the other three, with its tokens per step (3.38 to 3.46) and step time steady: the low runs lose time outside decode steps, which the next section traces to preemption. The step times are the steadier signal. At 16 streams r8's steps take 11.45 to 11.61 ms in every run and r7's 11.89 to 12.16; at 8 streams 8.35 to 8.37 against 8.54 to 8.58; at 1 and 4 streams, where replay is off, they are within 0.05 ms of each other.
+
+### Cached code at 16 streams and the KV pool
+
+A later boot of the served r8 image (20261206T215653Z) ran qualify four times back to back while the engine's Prometheus counters were read every 0.5 s (`metrics.txt.gz`: KV use, running and waiting requests, preemptions, prefix-cache queries and hits, token counters; `serve.log.gz`: the server log; `runs.tsv`: each run's start and end). [`ceiling_diag_summary.py`](ceiling_diag_summary.py) reduces them to [`summary.txt`](results/20261206T215653Z-qwen4-ceiling-diag/summary.txt).
+
+| Run | ceiling@c16 per-stream / summed (tok/s) | Step (ms) | Tokens per step | Preemptions in the run | Peak KV use |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [1](results/20261206T215653Z-qwen4-ceiling-diag/qualify-1.txt) | 253 / 3,978 | 11.45 | 3.47 | 1 | 98.9 % |
+| [2](results/20261206T215653Z-qwen4-ceiling-diag/qualify-2.txt) | 312 / 5,010 | 11.48 | 3.63 | 0 | 99.7 % |
+| [3](results/20261206T215653Z-qwen4-ceiling-diag/qualify-3.txt) | 301 / 4,855 | 11.34 | 3.48 | 0 | 98.8 % |
+| [4](results/20261206T215653Z-qwen4-ceiling-diag/qualify-4.txt) | 215 / 3,525 | 11.44 | 3.43 | 1 | 99.7 % |
+
+The 16 distinct ~66K-token prompts plus 2,048 output tokens each fill the pool to 98.8-99.7 %. In two runs one request was preempted: it waits, is recomputed after the others finish, and its stream's rate and the summed rate fall; in the other two nothing was preempted. Step time and tokens per step do not separate the two groups.
+
+Why 16 requests of about 68K tokens fill a pool that vLLM reports as 1,730,150 tokens: KV use by number of running requests (samples with none waiting) gives about 40 of the pool's 1,089 blocks per running request at any length (41 blocks for one ~3K-token request, 641 for 16 short ones), and about one block per 2,240 tokens of context on top. vLLM's hybrid cache manager keeps, per Gated DeltaNet layer group and request under prefix caching, 2 + one per speculative token + 1 checkpoint state blocks; with 7 speculative tokens that is most of the 40. At 16 running requests about 449 blocks, about 1.0M tokens, remain for context.
 
 ## Paired screens
 
@@ -58,6 +73,7 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261206T171703Z-qwen4-r7`](results/20261206T171703Z-qwen4-r7) | Image r7: bake record; from its qualify boot (20261206T172324Z) the vLLM boot log (`boot-qualify.log`: KV pool, memory per card, the n-gram table's placement) and host memory snapshot (`host-mem-qualify.txt`), gate PASS 85/0/0, qualify, identity, known-answer and sampled probes, prefill probe; and an earlier verify boot of the r7 image (`sampled-verify-c2`/`-c4`/`-c8`, `serverlog-verify.txt`). |
 | [`20261206T1747Z-qwen4-gdn-replay-v2`](results/20261206T1747Z-qwen4-gdn-replay-v2) | Gated DeltaNet state replay (r8) before baking. `bench-gpu0`: the microbenchmark (below) on GPU 0; `bench-gpu1` is the same run on GPU 1, which wrote nothing (repeated in v2b). The rest: a canary boot of the r7 image with the r8 overlay mounted and `FLAN_GDN_REPLAY_CANARY=1` (arm `grc`): gate, known-answer, sampled, count and prefill probes. |
 | [`20261206T191555Z-qwen4-r8`](results/20261206T191555Z-qwen4-r8) | Image r8, the served image: bake record. From its qualify boot (20261206T201056Z): the vLLM boot log, host memory snapshot, two gate runs (`gate-r8`: 84 pass and one WARN; `gate-r8-rerun`: PASS 85/0/0) and three qualify runs (below). Also on the r8 image: identity, the known-answer and prefill probes, and decode-agreement runs with decode logprobs (`decode-agree-r8-lp-*`). From a canary boot of the r8 image (`FLAN_GDN_REPLAY_CANARY=1`, files `*-r8c*`): gate, known-answer, count, sampled, prefill and decode-agreement probes. On the r7 image the same evening: decode-agreement runs without (`decode-agree-r7-run*`) and with decode logprobs (`decode-agree-r7-lp-*`), and a repeat qualify on its own boot (`qualify-r7-repeat`). |
+| [`20261206T215653Z-qwen4-ceiling-diag`](results/20261206T215653Z-qwen4-ceiling-diag) | A boot of the served r8 image that ran qualify four times while the engine's counters were read every 0.5 s: receipts and tables (`qualify-1`..`-4`, no gate attached, so serve-kit marks them unpublishable), `metrics.txt.gz`, `serve.log.gz`, `runs.tsv`, and `summary.txt` from [`ceiling_diag_summary.py`](ceiling_diag_summary.py) (above). |
 | [`20261206T1916Z-qwen4-gdn-replay-v2b`](results/20261206T1916Z-qwen4-gdn-replay-v2b) | The same microbenchmark repeated on both cards, with the sizes where replay pays read by tokens per launch. |
 
 ### Screen arms

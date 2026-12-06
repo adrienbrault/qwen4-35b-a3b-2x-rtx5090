@@ -17,6 +17,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - `vllm/vllm-openai:qwen4` (`sha256:63a160da…`, TP2) with 21 overlay files across five stages; served release `r8` (`sha256:e5e167b5…`) adds SM120 GEMM tables, split-K verify GEMMs, split-KV drafter window attention, candidate-exchange sampling and Gated DeltaNet state replay.
 - **Window and KV pool** ([Boot log][boot-log])
   - `262,144` tokens per request (`245,760` client window plus `16,384` output margin), across `16` concurrent slots sharing `1,730,150` FP8 KV tokens (`6.60×` the full window).
+  - Each running request also holds about `40` of the pool's `1,089` blocks (`2,240` tokens each) whatever its length, most of it Gated DeltaNet state, which vLLM keeps per drafted token under prefix caching; context takes about one block per `2,240` tokens. At `16` running requests about `1.0M` tokens of context fit, about `65K` each ([KV use by running requests][ceiling-diag]).
   - `12.94 GiB` weights, `0.75 GiB` CUDA graphs, and `16.6 GiB` KV cache per GPU; minimum free VRAM during a 256K cold prefill was `2,017 MiB`.
 - **Enabled features** ([Served configuration](#served-configuration))
   - DFlash2 speculative decoding (`7` drafts at 1–4 requests, `4` at 5–16), Gated DeltaNet state replay at 5–16 requests, prefix caching with `cached_tokens` in usage, chunked prefill, vision inputs (up to 16 images per prompt), reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh`), and automatic tool calls.
@@ -25,7 +26,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 Measured on December 6, 2026 UTC (`20:23 UTC`) on one boot of release `r8` (`sha256:e5e167b5…`) at stock GPU power limits (`575 W` / `600 W`) and temperature zero. Per-stream decode is the median output rate from first to last token; aggregate decode is summed over the concurrent overlap window (never per-stream rate multiplied by concurrency). [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
 
-This is the third of three qualify runs on that boot, and the first with a passing gate attached. Between runs, per-stream rates moved by up to 20 % at one stream, and cached code at 16 streams read 3,129 to 4,728 tok/s summed, on r7 as on r8, while each cell's median engine step moved by at most 0.12 ms across r8's three runs. Every run is listed in [bench/README.md](bench/README.md#qualify-runs-of-r7-and-r8).
+This is the third of three qualify runs on that boot, and the first with a passing gate attached. Between runs, per-stream rates moved by up to 20 % at one stream, and cached code at 16 streams read 3,129 to 4,728 tok/s summed, on r7 as on r8, while each cell's median engine step moved by at most 0.12 ms across r8's three runs. A later boot that read the engine's counters through four more qualify runs found why cached code at 16 streams moves: those 16 × 66K-token requests fill the KV pool to `98.8–99.7%`; the two runs in which one request was preempted read `3,978` and `3,525` tok/s summed, the two without `5,010` and `4,855` ([ceiling diagnosis][ceiling-diag]). Every run is listed in [bench/README.md](bench/README.md#qualify-runs-of-r7-and-r8).
 
 ![Decode: per-stream rate and summed rate at 1, 4, 8 and 16 streams, for fresh prompts, fresh prompts with one long-context stream, and cached code](docs/img/decode.svg)
 
@@ -44,7 +45,7 @@ This is the third of three qualify runs on that boot, and the first with a passi
 | Cached code (`65K`) | 1 | 1 | 839.3 | 839.3 | 818.1 | 0.06 / 0.06 | 5.37 |
 | Cached code (`65K`) | 16 | 16 | 190.1 | 3,244.3 | 2,722.0 | 0.37 / 1.85 | 11.56 |
 
-Step is the engine's median decode step. Cached code at 16 streams steps at 11.56 ms here and at 11.45 ms in the run that read 4,728 tok/s summed, with 3.40 and 3.44 tokens per step: this run lost its time outside decode steps.
+Step is the engine's median decode step. Cached code at 16 streams steps at 11.56 ms here and at 11.45 ms in the run that read 4,728 tok/s summed, with 3.40 and 3.44 tokens per step: this run lost its time outside decode steps, as the low runs of the later diagnosis boot did to one preemption each.
 
 | Cold prefill | Requests | Input tok/s | TTFT p50 / p99 (s) |
 | --- | ---: | ---: | ---: |
@@ -166,6 +167,8 @@ Each stage below was gated on paired alternating-block screens by engine step ti
   - `r8` state replay ([measurements](bench/README.md#gated-deltanet-replay-microbenchmark)): in a 4,000-step microbenchmark on each card, replayed states and outputs were bit-identical to the replay kernel's direct path. That kernel matches vLLM's Triton port bit for bit (on the steps that share the port's tile) and differs from vLLM's CUDA kernel, which `r7` runs at 5–16 requests, by at most `36–55` ulp of each state's largest element, a rounding-order difference.
   - A canary boot that fills every state cell replay leaves stale with NaN passed its probes: counting to 2,500 in 12 streams and up to 1,500 in 24 staggered streams, `39/39` sampled requests, gate `84` + one host-swap warning, and known answers `53/54`, the miss a bold `**Canberra**` at one stream, where replay is off ([canary files][qualify-dir]).
   - Decode against prefill on the same tokens, at 16 streams: logprob gap `0.080` mean and `1.11` p99 on `r8`, against `0.082–0.087` and `1.17–1.21` on `r7` ([decode agreement](bench/README.md#decode_agreepy)).
+- **Context at 16 streams**
+  - At `16` running requests the pool holds about `1.0M` tokens of context (about `65K` per request); past that vLLM preempts a request and recomputes it, which stalls that stream. The cached-code cell at 16 streams (`16 × 66K` tokens plus `2,048` output each) sits at this edge, so its result depends on whether a preemption happens ([ceiling diagnosis][ceiling-diag]).
 - **Host RAM and prefill contention**
   - The pinned n-gram table leaves about `7–9 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside the server. Beside a `61,284`-token cold prefill, a concurrent decoding stream ran at `19.0` steps/s vs `190.1` uncontended ([Gate report][gate-txt]).
 - **Repository map**
@@ -182,6 +185,7 @@ Original work in this repository uses the [MIT licence](LICENSE). Third-party co
 [gate-first-txt]: bench/results/20261206T191555Z-qwen4-r8/gate-r8.txt
 [host-mem]: bench/results/20261206T191555Z-qwen4-r8/host-mem-qualify.txt
 [r7-repeat-txt]: bench/results/20261206T191555Z-qwen4-r8/qualify-r7-repeat.txt
+[ceiling-diag]: bench/README.md#cached-code-at-16-streams-and-the-kv-pool
 [mtp-qualify]: bench/results/20261205T232838Z-qwen4-mtp-candidate/qualify.txt
 [qualify-r4]: bench/results/20261206T014641Z-qwen4-r4
 [qualify-r4-txt]: bench/results/20261206T014641Z-qwen4-r4/qualify.txt
