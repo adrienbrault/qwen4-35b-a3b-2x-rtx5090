@@ -2,7 +2,7 @@
 
 <!-- serve-kit:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2, measured 2026-12-06](docs/img/recipe-card-4b26d972.png)
+![Recipe card: qwen4-35b-a3b-dflash2, measured 2026-12-06](docs/img/recipe-card-eb9a1973.png)
 
 <!-- serve-kit:card:end -->
 
@@ -12,7 +12,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 - **Model**: [Qwen4-35B-A3B](https://huggingface.co/primitive-ai/Qwen4-35B-A3B-NVFP4A16) as quantized by primitive-ai (revision `038c3e15`: NVFP4 W4A16 routed experts, an FP8 n-gram embedding table, BF16 elsewhere; text and images in), served as `qwen4-35b-a3b`, with RadixArk's [DFlash2 drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (revision `cb9d9b21`). The checkpoint and its Qwen base model are Apache-2.0; the drafter's repository declares no licence, and this repository downloads it from the source instead of redistributing it ([THIRD_PARTY.md](THIRD_PARTY.md)).
 - **Engine**: vLLM's `vllm/vllm-openai:qwen4` image (pinned by digest `sha256:63a160da…`) with 18 overlay files in four stages, built by [`docker/`](docker/README.md); the served image is r7 (`sha256:32686201…`). Every overlay and the code it builds on is credited in [THIRD_PARTY.md](THIRD_PARTY.md).
-- **Window and KV pool**: up to 262,144 tokens per request, 16 sequences, fp8 KV cache shared by all of them, tensor parallel over both cards. The served boot's pool size is not in the archived results; a boot of the r4 image on 2026-12-06 logged 1,753,981 tokens ([boot log](bench/results/20261206T084745Z-qwen4-r4-profile-boot/boot.log)), and r6's drafter changes take a little of that memory.
+- **Window and KV pool**: up to 262,144 tokens per request; fp8 KV cache of 1,730,150 tokens (6.60 times the window) shared by 16 sequences, tensor parallel over both cards (served boot of 2026-12-06, [boot log](bench/results/20261206T171703Z-qwen4-r7/boot-qualify.log)).
 - **Enabled**: images, reasoning (returned in `reasoning_content`; the efforts `low`, `high` and `xhigh` are checked), tool calls with automatic tool choice, prefix caching with `cached_tokens` reported in `usage`.
 
 [Quick start](#quick-start)
@@ -84,11 +84,11 @@ The server has no API key and listens on loopback only; expose it through an aut
 
 ## How the configuration fits
 
-Two RTX 5090s with 32,607 MiB each hold one copy of the model at tensor parallel 2. On a boot of the r4 image (2026-12-06 08:48 UTC, [boot log](bench/results/20261206T084745Z-qwen4-r4-profile-boot/boot.log)), loading the model took 12.8 GiB per card, CUDA graphs 0.76 GiB, and 16.77 GiB per card was left for the KV cache: 1,753,981 tokens of fp8 KV, 6.69 times the 262,144-token window. The 16 sequences share that pool, so 16 agents at the full window do not fit at once; agents with shorter histories do, and the prefix cache keeps each agent's history resident between turns as long as the pool allows. Images r6 and r7 add an nvfp4 copy of the lm_head for the drafter and the sampler's buffers, which take a little of the pool; their pool sizes were logged but not archived. During the r7 gate (2026-12-06), the lowest free memory was 2,023 MiB on GPU 0 and 2,019 MiB on GPU 1, measured during a 257K-token prefill ([report](bench/results/20261206T171703Z-qwen4-r7/gate-r7.txt), row `cliff/gpu-health`).
+Two RTX 5090s with 32,607 MiB each hold one copy of the model at tensor parallel 2. On the served image's qualify boot (2026-12-06 17:23 UTC, [boot log](bench/results/20261206T171703Z-qwen4-r7/boot-qualify.log)), loading the model took 12.94 GiB per card, CUDA graphs 0.75 GiB, and 16.6 GiB per card was left for the KV cache: 1,730,150 tokens of fp8 KV, 6.60 times the 262,144-token window. The 16 sequences share that pool, so 16 agents at the full window do not fit at once; agents with shorter histories do, and the prefix cache keeps each agent's history resident between turns as long as the pool allows. The r4 image's pool was 1,753,981 tokens (6.69 times the window, [r4 boot log](bench/results/20261206T084745Z-qwen4-r4-profile-boot/boot.log), 2026-12-06 08:48 UTC); r6's nvfp4 copy of the lm_head for the drafter and the sampler's buffers take the difference. During the r7 gate on the same boot, the lowest free memory was 2,023 MiB on GPU 0 and 2,019 MiB on GPU 1, measured during a 257K-token prefill ([report](bench/results/20261206T171703Z-qwen4-r7/gate-r7.txt), row `cliff/gpu-health`).
 
 The window is vLLM's `--max-model-len 262144`. The serve-kit profile sets the client window to 245,760 tokens with a 16,384-token margin for the answer.
 
-Host memory: vLLM keeps the checkpoint's FP8 n-gram embedding table in pinned host memory (`EngramConfig(cpu_offload=True, ...)` in the boot log). On the r4 boot the host's 61,824 MiB held 33,050 MiB of shared memory, each tensor-parallel worker accounting for about 16.1 GiB of it (16,883,729 kB proportional share), with 8,228 MiB available ([snapshot](bench/results/20261206T084745Z-qwen4-r4-profile-boot/host-mem.txt)). During the r7 gate run, 8,397 MiB was available before and 8,595 MiB after, with 4,092 MiB of swap in use (row `cliff/host-memory`).
+Host memory: vLLM keeps the checkpoint's FP8 n-gram embedding table in pinned host memory (`EngramConfig(cpu_offload=True, ...)` in the boot log). On the served boot the host's 61,824 MiB held 33,080 MiB of shared memory, each tensor-parallel worker accounting for about 16.1 GiB of it (16,883,729 and 16,883,725 kB proportional share), with 8,741 MiB available and 4,102 MiB of swap in use ([snapshot](bench/results/20261206T171703Z-qwen4-r7/host-mem-qualify.txt)). During the gate run on that boot, 8,397 MiB was available before and 8,595 MiB after (row `cliff/host-memory`).
 
 ## Progression across served configurations
 
