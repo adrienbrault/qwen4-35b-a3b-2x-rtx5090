@@ -1,0 +1,4 @@
+scripts/host.env
+__pycache__/
+*.pyc
+.venv/
