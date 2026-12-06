@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r7 -t qwen4-35b-a3b-dflash2:r7 docker/
+# to docker/overlay/:  docker build --target r8 -t qwen4-35b-a3b-dflash2:r8 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -22,7 +22,9 @@
 #   r7  2026-12-06  round 7: candidate-exchange sampling (cand_exchange.py, hand-written; model_runner.py and
 #                   topk_topp_sampler.py from generators/make_cand_overlay.py) and the drafter's K + 1 query rows
 #                   (speculator.py from generators/make_dflash_qrows_overlay.py, over r5's copy), both on through ENV.
-#                   The last stage is the served release.
+#   r8  2026-12-06  round 8: Gated DeltaNet state replay (fused_gdn_decode_post_conv_replay.py, qwen_gdn_linear_attn.py
+#                   and gdn_attn.py from generators/make_gdn_replay_overlay.py), on through ENV at 5-16 running
+#                   requests. The last stage is the served release.
 # Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
 # base digest below is the only image they fit.
 
@@ -124,5 +126,29 @@ RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r7 \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r7" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r7 AS r8
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r8/fused_gdn_decode_post_conv_replay.py ${V}/third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py
+COPY overlay/r8/qwen_gdn_linear_attn.py ${V}/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+COPY overlay/r8/gdn_attn.py ${V}/v1/attention/backends/gdn_attn.py
+COPY overlay/r8/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r8
+# GDN state replay (generators/make_gdn_replay_overlay.py): pure speculative-decode steps of 5-16 requests write one
+# fp32 state per request per GDN layer and replay the accepted drafted tokens at the next step, with the per-size tile
+# table the microbenchmark chose (bench/results/, qwen4-gdn-replay-v2). An empty FLAN_GDN_REPLAY at run time gives back
+# r7's path.
+ENV FLAN_GDN_REPLAY=5-16 FLAN_GDN_REPLAY_TILES=2=8/1/1,3=8/1/1,4=8/1/1,5=8/1/1,6=8/1/1,8=8/1/1,10=8/1/1,12=8/1/1,16=8/1/3
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r8 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py \
+        model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py v1/attention/backends/gdn_attn.py \
+    && grep -q "make_gdn_replay_overlay.py" model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py \
+    && grep -q "make_gdn_replay_overlay.py" v1/attention/backends/gdn_attn.py \
+    && grep -q "^def fused_gdn_decode_post_conv_replay" third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r8" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"

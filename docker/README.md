@@ -2,13 +2,13 @@
 
 # Image and overlays
 
-The served image is the public `vllm/vllm-openai:qwen4` image (index digest `sha256:63a160da…`, pulled 2026-12-04) with 14 Python files replaced or added under `/usr/local/lib/python3.14/dist-packages/vllm`, from 18 overlay files in four stages (a later stage can replace an earlier stage's file). [`Dockerfile`](Dockerfile) builds them; each stage copies its files, checks them against the stage's `SHA256SUMS`, parses them, greps for the marker each overlay carries and imports vLLM.
+The served image is the public `vllm/vllm-openai:qwen4` image (index digest `sha256:63a160da…`, pulled 2026-12-04) with 17 Python files replaced or added under `/usr/local/lib/python3.14/dist-packages/vllm`, from 21 overlay files in five stages (a later stage can replace an earlier stage's file). [`Dockerfile`](Dockerfile) builds them; each stage copies its files, checks them against the stage's `SHA256SUMS`, parses them, greps for the marker each overlay carries and imports vLLM.
 
 ```bash
-docker build --target r7 -t qwen4-35b-a3b-dflash2:r7 docker/
+docker build --target r8 -t qwen4-35b-a3b-dflash2:r8 docker/
 ```
 
-The build context is this directory: every `COPY` source lies under [`overlay/`](overlay). The measured r7 image has the ID `sha256:32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad` ([bake record](../bench/results/20261206T171703Z-qwen4-r7/bake.json)); its 22 staged files are the files in `overlay/`, byte for byte. A rebuild from the same files and base digest is not guaranteed to reproduce that ID, because the ID also covers layer metadata.
+The build context is this directory: every `COPY` source lies under [`overlay/`](overlay). The measured r8 image has the ID `sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e` ([bake record](../bench/results/20261206T191555Z-qwen4-r8/bake.json)); its 26 staged files are the files in `overlay/`, byte for byte. A rebuild from the same files and base digest is not guaranteed to reproduce that ID, because the ID also covers layer metadata.
 
 `scripts/check-overlay.py` repeats the build-time checks without Docker: it replays each stage's `COPY` lines into a scratch tree and runs the stage's `sha256sum -c`, `ast.parse` and `grep -q` checks there.
 
@@ -26,6 +26,7 @@ The build context is this directory: every `COPY` source lies under [`overlay/`]
 | r6 | `models/qwen4_exp/nvidia/model.py` | adds `compute_logits_local`, which `--enable-batch-sharded-sampling` needs: each card samples half of the requests from vocabulary shards | the launcher adds the flag only for images labelled r6 or later |
 | r7 | `v1/worker/gpu/sample/cand_exchange.py`, `v1/worker/gpu/model_runner.py`, `v1/sample/ops/topk_topp_sampler.py` | candidate-exchange sampling: each card sends its peer the top-K candidates of its vocabulary shard for the rows the peer samples, instead of half of every logit row (the docstring of `cand_exchange.py` has the mechanism and the exactness argument) | `FLAN_CAND_SAMPLE=0`; `FLAN_CAND_SAMPLE_TOPP=0` makes steps with top-p rows take the r6 path |
 | r7 | `v1/worker/gpu/spec_decode/dflash/speculator.py` | the drafter computes K + 1 query rows when the scheduler drafts K < 7 (5 rows at 5 to 16 running requests), instead of 8 | `FLAN_DFLASH_QROWS=` (empty) |
+| r8 | `third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py` (new), `model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py`, `v1/attention/backends/gdn_attn.py` | Gated DeltaNet state replay: on a pure speculative-decode step of 5 to 16 requests each GDN layer stores one fp32 state per request, instead of one per drafted token, and logs each later token's update terms; the next step replays the accepted tokens from that state before its own (the docstring of the new kernel file has the mechanism and why the replayed state has the same bits). Schedule `FLAN_GDN_REPLAY=5-16` with the tile table `FLAN_GDN_REPLAY_TILES` | `FLAN_GDN_REPLAY=` (empty) |
 
 The `FLAN_` prefix of the switches and the marker comments and log lines inside the files are what the measured image carries; they are kept as built. `FLAN_CAND_SAMPLE=verify` runs both sampling paths on every eligible step, serves the r6 path's tokens and logs mismatch counters; it is the mode of the verification boots in `bench/results/`.
 
@@ -57,8 +58,9 @@ docker rm qwen4-base
 | r7 `model_runner.py`, `topk_topp_sampler.py` | `make_cand_overlay.py vllm-base out-dir` |
 | r7 `cand_exchange.py` | hand-written |
 | r7 `speculator.py` | `make_dflash_qrows_overlay.py overlay/r5/speculator.py out-dir` |
+| r8 `fused_gdn_decode_post_conv_replay.py`, `qwen_gdn_linear_attn.py`, `gdn_attn.py` | `make_gdn_replay_overlay.py vllm-base out-dir` (it checks the three image files it reads by SHA-256 and writes their hashes to `out-dir/SOURCES.sha256`) |
 
-Run them with `python3 -I` from this directory. On 2026-12-06 four of them were re-run from this checkout without the base image, and their outputs equal the files in `overlay/` byte for byte: r6 `model.py`, r6 `low_latency_gemm.py`, r7 `speculator.py` and r5 `flan_window_split.py`. The others read the base image's files and were not re-run here.
+Run them with `python3 -I` from this directory. On 2026-12-06 five of them were re-run from this checkout, and their outputs equal the files in `overlay/` byte for byte: r6 `model.py`, r6 `low_latency_gemm.py`, r7 `speculator.py` and r5 `flan_window_split.py` from files in this repository, and the three r8 files from a copy of the base image's `vllm` package. The others read the base image's files and were not re-run here.
 
 ## Credits
 
