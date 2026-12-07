@@ -1,0 +1,239 @@
+{
+  "schema": "serve-kit/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "fp8",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "fp8b",
+  "reference_image_digest": "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e",
+  "candidate_image_digest": "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.007560818065362343,
+  "p95_kl": 0.03560801294150788,
+  "max_kl": 0.26592864842766395,
+  "top1_agreement": 0.9755529685681025,
+  "top5_agreement": 0.9331781140861368,
+  "mean_abs_delta_logprob": 0.06638533845367246,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.0026734678555830117,
+      "top1_agreement": 0.9928825622775801
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.006687839007987641,
+      "top1_agreement": 0.9805352798053528
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.019161102030754,
+      "top1_agreement": 0.9294871794871795
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.006374205162994629,
+      "top1_agreement": 0.9815242494226328
+    }
+  ],
+  "worst": [
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 150,
+      "kl": 0.26592864842766395,
+      "token": " enclosed",
+      "context": "-shaped bay can amplify the range to many metres, while an",
+      "reference_top": [
+        {
+          "token": " enclosed",
+          "prob": 0.694
+        },
+        {
+          "token": " almost",
+          "prob": 0.289
+        },
+        {
+          "token": " inland",
+          "prob": 0.014
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " almost",
+          "prob": 0.629
+        },
+        {
+          "token": " enclosed",
+          "prob": 0.337
+        },
+        {
+          "token": " inland",
+          "prob": 0.031
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 34,
+      "kl": 0.23329435992005407,
+      "token": "type",
+      "context": "_calls\": [{\"id\": \"call_01\", \"",
+      "reference_top": [
+        {
+          "token": "type",
+          "prob": 0.566
+        },
+        {
+          "token": "name",
+          "prob": 0.389
+        },
+        {
+          "token": "function",
+          "prob": 0.032
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "type",
+          "prob": 0.847
+        },
+        {
+          "token": "name",
+          "prob": 0.13
+        },
+        {
+          "token": "function",
+          "prob": 0.014
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 81,
+      "kl": 0.20587981707940173,
+      "token": " could",
+      "context": " edge of the beam, drifting with its engine silent. She",
+      "reference_top": [
+        {
+          "token": " row",
+          "prob": 0.192
+        },
+        {
+          "token": " could",
+          "prob": 0.08
+        },
+        {
+          "token": " lowered",
+          "prob": 0.062
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " had",
+          "prob": 0.09
+        },
+        {
+          "token": " lowered",
+          "prob": 0.08
+        },
+        {
+          "token": " did",
+          "prob": 0.08
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 82,
+      "kl": 0.17478442448146875,
+      "token": "Tool",
+      "context": "1, \\\"units\\\": \\\"metric\\\"}\"}}]}\n",
+      "reference_top": [
+        {
+          "token": "User",
+          "prob": 0.639
+        },
+        {
+          "token": "Tool",
+          "prob": 0.087
+        },
+        {
+          "token": "Assistant",
+          "prob": 0.059
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "User",
+          "prob": 0.468
+        },
+        {
+          "token": "The",
+          "prob": 0.072
+        },
+        {
+          "token": "Observ",
+          "prob": 0.056
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 102,
+      "kl": 0.1687012663399806,
+      "token": " light",
+      "context": " the only thing left to her: she began to flash the",
+      "reference_top": [
+        {
+          "token": " lamp",
+          "prob": 0.378
+        },
+        {
+          "token": " old",
+          "prob": 0.229
+        },
+        {
+          "token": " light",
+          "prob": 0.123
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " lamp",
+          "prob": 0.468
+        },
+        {
+          "token": " light",
+          "prob": 0.221
+        },
+        {
+          "token": " old",
+          "prob": 0.118
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

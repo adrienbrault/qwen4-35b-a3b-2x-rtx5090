@@ -1,0 +1,239 @@
+{
+  "schema": "serve-kit/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "fp8",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "nvfp4",
+  "reference_image_digest": "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e",
+  "candidate_image_digest": "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.011571166579679371,
+  "p95_kl": 0.051011601640195726,
+  "max_kl": 0.46961145244700664,
+  "top1_agreement": 0.9679860302677532,
+  "top5_agreement": 0.9214202561117464,
+  "mean_abs_delta_logprob": 0.08332668860022832,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.0051087828340301575,
+      "top1_agreement": 0.9893238434163701
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.009976249556214175,
+      "top1_agreement": 0.9635036496350365
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.02797017896716367,
+      "top1_agreement": 0.9102564102564102
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.009656336780150421,
+      "top1_agreement": 0.9861431870669746
+    }
+  ],
+  "worst": [
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 82,
+      "kl": 0.46961145244700664,
+      "token": "Tool",
+      "context": "1, \\\"units\\\": \\\"metric\\\"}\"}}]}\n",
+      "reference_top": [
+        {
+          "token": "User",
+          "prob": 0.639
+        },
+        {
+          "token": "Tool",
+          "prob": 0.087
+        },
+        {
+          "token": "Assistant",
+          "prob": 0.059
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "User",
+          "prob": 0.262
+        },
+        {
+          "token": "Observ",
+          "prob": 0.204
+        },
+        {
+          "token": "[",
+          "prob": 0.096
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 83,
+      "kl": 0.38828552455332843,
+      "token": " (",
+      "context": ", \\\"units\\\": \\\"metric\\\"}\"}}]}\nTool",
+      "reference_top": [
+        {
+          "token": ":",
+          "prob": 0.191
+        },
+        {
+          "token": " Response",
+          "prob": 0.191
+        },
+        {
+          "token": " result",
+          "prob": 0.149
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " result",
+          "prob": 0.385
+        },
+        {
+          "token": " Result",
+          "prob": 0.3
+        },
+        {
+          "token": ":",
+          "prob": 0.086
+        }
+      ]
+    },
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 261,
+      "kl": 0.36568564162761213,
+      "token": " other",
+      "context": "\n        let counts = word_counts(\"The cat saw the",
+      "reference_top": [
+        {
+          "token": " CAT",
+          "prob": 0.731
+        },
+        {
+          "token": " cat",
+          "prob": 0.209
+        },
+        {
+          "token": " Cat",
+          "prob": 0.022
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " cat",
+          "prob": 0.482
+        },
+        {
+          "token": " CAT",
+          "prob": 0.331
+        },
+        {
+          "token": " dog",
+          "prob": 0.138
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 148,
+      "kl": 0.2758935346612871,
+      "token": " not",
+      "context": " one more line than usual, written in a hand that was",
+      "reference_top": [
+        {
+          "token": " not",
+          "prob": 0.828
+        },
+        {
+          "token": " shaking",
+          "prob": 0.053
+        },
+        {
+          "token": " still",
+          "prob": 0.022
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " not",
+          "prob": 0.978
+        },
+        {
+          "token": " almost",
+          "prob": 0.007
+        },
+        {
+          "token": " shaking",
+          "prob": 0.003
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 83,
+      "kl": 0.2519012312009656,
+      "token": " When",
+      "context": " apart. The Sun adds a smaller pull of its own.",
+      "reference_top": [
+        {
+          "token": "\n\n",
+          "prob": 0.329
+        },
+        {
+          "token": " When",
+          "prob": 0.256
+        },
+        {
+          "token": "\n",
+          "prob": 0.057
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " When",
+          "prob": 0.576
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.129
+        },
+        {
+          "token": " The",
+          "prob": 0.047
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

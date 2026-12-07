@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (nvfp4) against reference qwen4-35b-a3b (fp8), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0116 nats, p95 0.0510, max 0.4696; top-1 agreement 96.80 %, top-5 92.14 %; mean |Δ logprob| 0.0833 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0051  top-1 98.93 %
+  math          411 positions  mean KL 0.0100  top-1 96.35 %
+  prose         312 positions  mean KL 0.0280  top-1 91.03 %
+  structured    433 positions  mean KL 0.0097  top-1 98.61 %
+  KL 0.4696 at structured-tools token 82 "Tool" after "1, \\\"units\\\": \\\"metric\\\"}\"}}]}\n": reference "User" 0.639, "Tool" 0.087, "Assistant" 0.059 | candidate "User" 0.262, "Observ" 0.204, "[" 0.096
+  KL 0.3883 at structured-tools token 83 " (" after ", \\\"units\\\": \\\"metric\\\"}\"}}]}\nTool": reference ":" 0.191, " Response" 0.191, " result" 0.149 | candidate " result" 0.385, " Result" 0.300, ":" 0.086
+  KL 0.3657 at code-rust token 261 " other" after "\n        let counts = word_counts(\"The cat saw the": reference " CAT" 0.731, " cat" 0.209, " Cat" 0.022 | candidate " cat" 0.482, " CAT" 0.331, " dog" 0.138
+  KL 0.2759 at prose-story token 148 " not" after " one more line than usual, written in a hand that was": reference " not" 0.828, " shaking" 0.053, " still" 0.022 | candidate " not" 0.978, " almost" 0.007, " shaking" 0.003
+  KL 0.2519 at prose-explain token 83 " When" after " apart. The Sun adds a smaller pull of its own.": reference "\n\n" 0.329, " When" 0.256, "\n" 0.057 | candidate " When" 0.576, "\n\n" 0.129, " The" 0.047
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

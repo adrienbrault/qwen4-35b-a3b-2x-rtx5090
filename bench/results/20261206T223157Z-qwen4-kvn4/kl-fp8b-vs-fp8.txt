@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (fp8b) against reference qwen4-35b-a3b (fp8), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0076 nats, p95 0.0356, max 0.2659; top-1 agreement 97.56 %, top-5 93.32 %; mean |Δ logprob| 0.0664 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0027  top-1 99.29 %
+  math          411 positions  mean KL 0.0067  top-1 98.05 %
+  prose         312 positions  mean KL 0.0192  top-1 92.95 %
+  structured    433 positions  mean KL 0.0064  top-1 98.15 %
+  KL 0.2659 at prose-explain token 150 " enclosed" after "-shaped bay can amplify the range to many metres, while an": reference " enclosed" 0.694, " almost" 0.289, " inland" 0.014 | candidate " almost" 0.629, " enclosed" 0.337, " inland" 0.031
+  KL 0.2333 at structured-tools token 34 "type" after "_calls\": [{\"id\": \"call_01\", \"": reference "type" 0.566, "name" 0.389, "function" 0.032 | candidate "type" 0.847, "name" 0.130, "function" 0.014
+  KL 0.2059 at prose-story token 81 " could" after " edge of the beam, drifting with its engine silent. She": reference " row" 0.192, " could" 0.080, " lowered" 0.062 | candidate " had" 0.090, " lowered" 0.080, " did" 0.080
+  KL 0.1748 at structured-tools token 82 "Tool" after "1, \\\"units\\\": \\\"metric\\\"}\"}}]}\n": reference "User" 0.639, "Tool" 0.087, "Assistant" 0.059 | candidate "User" 0.468, "The" 0.072, "Observ" 0.056
+  KL 0.1687 at prose-story token 102 " light" after " the only thing left to her: she began to flash the": reference " lamp" 0.378, " old" 0.229, " light" 0.123 | candidate " lamp" 0.468, " light" 0.221, " old" 0.118
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

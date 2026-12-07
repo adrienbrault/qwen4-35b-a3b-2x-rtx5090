@@ -1,0 +1,10 @@
+code-python      code         260 tokens
+code-rust        code         304 tokens
+math-rates       math         260 tokens
+math-logic       math         153 tokens
+structured-json  structured   232 tokens
+structured-tools structured   203 tokens
+prose-explain    prose        161 tokens
+prose-story      prose        153 tokens
+method prompt_logprobs, top-20, corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2
+record: flan/serve-kit-targets/results/2026-12-06/qwen4-kvn4/kl-ref-fp8.json
