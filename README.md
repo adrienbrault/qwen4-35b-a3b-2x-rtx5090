@@ -138,7 +138,7 @@ docker logs -f qwen4-35b-a3b
 
 ## Progression across served configurations
 
-Newest first. Earlier configurations appear only in this section; every other section describes release `r11`, the `r11` image with NVFP4 KV. The managed table lists the qualify receipts recorded under the current recipe name, `r9` to `r11`; the `r9` row reads image `r8`, the image `r9` runs with NVFP4 KV. The receipts of `r4` to `r8` were recorded under an earlier recipe name, which the table generator does not read; the stage table below links each of them.
+Newest first. Earlier configurations appear only in this section; every other section describes release `r11`, the `r11` image with NVFP4 KV. The managed table lists every publishable qualify receipt for `qwen4-35b-a3b` from `r4` to `r11` (`2026-12-06 22:40` is `r9`, which ran the `r8` image with NVFP4 KV).
 
 <!-- sonde-llm:progression:start variant=base -->
 
@@ -147,6 +147,12 @@ Newest first. Earlier configurations appear only in this section; every other se
 | 2026-12-07 10:16 | qwen4-35b-a3b | r11 | 670.4 (608.0) | 1,536.0 (372.8) | 2,418.9 (301.9) | 3,413.6 (226.9) | 0.10 | 0.22 | 3,253,048 | `e6b70fdd` |
 | 2026-12-07 04:17 | qwen4-35b-a3b | r10 | 690.1 (673.3) | 1,634.7 (402.9) | 2,417.8 (307.5) | 3,415.4 (214.2) | 0.10 | 0.22 | — | `d88b3ff2` |
 | 2026-12-06 22:40 | qwen4-35b-a3b | r8 | 655.2 (634.8) | 1,613.4 (376.6) | 2,460.6 (301.8) | 3,422.4 (224.4) | 0.10 | 0.15 | — | `55e16f08` |
+| 2026-12-06 20:30 | qwen4-35b-a3b | r7 | 662.4 (618.5) | 1,629.8 (390.1) | 2,374.9 (305.8) | 3,170.3 (209.3) | 0.10 | 0.22 | — | `03ce8972` |
+| 2026-12-06 20:23 | qwen4-35b-a3b | r8 | 597.0 (562.9) | 1,616.3 (402.2) | 2,463.3 (311.9) | 3,379.6 (224.2) | 0.10 | 0.15 | — | `b44ef1aa` |
+| 2026-12-06 17:27 | qwen4-35b-a3b | r7 | 615.8 (635.8) | 1,684.9 (434.9) | 2,320.3 (287.0) | 3,249.4 (210.8) | 0.10 | 0.15 | — | `3de03f33` |
+| 2026-12-06 13:23 | qwen4-35b-a3b | r6 | 623.8 (580.1) | 1,597.3 (410.8) | 2,288.6 (279.4) | 3,061.6 (197.8) | 0.10 | 0.24 | — | `a87b12de` |
+| 2026-12-06 12:01 | qwen4-35b-a3b | r5 | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10 | 0.31 | — | `6ecf0f28` |
+| 2026-12-06 02:29 | qwen4-35b-a3b | r4 | 600.7 (612.0) | 1,400.9 (337.1) | 2,034.1 (277.7) | 3,116.4 (207.3) | 0.10 | 0.23 | — | `5008058a` |
 
 Floor columns hold the floor cell's decode aggregate with its per-stream decode p50 in parentheses (tok/s); TTFT is the p50 at that concurrency. Receipt is the first eight hex digits of the receipt file's sha256.
 

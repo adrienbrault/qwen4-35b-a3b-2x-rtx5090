@@ -1,56 +1,73 @@
-<svg font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="472" role="img" viewBox="0 0 800 472" width="800" xmlns="http://www.w3.org/2000/svg">
+<svg font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="320" role="img" viewBox="0 0 800 320" width="800" xmlns="http://www.w3.org/2000/svg">
 <title>Prefill curve: qwen4-35b-a3b-dflash2-nvfp4kv</title>
-<rect fill="#ffffff" height="471" rx="10" ry="10" stroke="#0b0b0b" stroke-opacity="0.1" width="799" x="0.5" y="0.5"/>
+<rect fill="#ffffff" height="319" rx="10" ry="10" stroke="#0b0b0b" stroke-opacity="0.1" width="799" x="0.5" y="0.5"/>
 <text fill="#191919" font-size="16" font-weight="600" x="24" y="34">Prefill curve</text>
-<text fill="#666666" font-size="12.5" x="24" y="54">New input tokens per second of time to first token across context depths</text>
-<text fill="#666666" font-size="11" x="24" y="456">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-07</text>
+<text fill="#666666" font-size="12.5" x="24" y="54">New input tokens per second across context depths (log2 context scale)</text>
+<text fill="#666666" font-size="11" x="24" y="304">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-07</text>
+<line stroke="#e7e7e7" stroke-opacity="0.22" stroke-width="1" x1="72" x2="752" y1="254" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="end" x="62" y="258">0K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.08" stroke-width="1" x1="72" x2="752" y1="198" y2="198"/>
+<text fill="#666666" font-size="11" text-anchor="end" x="62" y="202">10K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.08" stroke-width="1" x1="72" x2="752" y1="142" y2="142"/>
+<text fill="#666666" font-size="11" text-anchor="end" x="62" y="146">20K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.08" stroke-width="1" x1="72" x2="752" y1="86" y2="86"/>
+<text fill="#666666" font-size="11" text-anchor="end" x="62" y="90">30K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="72" x2="72" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="72" y="272">4K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="185.6" x2="185.6" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="185.6" y="272">8K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="299.3" x2="299.3" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="299.3" y="272">16K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="413.2" x2="413.2" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="413.2" y="272">32K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="527.4" x2="527.4" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="527.4" y="272">64K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="641.8" x2="641.8" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="641.8" y="272">128K</text>
+<line stroke="#e7e7e7" stroke-opacity="0.06" stroke-width="1" x1="752" x2="752" y1="86" y2="254"/>
+<text fill="#666666" font-size="11" text-anchor="middle" x="752" y="272">250K</text>
+<path d="M72,124.3 L185.6,124 L299.3,127.4 L413.2,125.7 L527.4,125.6 L641.8,128.1 L752,135.3 L752,254 L72,254 z" fill="#257de0" fill-opacity="0.09"/>
+<path d="M72,124.3 L185.6,124 L299.3,127.4 L413.2,125.7 L527.4,125.6 L641.8,128.1 L752,135.3" fill="none" stroke="#257de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
 <g>
 <title>Cold prefill · 4,149 tokens: 23,155.3 tok/s input · TTFT p50 0.18 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="76"/>
-<text fill="#666666" font-size="12" x="40" y="102">4,149-token prompt</text>
-<text fill="#191919" font-size="30" x="40" y="142">23,155.3</text>
-<text fill="#666666" font-size="12" x="40" y="166">tok/s input · TTFT p50 0.18 s</text>
+<circle cx="72" cy="124.3" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="72" y="114.3">23.2K</text>
+<circle cx="72" cy="124.3" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 8,260 tokens (2,240 cached): 23,205.6 tok/s input · TTFT p50 0.26 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="280" y="76"/>
-<text fill="#666666" font-size="12" x="296" y="102">8,260 tok (+6,020 new)</text>
-<text fill="#191919" font-size="30" x="296" y="142">23,205.6</text>
-<text fill="#666666" font-size="12" x="296" y="166">tok/s input · TTFT p50 0.26 s</text>
+<circle cx="185.6" cy="124" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="185.6" y="114">23.2K</text>
+<circle cx="185.6" cy="124" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 16,458 tokens (6,720 cached): 22,609.2 tok/s input · TTFT p50 0.43 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="536" y="76"/>
-<text fill="#666666" font-size="12" x="552" y="102">16,458 tok (+9,738 new)</text>
-<text fill="#191919" font-size="30" x="552" y="142">22,609.2</text>
-<text fill="#666666" font-size="12" x="552" y="166">tok/s input · TTFT p50 0.43 s</text>
+<circle cx="299.3" cy="127.4" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="299.3" y="117.4">22.6K</text>
+<circle cx="299.3" cy="127.4" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 32,843 tokens (15,680 cached): 22,911.2 tok/s input · TTFT p50 0.75 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="196"/>
-<text fill="#666666" font-size="12" x="40" y="222">32,843 tok (+17,163 new)</text>
-<text fill="#191919" font-size="30" x="40" y="262">22,911.2</text>
-<text fill="#666666" font-size="12" x="40" y="286">tok/s input · TTFT p50 0.75 s</text>
+<circle cx="413.2" cy="125.7" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="413.2" y="115.7">22.9K</text>
+<circle cx="413.2" cy="125.7" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 65,636 tokens (31,360 cached): 22,924.2 tok/s input · TTFT p50 1.50 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="280" y="196"/>
-<text fill="#666666" font-size="12" x="296" y="222">65,636 tok (+34,276 new)</text>
-<text fill="#191919" font-size="30" x="296" y="262">22,924.2</text>
-<text fill="#666666" font-size="12" x="296" y="286">tok/s input · TTFT p50 1.50 s</text>
+<circle cx="527.4" cy="125.6" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="527.4" y="115.6">22.9K</text>
+<circle cx="527.4" cy="125.6" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 131,307 tokens (64,960 cached): 22,490.5 tok/s input · TTFT p50 2.95 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="536" y="196"/>
-<text fill="#666666" font-size="12" x="552" y="222">131,307 tok (+66,347 new)</text>
-<text fill="#191919" font-size="30" x="552" y="262">22,490.5</text>
-<text fill="#666666" font-size="12" x="552" y="286">tok/s input · TTFT p50 2.95 s</text>
+<circle cx="641.8" cy="128.1" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="641.8" y="118.1">22.5K</text>
+<circle cx="641.8" cy="128.1" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
 <title>Append prefill · 256,087 tokens (129,920 cached): 21,192.1 tok/s input · TTFT p50 5.95 s</title>
-<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="316"/>
-<text fill="#666666" font-size="12" x="40" y="342">256,087 tok (+126,167 new)</text>
-<text fill="#191919" font-size="30" x="40" y="382">21,192.1</text>
-<text fill="#666666" font-size="12" x="40" y="406">tok/s input · TTFT p50 5.95 s</text>
+<circle cx="752" cy="135.3" fill="#257de0" r="4.5" stroke="#ffffff" stroke-width="2"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="752" y="125.3">21.2K</text>
+<circle cx="752" cy="135.3" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 </svg>
