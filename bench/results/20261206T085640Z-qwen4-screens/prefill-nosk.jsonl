@@ -1,0 +1,8 @@
+{"tag": "nosk", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.047, "prefill_tok_s": 22971, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "nosk", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.033, "prefill_tok_s": 23282, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "nosk", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.031, "prefill_tok_s": 23316, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "nosk", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23282, "max_bg_gap_ms_median": null}
+{"tag": "nosk", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.236, "prefill_tok_s": 19463, "bg": 4, "max_bg_gap_ms": 105}
+{"tag": "nosk", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.229, "prefill_tok_s": 19563, "bg": 4, "max_bg_gap_ms": 105}
+{"tag": "nosk", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.267, "prefill_tok_s": 18984, "bg": 4, "max_bg_gap_ms": 98}
+{"tag": "nosk", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19463, "max_bg_gap_ms_median": 105}

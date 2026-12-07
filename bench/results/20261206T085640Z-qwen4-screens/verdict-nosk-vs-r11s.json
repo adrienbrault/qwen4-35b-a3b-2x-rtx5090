@@ -1,0 +1,407 @@
+{
+  "outcome": "more",
+  "reasons": [
+    "code@c1: undecided after 3 pairs (-2.22 % ±12.26 %)",
+    "prose@c1: undecided after 3 pairs (+5.95 % ±70.87 %)",
+    "code@c4-32k: undecided after 3 pairs (-0.46 % ±9.30 %)",
+    "code@c8-32k: undecided after 3 pairs (-1.56 % ±17.54 %)",
+    "prose@c8: undecided after 3 pairs (-3.75 % ±25.58 %)",
+    "code@c16-32k: undecided after 3 pairs (-0.59 % ±7.47 %)",
+    "prose@c16: undecided after 3 pairs (+0.81 % ±15.53 %)"
+  ],
+  "warnings": [
+    "code@c16-32k: the candidate's frames carry bunched_frames, the base's do not"
+  ],
+  "notes": [],
+  "seed": "20261205",
+  "class": "numerics",
+  "design": "one_boot_per_arm",
+  "guard": {
+    "margin": 0.04,
+    "source": "bench.verdict.guard"
+  },
+  "arm_gap_s": 1192.1800000667572,
+  "base": {
+    "label": "r11s",
+    "blocks": 3,
+    "boot": "20261207T103410Z-r11s",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:2418721148e2b9f8cd579eb289b8f31af5a84722f768f097c5e81a483792b5e9"
+    ]
+  },
+  "candidate": {
+    "label": "nosk",
+    "blocks": 3,
+    "boot": "20261207T105338Z-nosk",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:2418721148e2b9f8cd579eb289b8f31af5a84722f768f097c5e81a483792b5e9"
+    ]
+  },
+  "pairs": 3,
+  "min_pairs": 3,
+  "max_pairs": 12,
+  "gain_shapes": [],
+  "shapes": [
+    {
+      "id": "code@c1",
+      "concurrency": 1,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.005,
+        "boots": 56,
+        "bound": 0.005940908650971422
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": -0.02220617836912157,
+        "sd": 0.029779378570221202,
+        "half_width": 0.12262854840076656,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": -0.02220617836912157,
+        "sd": 0.029779378570221202,
+        "half_width": 0.12262854840076656,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.020740026268006417,
+        -0.05269155158377803,
+        0.0068130427444197394
+      ],
+      "lag1": -0.5239885237056597,
+      "step": 0.0017006263018293222,
+      "tokens_per_step": -0.0237943242350754,
+      "step_with_stalls": 0.0017006263018293222,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "prose@c1",
+      "concurrency": 1,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.005,
+        "boots": 56,
+        "bound": 0.005940908650971422
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.05945993580462172,
+        "sd": 0.18958977648513495,
+        "half_width": 0.7086996488371704,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.05945993580462172,
+        "sd": 0.18958977648513495,
+        "half_width": 0.7086996488371704,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.07650765392908276,
+        -0.021145953540414375,
+        0.2760334148833623
+      ],
+      "lag1": -0.09038028849061681,
+      "step": -0.0024021460965815886,
+      "tokens_per_step": 0.06247771402381278,
+      "step_with_stalls": -0.0024021460965815886,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c4-32k",
+      "concurrency": 4,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0057,
+        "boots": 48,
+        "bound": 0.0068792375643673825
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": -0.004643426741193816,
+        "sd": 0.021116197066957148,
+        "half_width": 0.09297758253950422,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": -0.004643426741193816,
+        "sd": 0.021116197066957148,
+        "half_width": 0.09297758253950422,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.02764631972327436,
+        0.013861159360891051,
+        -0.0001451198611981397
+      ],
+      "lag1": -0.38397004316497674,
+      "step": -0.003258991227101419,
+      "tokens_per_step": -0.0045615671404841684,
+      "step_with_stalls": -0.003258991227101419,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c8-32k",
+      "concurrency": 8,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "frames flagged bunched_frames, merged_outputs: frames may not be steps",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": -0.01558699431661766,
+        "sd": 0.03901309022475766,
+        "half_width": 0.17539036802856423,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": -0.01558699431661766,
+        "sd": 0.03901309022475766,
+        "half_width": 0.17539036802856423,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.00003068748739920579,
+        -0.05997829014295508,
+        0.013247994680501307
+      ],
+      "lag1": -0.6473586352272013,
+      "step": -0.00027563529904088097,
+      "tokens_per_step": 0.013418624995146677,
+      "step_with_stalls": -0.00027563529904088097,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [
+          "bunched_frames",
+          "merged_outputs"
+        ],
+        "candidate": [
+          "bunched_frames",
+          "merged_outputs"
+        ]
+      }
+    },
+    {
+      "id": "prose@c8",
+      "concurrency": 8,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": -0.037460674619404465,
+        "sd": 0.06094597820724201,
+        "half_width": 0.2558246324028187,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": -0.037460674619404465,
+        "sd": 0.06094597820724201,
+        "half_width": 0.2558246324028187,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.08624851907290765,
+        0.030856156605080898,
+        -0.05698966139038664
+      ],
+      "lag1": -0.6282540954420274,
+      "step": -0.0013034487901471732,
+      "tokens_per_step": -0.01269226551336781,
+      "step_with_stalls": -0.0013034487901471732,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c16-32k",
+      "concurrency": 16,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "frames flagged bunched_frames, merged_outputs: frames may not be steps",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": -0.00589376043455007,
+        "sd": 0.011561573290071665,
+        "half_width": 0.07471768997712819,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": -0.00589376043455007,
+        "sd": 0.011561573290071665,
+        "half_width": 0.07471768997712819,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.018594100889180787,
+        0.0040195532355769,
+        -0.0031067336500463227
+      ],
+      "lag1": -0.36759858186101624,
+      "step": -0.006241161587436188,
+      "tokens_per_step": 0.0068625316754495165,
+      "step_with_stalls": -0.006241161587436188,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [
+          "merged_outputs"
+        ],
+        "candidate": [
+          "bunched_frames",
+          "merged_outputs"
+        ]
+      }
+    },
+    {
+      "id": "prose@c16",
+      "concurrency": 16,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.008117074449081052,
+        "sd": 0.033524877164433343,
+        "half_width": 0.15526349825250474,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.008117074449081052,
+        "sd": 0.033524877164433343,
+        "half_width": 0.15526349825250474,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.015918166597702843,
+        -0.00614548348501831,
+        0.04641487342996431
+      ],
+      "lag1": -0.09049622367013112,
+      "step": -0.0025470972103899627,
+      "tokens_per_step": 0.0010350813297886525,
+      "step_with_stalls": -0.0007799759350453073,
+      "stalls": {
+        "base": 1,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0018660216232569242,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    }
+  ],
+  "controls": [],
+  "next": {
+    "block": 3,
+    "arms": [
+      "nosk",
+      "r11s"
+    ]
+  }
+}

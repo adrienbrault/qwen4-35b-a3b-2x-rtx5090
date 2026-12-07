@@ -161,9 +161,60 @@ The appended prefill reads 21,182 to 23,250 tok/s, as on the 10:16 run (21,192 t
 
 [`verdict-gs-vs-r10g`](results/20261206T085640Z-qwen4-screens/verdict-gs-vs-r10g.md) reads `flat` for prose at 16 streams and `undecided` elsewhere; [`verdict-cvb-vs-r10v`](results/20261206T085640Z-qwen4-screens/verdict-cvb-vs-r10v.md) reads `undecided` on all seven shapes. The prefill probe read 23,386 against 23,394 tok/s alone and 19,615 against 19,593 beside four streams (`gs`, `r10g`), and 23,189 against 23,298 and 19,673 against 19,265 (`cvb`, `r10v`).
 
+### Release r12
+
+Release r12 is the r12 image (stage r12 of [`docker/Dockerfile`](../docker/Dockerfile): the r11 image plus the Humming MoE w13 GEMM without stream-K) started with NVFP4 KV on the unchanged checkpoint, as r11. Its qualify boot (`20261207T190025Z-qwen4-r12`, boot log `boot-qualify.log.gz` from 18:57:09 UTC; the starter's name on the measurement host was `r12b`, so the files carry that label) ran the launcher of this repository with the r12 image, measured with sonde-llm at commit `dbebb18` (the writing and reasoning floor of the 14:42 r11 run; its later commits change only the charts): the strict gate (`gate-r12b`, PASS 85/0/0), the prefill probe, qualify with the gate attached (the README's receipt, `qualify.json`, created 19:00:25 UTC), an identity record, and the known-answer, counting, two-turn and decode-agreement probes.
+
+| Run (UTC) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [19:00](results/20261207T190025Z-qwen4-r12/qualify.txt) | 496 / 502 | 336 / 1,329 | 263 / 2,088 | 179 / 2,918 | 190 / 2,946 | 801 | 298 / 4,825 |
+| r11 [14:42](results/20261207T143908Z-qwen4-r11-q3/qualify.txt) | 481 / 501 | 325 / 1,325 | 260 / 2,116 | 179 / 2,917 | 187 / 3,007 | 830 | 289 / 4,637 |
+
+| Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r12 2026-12-07 19:00 | 5.18 | 7.21 | 8.05 | 11.07 | 11.35 | 5.35 | 11.34 |
+| r11 2026-12-07 14:42 | 5.23 | 7.25 | 8.15 | 11.00 | 11.30 | 5.41 | 11.33 |
+
+| Tokens per step | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r12 2026-12-07 19:00 | 2.59 | 2.60 | 2.41 | 2.43 | 2.57 | 4.27 | 3.44 |
+| r11 2026-12-07 14:42 | 2.62 | 2.61 | 2.50 | 2.40 | 2.59 | 4.47 | 3.34 |
+
+Per-stream p50 / aggregate decode (tok/s), then the median engine step and the mean output tokens per step; both runs draw the floor from the writing and reasoning categories, on different boots. The step times differ by -1.2 to +0.6 % and the tokens per step move with the greedy text, inside the range these cells move between boots of one configuration (above).
+
+| Prefill step | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `prefill@4k` | 4,142 | 0 | 4,142 | 0.18 | 23,213 | 532.7 | 5.20 | 2.75 |
+| `prefill@8k` | 8,256 | 2,240 | 6,016 | 0.26 | 23,186 | 478.1 | 5.16 | 2.46 |
+| `prefill@16k` | 16,432 | 6,720 | 9,712 | 0.42 | 23,105 | 591.4 | 5.19 | 3.05 |
+| `prefill@32k` | 32,752 | 15,680 | 17,072 | 0.74 | 22,942 | 557.1 | 5.20 | 2.88 |
+| `prefill@64k` | 65,416 | 31,360 | 34,056 | 1.49 | 22,864 | 539.0 | 5.21 | 2.78 |
+| `prefill@128k` | 130,695 | 64,960 | 65,735 | 2.93 | 22,416 | 546.2 | 5.23 | 2.84 |
+| `prefill@250k` | 255,195 | 129,920 | 125,275 | 5.93 | 21,139 | 584.5 | 5.30 | 3.08 |
+
+The appended prefill reads 21,139 to 23,213 tok/s (r11 at 14:42: 21,182 to 23,250), and the decode step stays between 5.16 and 5.30 ms from 4K to 256K tokens.
+
+**Boot.** The boot log reports `Extended KV cache to 1849 blocks (12.34 GiB)` per card and `GPU KV cache size: 3,253,048 tokens` (12.41 times the 262,144-token window), r11's pool. [`boot-grep.txt`](results/20261207T190025Z-qwen4-r12/boot-grep.txt) counts the lines that show r12's and the earlier stages' changes at boot: `humming-nosk: MoE w13 without stream-K` (after the overlay's marker), `FLAN_GDN_SLOTS=1`, the pinned all-reduce table on both ranks and a skinny plan hit for each of the four drafter shapes.
+
+**Probes.** Known answers 61/72 (`--n 12 --concurrency 1,4`): every miss a bold `**Canberra**` (none at one stream, 11 of 12 at four streams), the near-tie r10 and r11 also show (r11 at 10:16: 70/72, both misses the bold answer); counting 12/12 streams to 2,500 and 16/16 with churn; decode agreement 94.21 and 94.70 % with logprob gaps 0.0927 and 0.0875, p99 1.373 and 1.277 (r11 on its 10:16 qualify boot: 93.77 and 94.14 %, 0.1031 and 0.1029, p99 1.577 and 1.503). The two-turn probe at 16 streams found turn 2's tokens equal with and without turn 1 in the cache in 16 of 16 streams (largest top-1 logprob difference 0.262), with the same prompt-only cache reads as r11's run (`PASS=False` on its hit check, above). Qualify's determinism check reads PASS, two greedy runs giving identical token IDs; every earlier Qwen4 boot here read the WARN advisory.
+
+**Screen against r11** (3 pairs, default profile; step time, positive when the candidate's steps are shorter):
+
+| Shape | `nosk` against `r11s` |
+| --- | ---: |
+| code, 1 stream | +0.17 % |
+| prose, 1 stream | -0.24 % |
+| code, 4 streams at 32K | -0.33 % |
+| code, 8 streams at 32K | -0.03 % |
+| prose, 8 streams | -0.13 % |
+| code, 16 streams at 32K | -0.62 % |
+| prose, 16 streams | -0.25 % |
+
+[`verdict-nosk-vs-r11s`](results/20261206T085640Z-qwen4-screens/verdict-nosk-vs-r11s.md) reads `undecided` on all seven shapes (outcome `MORE`). The step-time cost of rounding each w13 output once from fp32 is at most 0.62 % on these shapes, which r12 takes for the exactness and the run-to-run determinism.
+
 ## Paired screens
 
-A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g` and `cvb` against `r10v`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb` verdict `undecided` on all seven. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
+A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g`, `cvb` against `r10v` and `nosk` against `r11s`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb` verdict `undecided` on all seven. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
 
 ## Directories
 
@@ -195,6 +246,7 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261207T0949Z-qwen4-decode-state`](results/20261207T0949Z-qwen4-decode-state) | The padded two-turn probe on three fresh boots: r10, r10 with GDN replay off (`FLAN_GDN_REPLAY=`, r7's Gated DeltaNet path) and r10 with `FLAN_GDN_SLOTS=1` and the r11 slots overlay (r11's Gated DeltaNet code without its conv tile), three runs at 16 streams and one at 4 each ([below](#two_turn_probepy)). |
 | [`20261207T101115Z-qwen4-r11`](results/20261207T101115Z-qwen4-r11) | Image r11, the served image: bake record. From its qualify boot (20261207T101125Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify, identity, prefill, known-answer, count, decode-agreement and two-turn probes, and `jit-after-probes.txt` ([above](#release-r11)). |
 | [`20261207T143908Z-qwen4-r11-q3`](results/20261207T143908Z-qwen4-r11-q3) | A second qualify boot of release r11 (r11 image, NVFP4 KV) through the launcher, measured with sonde-llm at commit `00c251d`: the vLLM boot log (`boot-r11q3.log.gz`, from 14:39:08 UTC), gate PASS 85/0/0 (`gate-r11q3`), the prefill probe (`prefill-r11q3.jsonl`), qualify with the gate attached (the README's receipt, `qualify.json`, created 14:42:20 UTC: floor cells on writing and reasoning prompts, prefill ramp with 256 decoded tokens per step) and identity ([above](#release-r11)). |
+| [`20261207T190025Z-qwen4-r12`](results/20261207T190025Z-qwen4-r12) | Image r12, the served image: bake record. From its qualify boot (20261207T185709Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify (sonde-llm `dbebb18`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams and decode agreement twice. |
 
 ### Screen arms
 
@@ -226,6 +278,8 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | `cvb` | r10 + the conv update's channel tile by batch size, the r11 `causal_conv1d.py` with `FLAN_CONV1D_BLOCK_N=1-2:32,4-4:64,16-16:128` (boot 20261207T080826Z) | `r10v` |
 | `r10g` | release r10 unchanged (boot 20261207T084232Z) | — |
 | `gs` | r10 + the r11 state-slots files with `FLAN_GDN_SLOTS=1` (boot 20261207T090509Z) | `r10g` |
+| `r11s` | release r11 unchanged (boot 20261207T103410Z) | — |
+| `nosk` | r11 + the r12 `fused_humming_moe.py` with `FLAN_HUMMING_W13_NO_STREAM_K=1` (boot 20261207T105338Z) | `r11s` |
 
 The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). `r7img` ran on two boots: the `gr` verdict compares against the blocks of the first boot (20261206T175220Z), kept in [`r7img-20261206T175220Z/`](results/20261206T085640Z-qwen4-screens/r7img-20261206T175220Z) with that boot's prefill probe; the `r7img-b0` to `-b2` files beside the verdicts are the second boot's (20261206T192409Z), which the `r8img` verdict compares against. The arms `r9w`, `midw`, `r9s` and `sdr` each drew their own all-reduce tactics at boot; r10 pins one table, and the r10-based arms load it. The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
 
