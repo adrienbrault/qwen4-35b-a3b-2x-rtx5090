@@ -65,6 +65,9 @@ DOCKER=(
   -v "$CACHE_DIR:/root/.cache"
   # Triton defaults to ~/.triton, outside the mounted cache: every boot would recompile its kernels.
   -e TRITON_CACHE_DIR=/root/.cache/triton
+  # Humming (the NVFP4 MoE kernels) defaults to ~/.humming/cache, also outside it: every boot would recompile every MoE
+  # kernel. Its cubins are keyed by the full kernel source, compiler flags and header mtimes (humming/jit/compiler.py).
+  -e HUMMING_CACHE_DIR=/root/.cache/humming
   # Qwen4 recipe (recipes.vllm.ai): the Rust frontend; on the measurement host's Inkling-2-Mini vLLM recipe it gave the
   # same token IDs and a lower time to first token.
   -e VLLM_USE_RUST_FRONTEND=1
@@ -89,8 +92,12 @@ VLLM=(
   # The agents served at once; the profile measures up to 16 concurrent streams.
   --max-num-seqs 16
   --tensor-parallel-size 2
-  # 8-bit KV cache: about twice the context and agents in the same memory.
-  --kv-cache-dtype fp8
+  # NVFP4 KV cache on the 10 QSA layers, the format Qwen4 was trained for (vLLM's Qwen4 recipe). Release r9: a pool of
+  # 2,611,521 tokens instead of fp8's 1,730,150 (+51 %), about 2.1M tokens of context at 16 running requests instead
+  # of 1.0M. Not lossless: KL to an fp8 reference is 0.004 nats above the fp8 boot-to-boot floor (the README's
+  # Numbers). The indexer cache stays fp8 (next flag) and the DFlash2 drafter keeps its own dtype ("kv_cache_dtype":
+  # "auto" in DFLASH_SPEC). --kv-cache-dtype fp8 serves release r8 as measured.
+  --kv-cache-dtype nvfp4
   # The sparse-attention indexer's own cache, 8-bit as in Qwen's recipe.
   --attention-config.indexer_kv_dtype fp8
   # Qwen's recipe setting, kept from the starter: the checkpoint's MTP layer drafting 3 tokens per step. The DFlash2
