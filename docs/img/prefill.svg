@@ -1,14 +1,56 @@
-<svg font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="232" role="img" viewBox="0 0 800 232" width="800" xmlns="http://www.w3.org/2000/svg">
-<title>Cold prefill: qwen4-35b-a3b-dflash2-nvfp4kv</title>
-<rect fill="#ffffff" height="231" rx="10" ry="10" stroke="#0b0b0b" stroke-opacity="0.1" width="799" x="0.5" y="0.5"/>
-<text fill="#191919" font-size="16" font-weight="600" x="24" y="34">Cold prefill</text>
-<text fill="#666666" font-size="12.5" x="24" y="54">Input tokens per second of time to first token, on a prompt with no cached prefix</text>
-<text fill="#666666" font-size="11" x="24" y="216">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-07</text>
+<svg font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="472" role="img" viewBox="0 0 800 472" width="800" xmlns="http://www.w3.org/2000/svg">
+<title>Prefill curve: qwen4-35b-a3b-dflash2-nvfp4kv</title>
+<rect fill="#ffffff" height="471" rx="10" ry="10" stroke="#0b0b0b" stroke-opacity="0.1" width="799" x="0.5" y="0.5"/>
+<text fill="#191919" font-size="16" font-weight="600" x="24" y="34">Prefill curve</text>
+<text fill="#666666" font-size="12.5" x="24" y="54">New input tokens per second of time to first token across context depths</text>
+<text fill="#666666" font-size="11" x="24" y="456">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-07</text>
 <g>
-<title>Cold prefill · 65,654 tokens: 23,259.0 tok/s input · TTFT p50 2.82 s</title>
+<title>Cold prefill · 4,149 tokens: 23,155.3 tok/s input · TTFT p50 0.18 s</title>
 <rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="76"/>
-<text fill="#666666" font-size="12" x="40" y="102">65,654-token prompt</text>
-<text fill="#191919" font-size="30" x="40" y="142">23,259.0</text>
-<text fill="#666666" font-size="12" x="40" y="166">tok/s input · TTFT p50 2.82 s</text>
+<text fill="#666666" font-size="12" x="40" y="102">4,149-token prompt</text>
+<text fill="#191919" font-size="30" x="40" y="142">23,155.3</text>
+<text fill="#666666" font-size="12" x="40" y="166">tok/s input · TTFT p50 0.18 s</text>
+</g>
+<g>
+<title>Append prefill · 8,260 tokens (2,240 cached): 23,205.6 tok/s input · TTFT p50 0.26 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="280" y="76"/>
+<text fill="#666666" font-size="12" x="296" y="102">8,260 tok (+6,020 new)</text>
+<text fill="#191919" font-size="30" x="296" y="142">23,205.6</text>
+<text fill="#666666" font-size="12" x="296" y="166">tok/s input · TTFT p50 0.26 s</text>
+</g>
+<g>
+<title>Append prefill · 16,458 tokens (6,720 cached): 22,609.2 tok/s input · TTFT p50 0.43 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="536" y="76"/>
+<text fill="#666666" font-size="12" x="552" y="102">16,458 tok (+9,738 new)</text>
+<text fill="#191919" font-size="30" x="552" y="142">22,609.2</text>
+<text fill="#666666" font-size="12" x="552" y="166">tok/s input · TTFT p50 0.43 s</text>
+</g>
+<g>
+<title>Append prefill · 32,843 tokens (15,680 cached): 22,911.2 tok/s input · TTFT p50 0.75 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="196"/>
+<text fill="#666666" font-size="12" x="40" y="222">32,843 tok (+17,163 new)</text>
+<text fill="#191919" font-size="30" x="40" y="262">22,911.2</text>
+<text fill="#666666" font-size="12" x="40" y="286">tok/s input · TTFT p50 0.75 s</text>
+</g>
+<g>
+<title>Append prefill · 65,636 tokens (31,360 cached): 22,924.2 tok/s input · TTFT p50 1.50 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="280" y="196"/>
+<text fill="#666666" font-size="12" x="296" y="222">65,636 tok (+34,276 new)</text>
+<text fill="#191919" font-size="30" x="296" y="262">22,924.2</text>
+<text fill="#666666" font-size="12" x="296" y="286">tok/s input · TTFT p50 1.50 s</text>
+</g>
+<g>
+<title>Append prefill · 131,307 tokens (64,960 cached): 22,490.5 tok/s input · TTFT p50 2.95 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="536" y="196"/>
+<text fill="#666666" font-size="12" x="552" y="222">131,307 tok (+66,347 new)</text>
+<text fill="#191919" font-size="30" x="552" y="262">22,490.5</text>
+<text fill="#666666" font-size="12" x="552" y="286">tok/s input · TTFT p50 2.95 s</text>
+</g>
+<g>
+<title>Append prefill · 256,087 tokens (129,920 cached): 21,192.1 tok/s input · TTFT p50 5.95 s</title>
+<rect fill="#f9f9f9" height="104" rx="8" ry="8" width="240" x="24" y="316"/>
+<text fill="#666666" font-size="12" x="40" y="342">256,087 tok (+126,167 new)</text>
+<text fill="#191919" font-size="30" x="40" y="382">21,192.1</text>
+<text fill="#666666" font-size="12" x="40" y="406">tok/s input · TTFT p50 5.95 s</text>
 </g>
 </svg>
