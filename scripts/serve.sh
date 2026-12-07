@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # Starts the served recipe: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor parallel 2
-# on two RTX 5090s, image r11 built from docker/. Each setting carries the reason it is on. This machine's paths come
+# on two RTX 5090s, image r12 built from docker/. Each setting carries the reason it is on. This machine's paths come
 # from the environment (scripts/host.env.example lists them; copy it to scripts/host.env and `. scripts/host.env`):
 #   MODEL_DIR    the checkpoint (scripts/fetch.sh), mounted read-only
 #   DRAFT_DIR    the DFlash2 drafter (scripts/fetch-dflash2.sh), mounted read-only
@@ -18,7 +18,7 @@ NAME=qwen4-35b-a3b
 PORT=18022
 # The recipe image, resolved to its image ID: the cache below is keyed by the ID, and a tag can move under a measured
 # recipe. QWEN4_IMAGE overrides it; serve-kit preflight reads it from the profile's env, since it does not run the $(...).
-IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r11)}
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r12)}
 [[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2; exit 1; }
 IMAGE_SHA256=${IMAGE#sha256:}
 # One cache per image: a compile cache shared across images can load a stale ahead-of-time artifact.
@@ -53,6 +53,9 @@ mkdir -p "$CACHE_DIR"
 # request instead of seven, every speculative-decode row on the replay kernel (FLAN_GDN_SLOTS=1; the KV pool grows by
 # about a quarter for about 1 % longer steps at one stream), and the GDN conv update's channel tile by batch size
 # (FLAN_CONV1D_BLOCK_N, same output bits). -e FLAN_GDN_SLOTS=0 or -e FLAN_CONV1D_BLOCK_N= turns one off (r10's path).
+# Image r12 needs no flag either; one change is on through the image's ENV: the Humming MoE w13 GEMM without stream-K
+# (FLAN_HUMMING_W13_NO_STREAM_K=1; each output rounded once from fp32, the same on every run).
+# -e FLAN_HUMMING_W13_NO_STREAM_K=0 turns it off (r11's path).
 DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]]}'
 R6_FLAGS=()
 VERSION=${QWEN4_IMAGE_VERSION:-$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$IMAGE")}
