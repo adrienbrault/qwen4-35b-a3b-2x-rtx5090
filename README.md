@@ -80,6 +80,7 @@ A `255,377`-token prompt with nothing cached reached its first token in `11.5 s`
   - The KV pool and every other kernel are `r11`'s.
 - **Quality (2026-12-07 UTC)** ([decode agreement](bench/README.md#decode_agreepy) · [two-turn probe](bench/README.md#two_turn_probepy) · [r12 probes](bench/README.md#release-r12))
   - Without stream-K each w13 output is rounded once from the fp32 accumulator, where `r11` rounded each slice of the split K dimension to bf16 and added the slices in bf16: one rounding per output instead of one per slice and per addition, the same on every run.
+  - KL against BF16 ([frozen corpus][kl-bf16-txt] · [BF16-sampled corpus][kl-bf16-sampled-txt] · [method](bench/README.md#kl-against-bf16)): mean KL `0.0205` nats and top-1 agreement `95.46 %` on serve-kit's frozen corpus (1,718 positions; code `0.0087`, structured `0.0142`, math `0.0214`, prose `0.0491`), and `0.0475` nats and `94.56 %` on 23,482 tokens the BF16 model sampled at temperature 1 with thinking on and off (tool calls `0.0138` to `0.0203`, math `0.0105` to `0.0172`, code `0.0237` to `0.0361`, chat `0.1028` to `0.1058`). The reference is `Qwen/Qwen4-35B-A3B` in BF16 (revision `849378c8`) on the same upstream vLLM image at tensor parallel 4, eager; two repeat records of it were bit-identical on both corpora (floor `0`).
   - Decode agreement at 16 streams (decoded tokens that prefill also ranks first): `94.21` and `94.70 %` on `r12`, `93.77` and `94.14 %` on `r11`; logprob gap between decode and prefill `0.093` and `0.088` against `0.103`.
   - Known answers `61/72`, every miss a bold `**Canberra**` at four streams, the near-tie `r10` and `r11` also show; counting to 2,500 exact in 12 streams and in 16 churning streams; turn 2 of the two-turn probe gave the same tokens with and without turn 1 cached in `16/16` streams. Qualify's determinism check (two greedy runs) gave identical token IDs.
 - **Long context, prefix reuse and prefill contention (2026-12-07 UTC)** ([Gate report][gate-txt])
@@ -240,6 +241,8 @@ Original work in this repository uses the [MIT licence](LICENSE). Third-party co
 [qualify-r11q3-txt]: bench/results/20261207T143908Z-qwen4-r11-q3/qualify.txt
 [host-mem]: bench/results/20261206T223157Z-qwen4-kvn4/host-mem-r8n4.txt
 [kv-summary]: bench/results/20261206T223157Z-qwen4-kvn4/summary.txt
+[kl-bf16-txt]: bench/results/20261207T224349Z-qwen4-r12-kl-bf16/kl-r12b-vs-bf16.txt
+[kl-bf16-sampled-txt]: bench/results/20261207T224349Z-qwen4-r12-kl-bf16/kl-sampled-r12b-vs-bf16.txt
 [kl-txt]: bench/results/20261206T223157Z-qwen4-kvn4/kl-r8n4-vs-fp8.txt
 [kl-floor-txt]: bench/results/20261206T223157Z-qwen4-kvn4/kl-fp8b-vs-fp8.txt
 [ceiling-diag]: bench/README.md#cached-code-at-16-streams-and-the-kv-pool

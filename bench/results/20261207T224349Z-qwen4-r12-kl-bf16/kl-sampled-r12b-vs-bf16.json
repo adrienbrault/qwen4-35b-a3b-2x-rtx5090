@@ -1,0 +1,263 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r12b",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:7a3092606c966881e7ca6a2debad31a591fc2d6dda54390ad6004ee3a7e37e07",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.047509498096047084,
+  "p95_kl": 0.23254232129053728,
+  "max_kl": 5.557173655657361,
+  "top1_agreement": 0.9456179201090197,
+  "top5_agreement": 0.8714334383781633,
+  "mean_abs_delta_logprob": 0.1090102999128404,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.10579006770931314,
+      "top1_agreement": 0.8992419456727733
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.10282921183958423,
+      "top1_agreement": 0.8977866202437205
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.02369801809913581,
+      "top1_agreement": 0.9696819085487077
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.03612250297767642,
+      "top1_agreement": 0.94677734375
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.010530408733763869,
+      "top1_agreement": 0.9807763401109058
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.01723749537667903,
+      "top1_agreement": 0.9720334553058024
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.013820282142110667,
+      "top1_agreement": 0.9933110367892977
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.020259923931385097,
+      "top1_agreement": 0.9579349904397706
+    }
+  ],
+  "worst": [
+    {
+      "item": "chat-04-nothink",
+      "category": "chat",
+      "position": 407,
+      "kl": 5.557173655657361,
+      "token": " not",
+      "context": " call a meeting of the **Estates-General**—an assembly",
+      "reference_top": [
+        {
+          "token": " not",
+          "prob": 0.979
+        },
+        {
+          "token": " representing",
+          "prob": 0.007
+        },
+        {
+          "token": " he",
+          "prob": 0.005
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " representing",
+          "prob": 0.766
+        },
+        {
+          "token": " that",
+          "prob": 0.104
+        },
+        {
+          "token": " representative",
+          "prob": 0.081
+        }
+      ]
+    },
+    {
+      "item": "chat-04-nothink",
+      "category": "chat",
+      "position": 154,
+      "kl": 4.468747870976804,
+      "token": "2",
+      "context": "The Second Estate (Nobility)** comprised only about ",
+      "reference_top": [
+        {
+          "token": "3",
+          "prob": 0.613
+        },
+        {
+          "token": "2",
+          "prob": 0.372
+        },
+        {
+          "token": "4",
+          "prob": 0.009
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "2",
+          "prob": 1.0
+        },
+        {
+          "token": "3",
+          "prob": 0.0
+        },
+        {
+          "token": "5",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-03-nothink",
+      "category": "chat",
+      "position": 190,
+      "kl": 4.303785531119292,
+      "token": " be",
+      "context": " and the whole team all the best, and please don't",
+      "reference_top": [
+        {
+          "token": " be",
+          "prob": 0.932
+        },
+        {
+          "token": " hesitate",
+          "prob": 0.067
+        },
+        {
+          "token": " consider",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " hesitate",
+          "prob": 0.99
+        },
+        {
+          "token": " be",
+          "prob": 0.008
+        },
+        {
+          "token": " hes",
+          "prob": 0.002
+        }
+      ]
+    },
+    {
+      "item": "code-00-think",
+      "category": "code-think",
+      "position": 206,
+      "kl": 4.289228150698289,
+      "token": "2",
+      "context": "Edge cases: empty input, touching intervals like [1,",
+      "reference_top": [
+        {
+          "token": "4",
+          "prob": 0.592
+        },
+        {
+          "token": "2",
+          "prob": 0.317
+        },
+        {
+          "token": "3",
+          "prob": 0.091
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "2",
+          "prob": 0.998
+        },
+        {
+          "token": "3",
+          "prob": 0.002
+        },
+        {
+          "token": "4",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-06-nothink",
+      "category": "chat",
+      "position": 48,
+      "kl": 3.8678827437537824,
+      "token": " in",
+      "context": ",\nthen nothing, then a lit town\nshrinking",
+      "reference_top": [
+        {
+          "token": " in",
+          "prob": 0.423
+        },
+        {
+          "token": " like",
+          "prob": 0.256
+        },
+        {
+          "token": " behind",
+          "prob": 0.176
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " in",
+          "prob": 0.999
+        },
+        {
+          "token": " behind",
+          "prob": 0.0
+        },
+        {
+          "token": ",",
+          "prob": 0.0
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

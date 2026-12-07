@@ -1,0 +1,239 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r12b",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:7a3092606c966881e7ca6a2debad31a591fc2d6dda54390ad6004ee3a7e37e07",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.020477594977470374,
+  "p95_kl": 0.09494854371811849,
+  "max_kl": 1.2031650171343828,
+  "top1_agreement": 0.9545983701979045,
+  "top5_agreement": 0.8899883585564468,
+  "mean_abs_delta_logprob": 0.10865857968617115,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.008674598998715224,
+      "top1_agreement": 0.9733096085409253
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.021421732822622275,
+      "top1_agreement": 0.9464720194647201
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.04914026799711254,
+      "top1_agreement": 0.9166666666666666
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.014247777664709726,
+      "top1_agreement": 0.9653579676674365
+    }
+  ],
+  "worst": [
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 10,
+      "kl": 1.2031650171343828,
+      "token": " sea",
+      "context": "ides are the regular rise and fall of the",
+      "reference_top": [
+        {
+          "token": " sea",
+          "prob": 0.493
+        },
+        {
+          "token": " ocean",
+          "prob": 0.435
+        },
+        {
+          "token": " surface",
+          "prob": 0.019
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " sea",
+          "prob": 0.97
+        },
+        {
+          "token": " ocean",
+          "prob": 0.029
+        },
+        {
+          "token": " surface",
+          "prob": 0.001
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.8780164601261579,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " step",
+          "prob": 0.236
+        },
+        {
+          "token": " Process",
+          "prob": 0.183
+        },
+        {
+          "token": " Step",
+          "prob": 0.162
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.327
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.198
+        },
+        {
+          "token": " process",
+          "prob": 0.069
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 185,
+      "kl": 0.44406626218827383,
+      "token": "_re",
+      "context": " = available - quantity\n        return True\n\n    def to",
+      "reference_top": [
+        {
+          "token": "_pick",
+          "prob": 0.271
+        },
+        {
+          "token": "_re",
+          "prob": 0.211
+        },
+        {
+          "token": "_csv",
+          "prob": 0.1
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "_re",
+          "prob": 0.524
+        },
+        {
+          "token": "_pick",
+          "prob": 0.193
+        },
+        {
+          "token": "_ship",
+          "prob": 0.038
+        }
+      ]
+    },
+    {
+      "item": "math-rates",
+      "category": "math",
+      "position": 47,
+      "kl": 0.3497345154556834,
+      "token": " open",
+      "context": " in 12 hours. Starting empty, with all three",
+      "reference_top": [
+        {
+          "token": " pipes",
+          "prob": 0.443
+        },
+        {
+          "token": " operating",
+          "prob": 0.163
+        },
+        {
+          "token": " open",
+          "prob": 0.077
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " operating",
+          "prob": 0.48
+        },
+        {
+          "token": " pipes",
+          "prob": 0.176
+        },
+        {
+          "token": " open",
+          "prob": 0.057
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 58,
+      "kl": 0.3377417767818327,
+      "token": " t",
+      "context": " two places at once, and most coasts see two high",
+      "reference_top": [
+        {
+          "token": " t",
+          "prob": 0.52
+        },
+        {
+          "token": " and",
+          "prob": 0.459
+        },
+        {
+          "token": " waters",
+          "prob": 0.018
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " t",
+          "prob": 0.861
+        },
+        {
+          "token": " and",
+          "prob": 0.132
+        },
+        {
+          "token": " waters",
+          "prob": 0.004
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

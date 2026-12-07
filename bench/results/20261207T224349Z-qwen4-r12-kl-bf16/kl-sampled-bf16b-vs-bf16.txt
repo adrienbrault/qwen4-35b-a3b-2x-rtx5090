@@ -1,0 +1,18 @@
+kl: candidate qwen4-35b-a3b (bf16-boot2) against reference qwen4-35b-a3b (bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0000 nats, p95 0.0000, max 0.0000; top-1 agreement 100.00 %, top-5 100.00 %; mean |Δ logprob| 0.0000 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0000  top-1 100.00 %
+  chat-think   4021 positions  mean KL 0.0000  top-1 100.00 %
+  code         4024 positions  mean KL 0.0000  top-1 100.00 %
+  code-think   4096 positions  mean KL 0.0000  top-1 100.00 %
+  math         2705 positions  mean KL 0.0000  top-1 100.00 %
+  math-think   3826 positions  mean KL 0.0000  top-1 100.00 %
+  tool          598 positions  mean KL 0.0000  top-1 100.00 %
+  tool-think   1046 positions  mean KL 0.0000  top-1 100.00 %
+  KL 0.0000 at tool-01-think token 54 "\n" after "<function=search_flights>\n<parameter=origin>": reference "\n" 1.000, "\n\n" 0.000, "\n\n\n" 0.000 | candidate "\n" 1.000, "\n\n" 0.000, "\n\n\n" 0.000
+  KL 0.0000 at tool-02-nothink token 98 "<|im_end|>" after "_count DESC\n</parameter>\n</function>\n</tool_call>": reference "<|im_end|>" 0.999, "<tool_call>" 0.001, "</tool_call>" 0.000 | candidate "<|im_end|>" 0.999, "<tool_call>" 0.001, "</tool_call>" 0.000
+  KL 0.0000 at tool-06-nothink token 74 "<|im_end|>" after "03\n</parameter>\n</function>\n</tool_call>": reference "<|im_end|>" 1.000, "<tool_call>" 0.000, "</think>" 0.000 | candidate "<|im_end|>" 1.000, "<tool_call>" 0.000, "</think>" 0.000
+  KL 0.0000 at tool-06-think token 41 "<" after "<parameter=origin>\nBER\n</parameter>\n": reference "<" 1.000, "</" 0.000, "/" 0.000 | candidate "<" 1.000, "</" 0.000, "/" 0.000
+  KL 0.0000 at tool-00-think token 43 "\n" after "Lyon\n</parameter>\n<parameter=units>": reference "\n" 1.000, "\n\n" 0.000, "\n\n\n" 0.000 | candidate "\n" 1.000, "\n\n" 0.000, "\n\n\n" 0.000
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)
+13:37:25 Q4KL sampled compare bf16b ok

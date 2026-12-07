@@ -1,0 +1,263 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "bf16-boot2",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 1.0255557437708957e-12,
+  "p95_kl": 0.0,
+  "max_kl": 1.975835562822415e-9,
+  "top1_agreement": 1.0,
+  "top5_agreement": 1.0,
+  "mean_abs_delta_logprob": 0.0,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 1.13627786146826e-13,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 1.4652652864820713e-13,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 9.81469653719763e-13,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 2.255996566737564e-13,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 2.142001802749028e-13,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 1.3476489899883758e-12,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 7.909042904588119e-12,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 7.451775307845139e-12,
+      "top1_agreement": 1.0
+    }
+  ],
+  "worst": [
+    {
+      "item": "tool-01-think",
+      "category": "tool-think",
+      "position": 54,
+      "kl": 1.975835562822415e-9,
+      "token": "\n",
+      "context": "<function=search_flights>\n<parameter=origin>",
+      "reference_top": [
+        {
+          "token": "\n",
+          "prob": 1.0
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.0
+        },
+        {
+          "token": "\n\n\n",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "\n",
+          "prob": 1.0
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.0
+        },
+        {
+          "token": "\n\n\n",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "tool-02-nothink",
+      "category": "tool",
+      "position": 98,
+      "kl": 1.6787774275569061e-9,
+      "token": "<|im_end|>",
+      "context": "_count DESC\n</parameter>\n</function>\n</tool_call>",
+      "reference_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 0.999
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.001
+        },
+        {
+          "token": "</tool_call>",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 0.999
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.001
+        },
+        {
+          "token": "</tool_call>",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "tool-06-nothink",
+      "category": "tool",
+      "position": 74,
+      "kl": 1.6343814802877057e-9,
+      "token": "<|im_end|>",
+      "context": "03\n</parameter>\n</function>\n</tool_call>",
+      "reference_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 1.0
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.0
+        },
+        {
+          "token": "</think>",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 1.0
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.0
+        },
+        {
+          "token": "</think>",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "tool-06-think",
+      "category": "tool-think",
+      "position": 41,
+      "kl": 1.301479490276165e-9,
+      "token": "<",
+      "context": "<parameter=origin>\nBER\n</parameter>\n",
+      "reference_top": [
+        {
+          "token": "<",
+          "prob": 1.0
+        },
+        {
+          "token": "</",
+          "prob": 0.0
+        },
+        {
+          "token": "/",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "<",
+          "prob": 1.0
+        },
+        {
+          "token": "</",
+          "prob": 0.0
+        },
+        {
+          "token": "/",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "tool-00-think",
+      "category": "tool-think",
+      "position": 43,
+      "kl": 1.2269475175756183e-9,
+      "token": "\n",
+      "context": "Lyon\n</parameter>\n<parameter=units>",
+      "reference_top": [
+        {
+          "token": "\n",
+          "prob": 1.0
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.0
+        },
+        {
+          "token": "\n\n\n",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "\n",
+          "prob": 1.0
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.0
+        },
+        {
+          "token": "\n\n\n",
+          "prob": 0.0
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

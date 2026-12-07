@@ -212,6 +212,28 @@ The appended prefill reads 21,139 to 23,213 tok/s (r11 at 14:42: 21,182 to 23,25
 
 [`verdict-nosk-vs-r11s`](results/20261206T085640Z-qwen4-screens/verdict-nosk-vs-r11s.md) reads `undecided` on all seven shapes (outcome `MORE`). The step-time cost of rounding each w13 output once from fp32 is at most 0.62 % on these shapes, which r12 takes for the exactness and the run-to-run determinism.
 
+#### KL against BF16
+
+A boot of r12 through the release's starter (22:43:49 UTC, [`boot-r12b.log`](results/20261207T224349Z-qwen4-r12-kl-bf16/boot-r12b.log): KV pool 3,253,048 tokens) scored against records of `Qwen/Qwen4-35B-A3B` in BF16 (revision `849378c8db0d4537b7c6731738147378729d8920`), served by the same upstream image (`vllm/vllm-openai:qwen4`, `sha256:63a160da…`) at tensor parallel 4 on four sm_80 GPUs, eager, without speculative decoding, the language model only. Two corpora, each scored teacher-forced with the top 20 next tokens per position:
+
+- **Frozen:** serve-kit's eight-prompt corpus (1,718 positions, no chat template), the same corpus as the r9 KL against fp8 KV above. Reference `kl-ref-bf16.json.gz`, candidate `kl-r12b.json.gz`.
+- **BF16-sampled:** 32 prompts (8 each of chat, code, tool calling with four tool schemas, and math), each sampled by the BF16 model with thinking on and off at its default sampler (temperature 1.0, top-k 20, top-p 0.95; fixed seed per item, at most 512 tokens): 64 completions, 23,482 tokens (corpus `sha256:2e7e9bfb…`). The candidate is scored on the BF16 model's own completions, with the prompt as context. The corpus and both records (4.4 MB each) are not in this repository; the comparison files carry their summaries.
+
+| Comparison | Files | Mean KL (nats) | p95 | Top-1 (%) | Top-5 (%) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| r12 against BF16, frozen | [`kl-r12b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-r12b-vs-bf16.txt) | 0.0205 | 0.0949 | 95.46 | 89.00 |
+| second BF16 boot against BF16, frozen (the floor) | [`kl-bf16b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-bf16b-vs-bf16.txt) | 0.0000 | 0.0000 | 100.00 | 100.00 |
+| r12 against BF16, BF16-sampled | [`kl-sampled-r12b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-sampled-r12b-vs-bf16.txt) | 0.0475 | 0.2325 | 94.56 | 87.14 |
+| second BF16 boot against BF16, BF16-sampled (the floor) | [`kl-sampled-bf16b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-sampled-bf16b-vs-bf16.txt) | 0.0000 | 0.0000 | 100.00 | 100.00 |
+
+| Category, r12 | Mean KL (nats) | Top-1 (%) |
+| --- | ---: | ---: |
+| frozen: code / structured / math / prose | 0.0087 / 0.0142 / 0.0214 / 0.0491 | 97.33 / 96.54 / 94.65 / 91.67 |
+| sampled, thinking off: tool / math / code / chat | 0.0138 / 0.0105 / 0.0237 / 0.1058 | 99.33 / 98.08 / 96.97 / 89.92 |
+| sampled, thinking on: tool / math / code / chat | 0.0203 / 0.0172 / 0.0361 / 0.1028 | 95.79 / 97.20 / 94.68 / 89.78 |
+
+The BF16 reference is deterministic (both repeats bit-identical). The gap combines the recipe's quantization (the NVFP4 routed experts, the FP8 n-gram table, NVFP4 KV on the sparse-attention layers) with kernel and parallelism differences (sm_120 at tensor parallel 2 against sm_80 at 4); this measurement does not separate them. NVFP4 KV on its own, against fp8 KV above, measured 0.0116 nats over a 0.0076 boot-to-boot floor. Chat and prose diverge most, as in that comparison.
+
 ## Paired screens
 
 A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g`, `cvb` against `r10v` and `nosk` against `r11s`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb` verdict `undecided` on all seven. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
@@ -247,6 +269,7 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261207T101115Z-qwen4-r11`](results/20261207T101115Z-qwen4-r11) | Image r11, the served image: bake record. From its qualify boot (20261207T101125Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify, identity, prefill, known-answer, count, decode-agreement and two-turn probes, and `jit-after-probes.txt` ([above](#release-r11)). |
 | [`20261207T143908Z-qwen4-r11-q3`](results/20261207T143908Z-qwen4-r11-q3) | A second qualify boot of release r11 (r11 image, NVFP4 KV) through the launcher, measured with sonde-llm at commit `00c251d`: the vLLM boot log (`boot-r11q3.log.gz`, from 14:39:08 UTC), gate PASS 85/0/0 (`gate-r11q3`), the prefill probe (`prefill-r11q3.jsonl`), qualify with the gate attached (the README's receipt, `qualify.json`, created 14:42:20 UTC: floor cells on writing and reasoning prompts, prefill ramp with 256 decoded tokens per step) and identity ([above](#release-r11)). |
 | [`20261207T190025Z-qwen4-r12`](results/20261207T190025Z-qwen4-r12) | Image r12, the served image: bake record. From its qualify boot (20261207T185709Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify (sonde-llm `dbebb18`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams and decode agreement twice. |
+| [`20261207T224349Z-qwen4-r12-kl-bf16`](results/20261207T224349Z-qwen4-r12-kl-bf16) | Release r12 against BF16 (above): the boot log, `kl score` on the frozen corpus (`kl-r12b.json.gz`, `kl-r12b-vs-bf16.*`) against the BF16 record (`kl-ref-bf16.json.gz`), the BF16-sampled comparison (`kl-sampled-r12b-vs-bf16.*`), and both corpora's BF16 floors (`kl-bf16b-vs-bf16.*`, `kl-sampled-bf16b-vs-bf16.*`). |
 
 ### Screen arms
 

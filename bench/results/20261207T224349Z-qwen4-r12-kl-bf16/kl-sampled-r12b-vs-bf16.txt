@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b (r12b) against reference qwen4-35b-a3b (bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0475 nats, p95 0.2325, max 5.5572; top-1 agreement 94.56 %, top-5 87.14 %; mean |Δ logprob| 0.1090 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.1058  top-1 89.92 %
+  chat-think   4021 positions  mean KL 0.1028  top-1 89.78 %
+  code         4024 positions  mean KL 0.0237  top-1 96.97 %
+  code-think   4096 positions  mean KL 0.0361  top-1 94.68 %
+  math         2705 positions  mean KL 0.0105  top-1 98.08 %
+  math-think   3826 positions  mean KL 0.0172  top-1 97.20 %
+  tool          598 positions  mean KL 0.0138  top-1 99.33 %
+  tool-think   1046 positions  mean KL 0.0203  top-1 95.79 %
+  KL 5.5572 at chat-04-nothink token 407 " not" after " call a meeting of the **Estates-General**—an assembly": reference " not" 0.979, " representing" 0.007, " he" 0.005 | candidate " representing" 0.766, " that" 0.104, " representative" 0.081
+  KL 4.4687 at chat-04-nothink token 154 "2" after "The Second Estate (Nobility)** comprised only about ": reference "3" 0.613, "2" 0.372, "4" 0.009 | candidate "2" 1.000, "3" 0.000, "5" 0.000
+  KL 4.3038 at chat-03-nothink token 190 " be" after " and the whole team all the best, and please don't": reference " be" 0.932, " hesitate" 0.067, " consider" 0.000 | candidate " hesitate" 0.990, " be" 0.008, " hes" 0.002
+  KL 4.2892 at code-00-think token 206 "2" after "Edge cases: empty input, touching intervals like [1,": reference "4" 0.592, "2" 0.317, "3" 0.091 | candidate "2" 0.998, "3" 0.002, "4" 0.000
+  KL 3.8679 at chat-06-nothink token 48 " in" after ",\nthen nothing, then a lit town\nshrinking": reference " in" 0.423, " like" 0.256, " behind" 0.176 | candidate " in" 0.999, " behind" 0.000, "," 0.000
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

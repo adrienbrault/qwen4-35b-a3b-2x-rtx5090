@@ -1,0 +1,14 @@
+kl: candidate qwen4-35b-a3b (bf16-boot2) against reference qwen4-35b-a3b (bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0000 nats, p95 0.0000, max 0.0000; top-1 agreement 100.00 %, top-5 100.00 %; mean |Δ logprob| 0.0000 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0000  top-1 100.00 %
+  math          411 positions  mean KL 0.0000  top-1 100.00 %
+  prose         312 positions  mean KL 0.0000  top-1 100.00 %
+  structured    433 positions  mean KL 0.0000  top-1 100.00 %
+  KL 0.0000 at code-python token 224 "0" after " if level <= self.reorder_at.get(sku, ": reference "0" 0.938, "5" 0.041, "1" 0.019 | candidate "0" 0.938, "5" 0.041, "1" 0.019
+  KL 0.0000 at code-python token 1 " data" after "": reference " django" 0.178, " __" 0.108, " typing" 0.065 | candidate " django" 0.178, " __" 0.108, " typing" 0.065
+  KL 0.0000 at code-python token 2 "classes" after " data": reference "classes" 0.927, " import" 0.010, "structures" 0.005 | candidate "classes" 0.927, " import" 0.010, "structures" 0.005
+  KL 0.0000 at code-python token 3 " import" after " dataclasses": reference " import" 1.000, ".fields" 0.000, "_json" 0.000 | candidate " import" 1.000, ".fields" 0.000, "_json" 0.000
+  KL 0.0000 at code-python token 4 " data" after " dataclasses import": reference " data" 0.975, " as" 0.014, " replace" 0.004 | candidate " data" 0.975, " as" 0.014, " replace" 0.004
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)
+13:37:03 Q4KL b2: frozen fresh-boot score ok

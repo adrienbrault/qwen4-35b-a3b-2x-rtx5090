@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (r12b) against reference qwen4-35b-a3b (bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0205 nats, p95 0.0949, max 1.2032; top-1 agreement 95.46 %, top-5 89.00 %; mean |Δ logprob| 0.1087 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0087  top-1 97.33 %
+  math          411 positions  mean KL 0.0214  top-1 94.65 %
+  prose         312 positions  mean KL 0.0491  top-1 91.67 %
+  structured    433 positions  mean KL 0.0142  top-1 96.54 %
+  KL 1.2032 at prose-explain token 10 " sea" after "ides are the regular rise and fall of the": reference " sea" 0.493, " ocean" 0.435, " surface" 0.019 | candidate " sea" 0.970, " ocean" 0.029, " surface" 0.001
+  KL 0.8780 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " step" 0.236, " Process" 0.183, " Step" 0.162 | candidate ":" 0.327, "\n\n" 0.198, " process" 0.069
+  KL 0.4441 at code-python token 185 "_re" after " = available - quantity\n        return True\n\n    def to": reference "_pick" 0.271, "_re" 0.211, "_csv" 0.100 | candidate "_re" 0.524, "_pick" 0.193, "_ship" 0.038
+  KL 0.3497 at math-rates token 47 " open" after " in 12 hours. Starting empty, with all three": reference " pipes" 0.443, " operating" 0.163, " open" 0.077 | candidate " operating" 0.480, " pipes" 0.176, " open" 0.057
+  KL 0.3377 at prose-explain token 58 " t" after " two places at once, and most coasts see two high": reference " t" 0.520, " and" 0.459, " waters" 0.018 | candidate " t" 0.861, " and" 0.132, " waters" 0.004
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)
