@@ -1,10 +1,10 @@
 # Qwen4-35B-A3B on two RTX 5090s
 
-<!-- serve-kit:card:start variant=base -->
+<!-- sonde-llm:card:start variant=base -->
 
 ![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-07](docs/img/recipe-card-9bbfc4e3.png)
 
-<!-- serve-kit:card:end -->
+<!-- sonde-llm:card:end -->
 
 Serving configuration, vLLM image overlay, launch scripts and raw measurements for Qwen4-35B-A3B on two NVIDIA RTX 5090 cards.
 
@@ -119,7 +119,7 @@ docker logs -f qwen4-35b-a3b
 
 Newest first. Earlier configurations appear only in this section; every other section describes release `r10`, the `r10` image with NVFP4 KV. The managed table lists the qualify receipts of `r4` to `r10`; the `r9` row reads image `r8`, the image `r9` runs with NVFP4 KV (`r9` and `r10` were qualified under their own recipe name, so the table is rendered with `--history-recipe` for the earlier one).
 
-<!-- serve-kit:progression:start variant=base -->
+<!-- sonde-llm:progression:start variant=base -->
 
 | Measured (UTC) | Model | Image | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT p50 c1 (s) | TTFT p50 c16 (s) | Receipt |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -134,7 +134,7 @@ Newest first. Earlier configurations appear only in this section; every other se
 
 Floor columns hold the floor cell's decode aggregate with its per-stream decode p50 in parentheses (tok/s); TTFT is the p50 at that concurrency. Receipt is the first eight hex digits of the receipt file's sha256.
 
-<!-- serve-kit:progression:end -->
+<!-- sonde-llm:progression:end -->
 
 Each image stage below was gated on paired alternating-block screens by engine step time (`c1` 2K, `c4/c8/c16` 32K; for `r10`'s width tables, 3 to 14 streams) before baking; `r9`, a launcher change, was screened the same way and checked for KL and decode agreement against fp8 KV ([screen methodology](bench/README.md#paired-screens) · [rollback stages](docs/CONFIGURATION.md)).
 

@@ -1,5 +1,5 @@
 {
-  "schema": "serve-kit/source-inventory/v1",
+  "schema": "sonde-llm/source-inventory/v1",
   "files": [
     {
       "path": "docker/overlay/SHA256SUMS",
