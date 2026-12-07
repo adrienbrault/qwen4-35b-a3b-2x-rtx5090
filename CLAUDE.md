@@ -4,7 +4,7 @@ Read this agreement before changing the repository. `AGENTS.md` is a symlink to 
 
 ## Scope
 
-This repository holds the serving recipe for Qwen4-35B-A3B (the `primitive-ai/Qwen4-35B-A3B-NVFP4A16` checkpoint) with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders and serve-kit profile (`scripts/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r9: image r8 with NVFP4 KV.
+This repository holds the serving recipe for Qwen4-35B-A3B (the `primitive-ai/Qwen4-35B-A3B-NVFP4A16` checkpoint) with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders and serve-kit profile (`scripts/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r10: image r10 with NVFP4 KV.
 
 ## Visibility
 
