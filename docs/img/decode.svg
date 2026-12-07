@@ -27,48 +27,48 @@
 <text fill="#666666" font-size="11" text-anchor="middle" x="562.2" y="360">8</text>
 <text fill="#666666" font-size="11" text-anchor="middle" x="710.1" y="360">16</text>
 <text fill="#666666" font-size="11" text-anchor="middle" x="414.3" y="376">Concurrent streams</text>
-<path d="M118.4,319.4 L414.3,287.7 L562.2,255.3 L710.1,218.8" fill="none" stroke="#257de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-<path d="M118.4,313.6 L710.1,168.5" fill="none" stroke="#f47230" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M118.4,325.6 L414.3,295.4 L562.2,266.4 L710.1,237" fill="none" stroke="#257de0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M118.4,313.6 L710.1,174" fill="none" stroke="#f47230" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
 <g>
-<title>Floor · 1 stream: 670.4 tok/s decode aggregate (608.0 tok/s per stream)</title>
-<circle cx="118.4" cy="319.4" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="118.4" cy="319.4" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Floor · 1 stream: 501.0 tok/s decode aggregate (480.9 tok/s per stream)</title>
+<circle cx="118.4" cy="325.6" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="118.4" cy="325.6" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Floor · 4 streams: 1,536.0 tok/s decode aggregate (372.8 tok/s per stream)</title>
-<circle cx="414.3" cy="287.7" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="414.3" cy="287.7" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Floor · 4 streams: 1,324.9 tok/s decode aggregate (324.9 tok/s per stream)</title>
+<circle cx="414.3" cy="295.4" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="414.3" cy="295.4" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Floor · 8 streams: 2,418.9 tok/s decode aggregate (301.9 tok/s per stream)</title>
-<circle cx="562.2" cy="255.3" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="562.2" cy="255.3" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Floor · 8 streams: 2,115.5 tok/s decode aggregate (260.4 tok/s per stream)</title>
+<circle cx="562.2" cy="266.4" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="562.2" cy="266.4" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Floor · 16 streams: 3,413.6 tok/s decode aggregate (226.9 tok/s per stream)</title>
-<circle cx="710.1" cy="218.8" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="710.1" cy="218.8" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Floor · 16 streams: 2,917.0 tok/s decode aggregate (179.0 tok/s per stream)</title>
+<circle cx="710.1" cy="237" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="710.1" cy="237" fill="#257de0" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Ceiling · 1 stream: 828.8 tok/s decode aggregate (828.8 tok/s per stream)</title>
+<title>Ceiling · 1 stream: 829.9 tok/s decode aggregate (829.9 tok/s per stream)</title>
 <circle cx="118.4" cy="313.6" fill="#000000" fill-opacity="0" r="12"/>
 <circle cx="118.4" cy="313.6" fill="#f47230" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Ceiling · 16 streams: 4,786.2 tok/s decode aggregate (297.5 tok/s per stream)</title>
-<circle cx="710.1" cy="168.5" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="710.1" cy="168.5" fill="#f47230" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Ceiling · 16 streams: 4,637.0 tok/s decode aggregate (289.0 tok/s per stream)</title>
+<circle cx="710.1" cy="174" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="710.1" cy="174" fill="#f47230" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
 <g>
-<title>Floor + long context · 16 streams: 3,423.8 tok/s decode aggregate (229.3 tok/s per stream)</title>
-<circle cx="710.1" cy="218.5" fill="#000000" fill-opacity="0" r="12"/>
-<circle cx="710.1" cy="218.5" fill="#00b894" r="4" stroke="#ffffff" stroke-width="2"/>
+<title>Floor + long context · 16 streams: 3,007.3 tok/s decode aggregate (186.8 tok/s per stream)</title>
+<circle cx="710.1" cy="233.7" fill="#000000" fill-opacity="0" r="12"/>
+<circle cx="710.1" cy="233.7" fill="#00b894" r="4" stroke="#ffffff" stroke-width="2"/>
 </g>
-<line stroke="#666666" stroke-width="1" x1="112.4" x2="104.4" y1="319.4" y2="327.6"/>
-<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="101.4" y="331.6">670.4</text>
-<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="101.4" y="317.6">828.8</text>
-<line stroke="#666666" stroke-width="1" x1="716.1" x2="724.1" y1="218.8" y2="232.5"/>
-<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="236.5">3,413.6</text>
-<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="172.5">4,786.2</text>
-<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="222.5">3,423.8</text>
+<line stroke="#666666" stroke-width="1" x1="112.4" x2="104.4" y1="325.6" y2="327.6"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="101.4" y="331.6">501.0</text>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="101.4" y="317.6">829.9</text>
+<line stroke="#666666" stroke-width="1" x1="716.1" x2="724.1" y1="237" y2="247.7"/>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="251.7">2,917.0</text>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="178">4,637.0</text>
+<text fill="#191919" font-size="11.5" paint-order="stroke" stroke="#ffffff" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="727.1" y="237.7">3,007.3</text>
 </svg>

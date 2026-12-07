@@ -1,0 +1,21 @@
+cell               ok  err early decode p50 decode agg     burst   prefill  ttft p50  ttft p99
+floor@c1           12    0     0      480.9      501.0     478.5         —       0.1       0.1
+floor@c4           40    0     0      324.9     1324.9    1239.7         —       0.1       0.4
+floor@c8           40    0     0      260.4     2115.5    1860.1         —       0.1       0.7
+floor@c16          40    0     0      179.0     2917.0    2450.4         —       0.2       1.4
+floor-long@c16     46    0     0      186.8     3007.3    2569.0         —       0.2       1.4
+ceiling@c1          1    0     0      829.9      829.9     801.3         —       0.1       0.1
+ceiling@c16        16    0     0      289.0     4637.0    3899.4         —       0.7       1.3
+prefill@4k          1    0     0      600.2          —         —   22178.2       0.2       0.2
+prefill@8k          1    0     0      533.8          —         —   23249.5       0.3       0.3
+prefill@16k         1    0     0      557.4          —         —   23147.8       0.4       0.4
+prefill@32k         1    0     0      616.4          —         —   22960.3       0.8       0.8
+prefill@64k         1    0     0      536.5          —         —   23010.1       1.5       1.5
+prefill@128k        1    0     0      573.5          —         —   22457.9       3.0       3.0
+prefill@250k        1    0     0      523.8          —         —   21182.0       6.0       6.0
+WARN [bench/determinism] N12 runtime: two identical greedy requests differ (token_ids:sha256:8469a9d201d275d06baed5e2887027e41b8ebb58b4c513bfb40e957bf34efdcc after token_ids:sha256:137ac09fe888efa7dc5b954d5180969a2b72ffd6e31c4c9d33cf943761e5e038) (evidence: token_ids); advisory by the profile (bench.determinism_advisory: vLLM's Gated DeltaNet attention has no batch-invariant mode (VLLM_BATCH_INVARIANT=1 refuses to boot: 'batch_invariant mode is not supported for GDN_ATTN'), so identical greedy requests fork at near-tie tokens with the batch shape; two boots of one Qwen4 recipe diverge on 5 of 6 identity prompts at tokens 12-99.)
+     fix: Greedy output changed between identical requests or against the recorded reference: look for batch-variant kernels, a changed checkpoint or quantization, or a sampler that ignores temperature 0. Record a new bench.reference_digest only after the change is understood.
+     {"determinism":{"digest":"token_ids:sha256:137ac09fe888efa7dc5b954d5180969a2b72ffd6e31c4c9d33cf943761e5e038","evidence":"token_ids","repeat_identical":false,"reference":null,"matches_reference":null,"advisory":"vLLM's Gated DeltaNet attention has no batch-invariant mode (VLLM_BATCH_INVARIANT=1 refuses to boot: 'batch_invariant mode is not supported for GDN_ATTN'), so identical greedy requests fork at near-tie tokens with the batch shape; two boots of one Qwen4 recipe diverge on 5 of 6 identity prompts at tokens 12-99."},"runs":[{"t_submit":0.0,"wall_s":0.334,"ttft_s":0.334,"prompt_tokens":46,"
+by category: correctness 1 warn
+WARN: 0 pass, 0 fail, 1 warn, 0 skip (199.326s)
+receipt: flan/serve-kit-targets/results/2026-12-07/qwen4-r11-sonde00c251d-q3/qualify.json

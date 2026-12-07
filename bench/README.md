@@ -4,13 +4,13 @@
 
 Every number in this repository's README and docs comes from a file under [`results/`](results), kept as the measuring tools wrote it. Each directory is named `<UTC timestamp>-<name>`; the timestamp is the earliest UTC time recorded in its files (a receipt's `created_utc`, a log line, a boot ID), or the time the files were archived when they record none. All measurements ran from 2026-12-05 to 2026-12-07 (UTC) on one machine: two RTX 5090s (32,607 MiB each, stock 575 W and 600 W limits) on PCIe 5 x8/x8, a Ryzen 7 9800X3D and 64 GB of DDR5.
 
-Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. The rest come from the six probes in this directory and from microbenchmarks, described below.
+Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. From r11 the receipts come from its successor, sonde-llm 0.1.0, with the same commands; the second r11 run (`20261207T143908Z-qwen4-r11-q3`) used its commit `00c251d`, which changed the floor prompts and the prefill ramp (below). The rest come from the six probes in this directory and from microbenchmarks, described below.
 
 ## What qualify measures
 
-- **Floor** (`floor@c1`, `@c4`, `@c8`, `@c16`): Spec-Bench-style questions, one category after another, each behind a fresh filler prefix (about 2,100 prompt tokens, nothing cached), streamed at temperature 0; every request decodes 1,024 tokens (`min_tokens` forces the full length), so each new request pays its own prefill while the other streams decode. `floor-long@c16` replaces one of the sixteen streams with a stream resuming a long cached prompt, the load an agent with a long session adds.
+- **Floor** (`floor@c1`, `@c4`, `@c8`, `@c16`): Spec-Bench-style questions, one category after another, each behind a fresh filler prefix (about 2,100 prompt tokens, nothing cached), streamed at temperature 0; every request decodes 1,024 tokens (`min_tokens` forces the full length), so each new request pays its own prefill while the other streams decode. `floor-long@c16` replaces one of the sixteen streams with a stream resuming a long cached prompt, the load an agent with a long session adds. From the second r11 run (sonde-llm `00c251d`), the floor cells draw only the writing and reasoning categories of the built-in set, 16 prompts, where earlier runs also drew coding and extraction prompts; the drafter lands fewer tokens per step on that text, so floor rates from that run on are not comparable with earlier ones.
 - **Ceiling** (`ceiling@c1`, `@c16`): steady decode of 2,048 tokens on cached code prompts, one distinct prompt of about 65,000 tokens per stream.
-- **Prefill**: up to r10, one cold prompt of about 65,700 tokens, prompt tokens divided by time to first token, three requests. From r11 (the harness's current version), a chained ramp: one prompt grown from about 4K to about 256K tokens in doubling steps, each step a byte-identical prefix of the next, so each step prefills only the tokens appended to the cached prefix; the rate is the appended tokens (prompt tokens minus `cached_tokens`) over the time to first token, one request per step.
+- **Prefill**: up to r10, one cold prompt of about 65,700 tokens, prompt tokens divided by time to first token, three requests. From r11 (the harness's current version), a chained ramp: one prompt grown from about 4K to about 256K tokens in doubling steps, each step a byte-identical prefix of the next, so each step prefills only the tokens appended to the cached prefix; the rate is the appended tokens (prompt tokens minus `cached_tokens`) over the time to first token, one request per step. From the second r11 run, the prompt asks for a prose analysis of the text below it and each step's request decodes 256 tokens, recording that stream's decode rate, median step and tokens per step at that depth.
 - **Per-stream decode** is the median over streams of `(n - 1) / (t_last - t_first)`. **Aggregate decode** is the sum of the streams' rates while all of them decode together, measured, never the per-stream rate times the stream count. Time to first token (p50 and p99), engine step time and tokens per step are reported apart.
 - The determinism check sends identical greedy requests and compares their token IDs. Gated DeltaNet has no batch-invariant mode in this vLLM, so the check is advisory for this model (see the README's caveats); serve-kit prints it as a WARN.
 
@@ -104,13 +104,20 @@ Release r11 is the r11 image (stage r11 of [`docker/Dockerfile`](../docker/Docke
 | Run (UTC) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [10:16](results/20261207T101115Z-qwen4-r11/qualify.txt) | 608 / 670 | 373 / 1,536 | 302 / 2,419 | 227 / 3,414 | 229 / 3,424 | 829 | 298 / 4,786 |
+| [14:42](results/20261207T143908Z-qwen4-r11-q3/qualify.txt) (writing and reasoning floor) | 481 / 501 | 325 / 1,325 | 260 / 2,116 | 179 / 2,917 | 187 / 3,007 | 830 | 289 / 4,637 |
 
 | Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r11 2026-12-07 14:42 | 5.23 | 7.25 | 8.15 | 11.00 | 11.30 | 5.41 | 11.33 |
 | r11 2026-12-07 10:16 | 5.27 | 7.38 | 8.40 | 11.53 | 11.64 | 5.40 | 11.34 |
 | r10 2026-12-07 04:17 | 5.13 | 7.51 | 8.28 | 11.36 | 11.69 | 5.29 | 11.25 |
 
-Per-stream p50 / aggregate decode (tok/s), then the median engine step. The two runs are on different boots, and the per-stream rates of the floor cells at one and four streams read 7 to 10 % below r10's, inside the range those cells move between boots of one configuration (above). The paired evidence for r11's changes is the two three-pair screens against r10 (`gs` against `r10g`, `cvb` against `r10v`).
+| Tokens per step | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r11 2026-12-07 14:42 | 2.62 | 2.61 | 2.50 | 2.40 | 2.59 | 4.47 | 3.34 |
+| r11 2026-12-07 10:16 | 3.52 | 3.13 | 2.98 | 3.04 | 3.09 | 4.47 | 3.38 |
+
+Per-stream p50 / aggregate decode (tok/s), then the median engine step and the mean output tokens per step. The 10:16 and r10 runs are on different boots, and the per-stream rates of the floor cells at one and four streams read 7 to 10 % below r10's, inside the range those cells move between boots of one configuration (above). The 14:42 run, on a second boot of r11, draws its floor prompts from the writing and reasoning categories only ([above](#what-qualify-measures)): its floor cells land 2.40 to 2.62 tokens per step against 2.98 to 3.52 at 10:16, at median steps 0.03 to 0.53 ms shorter, and its floor rates are not comparable with the other rows; its cached code cells run the same workload as the others. The paired evidence for r11's changes is the two three-pair screens against r10 (`gs` against `r10g`, `cvb` against `r10v`).
 
 | Prefill step | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -122,9 +129,21 @@ Per-stream p50 / aggregate decode (tok/s), then the median engine step. The two 
 | `prefill@128k` | 131,307 | 64,960 | 66,347 | 2.95 | 22,490 |
 | `prefill@250k` | 256,087 | 129,920 | 126,167 | 5.95 | 21,192 |
 
-The ramp of r11's qualify ([definition](#what-qualify-measures)); earlier receipts have the single 65K cold cell instead, so the two are not compared here.
+The ramp of r11's 10:16 qualify ([definition](#what-qualify-measures)); earlier receipts have the single 65K cold cell instead, so the two are not compared here. The 14:42 run's ramp, whose steps also decode 256 tokens of prose:
 
-**Boot.** The boot log reports `Extended KV cache to 1849 blocks (12.34 GiB)` per card, as r10's, and `GPU KV cache size: 3,253,048 tokens` (12.41 times the 262,144-token window) against r10's 2,620,023: the blocks are the same, and each running request reserves one speculative Gated DeltaNet state block per layer group instead of seven. [`boot-grep.txt`](results/20261207T101115Z-qwen4-r11/boot-grep.txt) counts the lines that show r11's and r10's changes at boot: `FLAN_GDN_SLOTS=1: one speculative GDN state block, spec rows lazy`, the pinned all-reduce table on both ranks and a skinny plan hit for each of the four drafter shapes. The blocks per running request and the context that fits at 16 running requests were measured on r9 and were not measured again on r11.
+| Prefill step | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `prefill@4k` | 4,155 | 0 | 4,155 | 0.19 | 22,178 | 600.2 | 5.06 | 3.05 |
+| `prefill@8k` | 8,258 | 2,240 | 6,018 | 0.26 | 23,250 | 533.8 | 5.20 | 2.78 |
+| `prefill@16k` | 16,458 | 6,720 | 9,738 | 0.42 | 23,148 | 557.4 | 5.25 | 2.91 |
+| `prefill@32k` | 32,919 | 15,680 | 17,239 | 0.75 | 22,960 | 616.4 | 5.24 | 3.20 |
+| `prefill@64k` | 65,872 | 31,360 | 34,512 | 1.50 | 23,010 | 536.5 | 5.24 | 2.81 |
+| `prefill@128k` | 131,681 | 64,960 | 66,721 | 2.97 | 22,458 | 573.5 | 5.36 | 3.05 |
+| `prefill@250k` | 256,968 | 129,920 | 127,048 | 6.00 | 21,182 | 523.8 | 5.39 | 2.78 |
+
+The appended prefill reads 21,182 to 23,250 tok/s, as on the 10:16 run (21,192 to 23,206), and the decode step stays between 5.06 and 5.39 ms from 4K to 256K tokens; the decode rate follows tokens per step.
+
+**Boot.** The boot log reports `Extended KV cache to 1849 blocks (12.34 GiB)` per card, as r10's, and `GPU KV cache size: 3,253,048 tokens` (12.41 times the 262,144-token window) against r10's 2,620,023: the blocks are the same, and each running request reserves one speculative Gated DeltaNet state block per layer group instead of seven. [`boot-grep.txt`](results/20261207T101115Z-qwen4-r11/boot-grep.txt) counts the lines that show r11's and r10's changes at boot: `FLAN_GDN_SLOTS=1: one speculative GDN state block, spec rows lazy`, the pinned all-reduce table on both ranks and a skinny plan hit for each of the four drafter shapes. The blocks per running request and the context that fits at 16 running requests were measured on r9 and were not measured again on r11. The second qualify boot (`boot-r11q3.log.gz`, from 14:39:08 UTC) reports the same `1849 blocks (12.34 GiB)` per card and `GPU KV cache size: 3,253,048 tokens`, with `12.94 GiB` of weights and `0.76 GiB` of CUDA graphs per card as the first; its gate (`gate-r11q3`) passed 85/0/0.
 
 **Probes.** Known answers 70/72 (`--n 12 --concurrency 1,4`), the two misses a bold `**Canberra**`, once at one stream and once at four; counting 12/12 streams to 2,500 and 16/16 with churn; decode agreement 93.77 and 94.14 % with logprob gaps 0.1031 and 0.1029, p99 1.577 and 1.503 (r10 on its qualify boot: 94.03 and 94.17 %, 0.0993 and 0.0976, p99 1.433 and 1.381). The two-turn probe at 16 streams found turn 2's tokens equal with and without turn 1 in the cache in 16 of 16 streams (largest top-1 logprob difference 0.146), but it read only the prompt's blocks from the cache (42,560 tokens where its check wants 136,640): a decode-written state checkpoint is read only when turn 2 extends at least 2,047 tokens past it, so that run reports `PASS=False` on its hit check. The padded runs in [`qwen4-decode-state`](#directories) read every decode-written checkpoint. Qualify's determinism check reads WARN, the advisory of every Qwen4 boot here.
 
@@ -175,6 +194,7 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261207T0740Z-qwen4-conv1d`](results/20261207T0740Z-qwen4-conv1d) | The microbenchmark of the Gated DeltaNet conv update's channel tile on GPU 0 inside the r10 image: bit-identity against the image's tile and per-launch times by batch size, from which the r11 table was picked ([below](#gated-deltanet-state-slots-and-the-conv-tile)). |
 | [`20261207T0949Z-qwen4-decode-state`](results/20261207T0949Z-qwen4-decode-state) | The padded two-turn probe on three fresh boots: r10, r10 with GDN replay off (`FLAN_GDN_REPLAY=`, r7's Gated DeltaNet path) and r10 with `FLAN_GDN_SLOTS=1` and the r11 slots overlay (r11's Gated DeltaNet code without its conv tile), three runs at 16 streams and one at 4 each ([below](#two_turn_probepy)). |
 | [`20261207T101115Z-qwen4-r11`](results/20261207T101115Z-qwen4-r11) | Image r11, the served image: bake record. From its qualify boot (20261207T101125Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify, identity, prefill, known-answer, count, decode-agreement and two-turn probes, and `jit-after-probes.txt` ([above](#release-r11)). |
+| [`20261207T143908Z-qwen4-r11-q3`](results/20261207T143908Z-qwen4-r11-q3) | A second qualify boot of release r11 (r11 image, NVFP4 KV) through the launcher, measured with sonde-llm at commit `00c251d`: the vLLM boot log (`boot-r11q3.log.gz`, from 14:39:08 UTC), gate PASS 85/0/0 (`gate-r11q3`), the prefill probe (`prefill-r11q3.jsonl`), qualify with the gate attached (the README's receipt, `qualify.json`, created 14:42:20 UTC: floor cells on writing and reasoning prompts, prefill ramp with 256 decoded tokens per step) and identity ([above](#release-r11)). |
 
 ### Screen arms
 
@@ -221,7 +241,7 @@ Cold prefill rate, alone and beside decoding streams: each rep sends a salted pr
 for bg in 0 4; do python3 -I bench/prefill_probe.py --base http://127.0.0.1:18022 --ctx 32000 --reps 3 --bg $bg --tag <arm>; done
 ```
 
-on the arm's own boot, after its screen blocks or after its gate. `prefill-r7.jsonl` ran on the r7 qualify boot, after the gate and before qualify. Alone it read 13,260 tok/s median, against 23,378 to 23,798 on every other archived boot; beside four streams its first run read 8,934 and the next two 19,837 and 19,808. The recorded explanation is kernels compiling at their first use on that boot, which these files do not measure. The README's prefill figure is qualify's own prefill cell, measured afterwards on the same boot.
+on the arm's own boot, after its screen blocks or after its gate. `prefill-r7.jsonl` ran on the r7 qualify boot, after the gate and before qualify. Alone it read 13,260 tok/s median, against 23,378 to 23,798 on every other archived boot; beside four streams its first run read 8,934 and the next two 19,837 and 19,808. The recorded explanation is kernels compiling at their first use on that boot, which these files do not measure. The README's prefill figure is qualify's own prefill cell, measured afterwards on the same boot. `prefill-r11q3.jsonl` ran on r11's second qualify boot, after the gate and before qualify: alone 23,510 tok/s median (reps 22,696, 23,510 and 23,593), beside four streams 19,609 (its first run 4,995, the next two 19,609 and 19,809).
 
 ### `known_answer_probe.py`
 
