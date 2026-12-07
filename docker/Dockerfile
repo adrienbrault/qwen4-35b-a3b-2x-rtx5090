@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r8 -t qwen4-35b-a3b-dflash2:r8 docker/
+# to docker/overlay/:  docker build --target r10 -t qwen4-35b-a3b-dflash2:r10 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -24,7 +24,13 @@
 #                   (speculator.py from generators/make_dflash_qrows_overlay.py, over r5's copy), both on through ENV.
 #   r8  2026-12-06  round 8: Gated DeltaNet state replay (fused_gdn_decode_post_conv_replay.py, qwen_gdn_linear_attn.py
 #                   and gdn_attn.py from generators/make_gdn_replay_overlay.py), on through ENV at 5-16 running
-#                   requests. The last stage is the served release.
+#                   requests. Release r9 is the r8 image with NVFP4 KV, a launcher change with no stage of its own.
+#   r10 2026-12-07  round 9: split-K tables at every verify width from 24 to 80 rows (low_latency_gemm.py from
+#                   generators/make_llgemm_midm_overlay.py, over r4's copy), skinny-GEMM plans for the DFlash2
+#                   drafter's linears at 8 and 16 rows with a boot warmup that walks the drafter (skinny_gemm_plans.py
+#                   and kernel_warmup.py from generators/make_skinny_drafter_overlay.py), and one fixed PCIe IPC
+#                   all-reduce tactic table (flashinfer_pcie_ipc_all_reduce.py from generators/make_arpin_overlay.py,
+#                   and the table pcie-ar-r9.json), on through ENV. The last stage is the served release.
 # Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
 # base digest below is the only image they fit.
 
@@ -150,5 +156,34 @@ RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r8 \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r8" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r8 AS r10
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r10/low_latency_gemm.py ${V}/models/qwen4_exp/nvidia/low_latency_gemm.py
+COPY overlay/r10/flashinfer_pcie_ipc_all_reduce.py ${V}/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py
+COPY overlay/r10/pcie-ar-r9.json /usr/local/share/flan-qwen4/pcie-ar-r9.json
+COPY overlay/r10/skinny_gemm_plans.py ${V}/model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py
+COPY overlay/r10/kernel_warmup.py ${V}/model_executor/warmup/kernel_warmup.py
+COPY overlay/r10/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r10
+# The split-K tables at every verify width 24-80 (generators/make_llgemm_midm_overlay.py; FLAN_LLGEMM_MIDM_WIDTHS=0 at
+# run time keeps r8's 32/40/80-row tables), one fixed PCIe IPC all-reduce tactic table, the one the served r9
+# configuration's first boot wrote (generators/make_arpin_overlay.py; an empty FLAN_PCIE_AR_TUNE gives back the
+# per-config tuning at boot), and skinny-GEMM plans for the DFlash2 drafter's qkv/o/down/fc at 8 and 16 rows with their
+# boot warmup (generators/make_skinny_drafter_overlay.py; FLAN_SKINNY_DRAFTER=0 gives back r8's table).
+ENV FLAN_PCIE_AR_TUNE=/usr/local/share/flan-qwen4/pcie-ar-r9.json FLAN_SKINNY_DRAFTER=1
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r10 \
+    && echo "caf0ff490c7b66d384b21cab51f622090af35e9421083f22c11f334a3b757b54  /usr/local/share/flan-qwen4/pcie-ar-r9.json" | sha256sum -c \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        models/qwen4_exp/nvidia/low_latency_gemm.py distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py \
+        model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py model_executor/warmup/kernel_warmup.py \
+    && grep -q "FLAN_LLGEMM_MIDM_WIDTHS" models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "make_arpin_overlay.py" distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py \
+    && grep -q "^SM120_DRAFTER_SKINNY_GEMM_PLANS" model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py \
+    && grep -q "_warmup_skinny_gemm(worker.get_draft_model())" model_executor/warmup/kernel_warmup.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r10" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"

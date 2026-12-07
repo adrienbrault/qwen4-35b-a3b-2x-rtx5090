@@ -1,0 +1,1 @@
+PASS 5/5: unset and 0 = served SM120 table (10 shapes); 1 adds 1280x2048 rows [8, 16], 2048x1024 rows [8, 16], 2048x10240 rows [8, 16], 2048x3072 rows [8, 16]; 'yes' raises; warmup edit = the draft-model walk only

@@ -6,8 +6,8 @@
 
 For each stage in order, the stage's `COPY overlay/...` sources go to their paths under a scratch copy of the image's
 vllm package directory (a later stage overwrites an earlier file, as in the image); then the checks of the stage's RUN
-line run on them: `sha256sum -c` on the stage's SHA256SUMS from inside that directory, `ast.parse` on the listed files
-and every `grep -q` marker. The last check of each RUN line, `import vllm`, needs the base image and is not repeated.
+line run on them: `sha256sum -c` on the stage's SHA256SUMS from inside that directory, an inline `echo "<sha256>  <file>" |
+sha256sum -c` on a file the stage copies outside the package, `ast.parse` on the listed files and every `grep -q` marker. The last check of each RUN line, `import vllm`, needs the base image and is not repeated.
 Exits 1 at the first failure. Stdlib only, plus sha256sum (or shasum -a 256) and grep.
 """
 import ast
@@ -77,6 +77,13 @@ def main():
                     if argv[:2] == ["sha256sum", "-c"]:
                         print(f"sha256sum -c {argv[2]}")
                         ok &= sha256_check(os.path.join(share, argv[2][len(SHARE):]), tree)
+                    elif argv[0] == "echo" and argv[2:] == ["|", "sha256sum", "-c"]:
+                        digest, path = argv[1].split()
+                        print(f"sha256sum -c (inline) {path}")
+                        inline = os.path.join(work, "inline.sha256")
+                        with open(inline, "w") as f:
+                            f.write(f"{digest}  {path[len(SHARE):]}\n")
+                        ok &= sha256_check(inline, share)
                     elif argv[:2] == ["python3", "-c"] and argv[2].startswith("import ast"):
                         for f in argv[3:]:
                             ast.parse(open(os.path.join(tree, f)).read(), f)

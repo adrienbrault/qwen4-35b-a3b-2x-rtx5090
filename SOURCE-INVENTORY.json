@@ -20,6 +20,14 @@
     {
       "path": "docker/overlay/r8/SHA256SUMS",
       "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r10/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r10/pcie-ar-r9.json",
+      "spdx": "MIT"
     }
   ]
 }

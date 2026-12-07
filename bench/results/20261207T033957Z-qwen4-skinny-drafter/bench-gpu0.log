@@ -1,0 +1,52 @@
+PLAN (2048, 10240): {8: SkinnyGemmConfig(num_rows=8, block_size=128, outputs_per_block=2, k_unroll=1, vector_width=8, static_k=10240), 16: SkinnyGemmConfig(num_rows=16, block_size=64, outputs_per_block=4, k_unroll=1, vector_width=8, static_k=10240)},
+PLAN (1280, 2048): {8: SkinnyGemmConfig(num_rows=8, block_size=64, outputs_per_block=1, k_unroll=4, vector_width=4, static_k=2048), 16: SkinnyGemmConfig(num_rows=16, block_size=32, outputs_per_block=1, k_unroll=4, vector_width=8, static_k=2048)},
+DONE NVIDIA GeForce RTX 5090 2.14.0+cu132 1443s
+nanobind: leaked 24 instances!
+ - leaked instance 0x7a930910 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7170860fe0b8 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x7ada5700 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x71708038e148 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x71708611da88 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x717085bcda88 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x717085c6b688 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x62ceaf90 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x71708615a9e8 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x42947a80 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x477835e0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x5742f490 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7d3520f0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7170861194e8 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x33e07ef0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x717085efc278 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x717095208168 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x33e081d0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x71709521c5e8 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x71735b368738 of type "cudnn._compiled_module.DeclaredLayout"
+ - ... skipped remainder
+nanobind: leaked 12 keep_alive records!
+nanobind: leaked 14 types!
+ - leaked type "diagonal_alignment"
+ - leaked type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked type "reshape_mode"
+ - leaked type "build_plan_policy"
+ - leaked type "cudnn._compiled_module.tensor"
+ - leaked type "knob_type"
+ - leaked type "tensor_reordering"
+ - leaked type "cudnn._compiled_module.backend_graph"
+ - leaked type "moe_grouped_matmul_mode"
+ - leaked type "attention_implementation"
+ - ... skipped remainder
+nanobind: leaked 177 functions!
+ - leaked function "log"
+ - leaked function "select_numeric_notes"
+ - leaked function "tanh_backward"
+ - leaked function "deselect_behavior_notes"
+ - leaked function "_make_tensor"
+ - leaked function "set_reordering_type"
+ - leaked function "_execute_with_raw_ptrs"
+ - leaked function "gen_index"
+ - leaked function "sdpa"
+ - leaked function "set_vector_count_and_dimension"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.htmlgpu0 rc=0

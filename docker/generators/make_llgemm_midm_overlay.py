@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Route Qwen4's BF16 linears at the speculative-verify widths (32 / 40 / 80 rows) to vLLM's CuTe split-K GEMM or,
+"""Route Qwen4's BF16 linears at the speculative-verify widths (24-80 rows) to vLLM's CuTe split-K GEMM or,
 where flan's microbench found it faster, to the bench's own Triton split-K kernel.
 
     python3 -I make_llgemm_midm_overlay.py <flan overlay/low_latency_gemm.py (make_llgemm_overlay.py's output)> <out.py>
@@ -106,6 +106,99 @@ TRITON = {
         40: ((32, 64, 128, 1, "direct", 8, 3), 15.84, 13.54, ""),
     }),
 }
+# 2026-12-07: the verify widths between those rows, as run by the served schedule (CUDA-graph capture sizes 24 and
+# 25..75 step 5: 3 requests x 8 rows, 5-15 requests x 5 rows), from serve-kit-targets/results/2026-12-07/
+# qwen4-gemm-widths/round1 (BEST lines and sweep medians, picked by tools/midm_pick.py into midm-pick.txt there:
+# >= 5 % per launch against cuBLAS, the split-K kernel on a tie within 3 %). FLAN_LLGEMM_MIDM_WIDTHS=0 drops them.
+MIDM_WIDTHS = {
+    (512, 2048): ('shared-expert gate_up', 40, {
+        24: ((2, 4, 16, 128), 5.16, 2.98),
+        25: ((2, 4, 16, 128), 5.17, 2.97),
+        30: ((2, 4, 16, 128), 5.18, 3.00),
+        35: ((1, 4, 16, 256), 5.21, 3.54),
+        45: ((1, 4, 16, 256), 5.21, 3.76),
+        50: ((1, 4, 16, 256), 5.21, 4.03),
+        55: ((1, 4, 16, 256), 5.02, 3.88),
+        60: ((1, 4, 16, 256), 5.02, 3.95),
+        65: ((2, 2, 32, 256), 5.47, 4.30),
+        70: ((2, 2, 32, 256), 5.47, 4.34),
+        75: ((2, 2, 32, 256), 5.48, 4.37),
+    }),
+    (256, 2048): ('MoE router gate (GateLinear tier 7 on SM120)', 40, {
+        24: ((2, 4, 16, 256), 3.86, 2.42),
+        25: ((2, 4, 16, 256), 3.87, 2.42),
+        30: ((2, 4, 16, 256), 3.93, 2.42),
+        35: ((2, 4, 16, 256), 4.92, 2.62),
+        45: ((2, 4, 16, 256), 4.92, 2.67),
+        50: ((2, 4, 16, 128), 3.89, 2.81),
+        55: ((2, 4, 16, 128), 3.77, 2.70),
+        60: ((2, 4, 16, 128), 3.77, 2.72),
+        65: ((2, 4, 16, 128), 4.73, 2.89),
+        70: ((2, 4, 16, 128), 4.73, 2.94),
+        75: ((2, 4, 16, 128), 4.74, 2.97),
+    }),
+    (32, 2048): ('GDN in_proj_ba (aux stream, overlaps in_proj_qkvz)', 30, {
+        24: ((2, 4, 16, 256), 3.55, 2.36),
+        25: ((2, 4, 16, 256), 3.55, 2.36),
+        30: ((2, 4, 16, 256), 3.57, 2.36),
+        35: ((2, 4, 16, 128), 2.89, 2.38),
+        45: ((2, 4, 16, 256), 2.89, 2.39),
+        50: ((2, 4, 16, 256), 3.79, 2.39),
+        55: ((2, 4, 16, 256), 3.62, 2.28),
+        60: ((2, 4, 16, 256), 3.61, 2.28),
+        65: ((2, 4, 16, 256), 3.64, 2.29),
+        70: ((2, 4, 16, 256), 3.64, 2.29),
+        75: ((2, 4, 16, 256), 3.64, 2.30),
+    }),
+}
+TRITON_WIDTHS = {
+    (2048, 2048): ('GDN out_proj x30 + QSA o_proj x10', 40, {
+        24: ((16, 64, 128, 1, 'direct', 4, 4), 7.78, 6.61, ''),
+        25: ((16, 64, 128, 1, 'direct', 4, 4), 7.79, 6.61, ''),
+        30: ((16, 64, 128, 1, 'direct', 4, 4), 7.79, 6.60, ''),
+        35: ((32, 64, 128, 2, 'twopass', 4, 3), 12.17, 7.76, ''),
+        45: ((32, 64, 128, 2, 'twopass', 4, 3), 8.77, 7.83, ''),
+        50: ((32, 64, 128, 2, 'twopass', 4, 3), 8.83, 7.85, ''),
+        55: ((32, 64, 128, 2, 'twopass', 4, 3), 8.24, 7.42, ''),
+        60: ((32, 64, 128, 2, 'twopass', 4, 3), 8.24, 7.48, ''),
+        65: ((64, 64, 64, 2, 'twopass', 4, 3), 12.73, 9.01, 'sweep medians'),
+        70: ((64, 64, 64, 2, 'twopass', 4, 3), 12.76, 9.05, 'sweep medians'),
+        75: ((64, 64, 64, 2, 'twopass', 4, 3), 12.81, 9.06, 'sweep medians'),
+    }),
+    (6144, 2048): ('GDN in_proj_qkvz (main stream; in_proj_ba overlaps it on the aux stream)', 30, {
+        24: ((32, 64, 64, 1, 'direct', 4, 4), 17.50, 16.02, ''),
+        25: ((32, 64, 64, 1, 'direct', 4, 4), 17.34, 16.07, ''),
+        30: ((32, 64, 64, 1, 'direct', 4, 3), 17.50, 16.06, ''),
+        35: ((64, 64, 64, 1, 'direct', 4, 4), 24.30, 16.65, ''),
+        45: ((64, 64, 64, 1, 'direct', 4, 4), 17.89, 16.64, ''),
+        50: ((64, 64, 64, 1, 'direct', 4, 4), 17.86, 16.66, ''),
+        55: ((64, 64, 64, 1, 'direct', 4, 4), 16.87, 15.57, ''),
+        60: ((64, 64, 64, 1, 'direct', 4, 4), 17.20, 15.55, ''),
+        65: ((64, 64, 64, 2, 'twopass', 4, 3), 24.91, 21.14, ''),
+        70: ((64, 64, 64, 2, 'twopass', 4, 3), 24.89, 21.17, ''),
+        75: ((64, 64, 64, 2, 'twopass', 4, 3), 24.90, 21.36, ''),
+    }),
+    (5248, 2048): ('QSA q/gate/k/v + indexer q/k (merged)', 10, {
+        24: ((16, 64, 64, 1, 'direct', 4, 4), 14.76, 13.93, ''),
+        25: ((16, 64, 64, 1, 'direct', 4, 4), 14.83, 13.94, ''),
+        30: ((16, 64, 64, 1, 'direct', 4, 4), 14.85, 13.93, ''),
+        35: ((32, 64, 64, 1, 'direct', 4, 4), 16.68, 14.35, ''),
+        45: ((32, 64, 128, 1, 'direct', 8, 3), 17.22, 14.40, ''),
+        50: ((32, 64, 64, 1, 'direct', 4, 4), 17.28, 14.43, ''),
+        55: ((32, 64, 64, 1, 'direct', 8, 4), 16.48, 13.69, ''),
+        60: ((32, 64, 128, 1, 'direct', 8, 3), 16.65, 13.72, ''),
+        65: ((64, 64, 128, 1, 'direct', 4, 3), 15.51, 14.73, 'sweep medians'),
+    }),
+}
+FIRST_ROWS = (32, 40, 80)  # the rows before MIDM_WIDTHS / TRITON_WIDTHS, kept under FLAN_LLGEMM_MIDM_WIDTHS=0
+for _table, _extra in ((MIDM, MIDM_WIDTHS), (TRITON, TRITON_WIDTHS)):
+    for _shape, (_role, _launches, _plan) in _extra.items():
+        assert not set(_plan) & set(FIRST_ROWS), f"{_shape}: a width table repeats a first row"
+        if _shape in _table:
+            assert _table[_shape][1] == _launches, _shape
+            _table[_shape][2].update(_plan)
+        else:
+            _table[_shape] = (_role, _launches, dict(_plan))
 # Measured faster but never routed through _qwen4_exp_low_latency_gemm (see the docstring).
 UNREACHABLE = {(2048, 256): "shared-expert down, x40: M=32 cuBLAS 2.64 us -> 2.17 us split-K (1, 2, 16, 128), "
                             "2.08 us Triton; M=40 cuBLAS 2.62 us -> 2.40 us Triton"}
@@ -193,6 +286,8 @@ BLOCK = '''\
 # partials summed in split order by a second kernel, one bf16 rounding. Dispatch: split-K table, Triton table, F.linear.
 # FLAN_LLGEMM_MIDM=0: the previous dispatch exactly (no extra compile); unset or 1: on.
 # FLAN_LLGEMM_MIDM_TRITON=0: the split-K table alone (no Triton warmup); unset or 1: both tables.
+# FLAN_LLGEMM_MIDM_WIDTHS=0: only the 32 / 40 / 80-row entries (the dispatch before the 2026-12-07 widths, and
+# no warmup for the others); unset or 1: every listed width.
 import os
 from functools import lru_cache, partial
 from typing import NamedTuple
@@ -248,6 +343,17 @@ _FLAN_MIDM_TRITON_PLANS_BY_CAPABILITY: dict[tuple[int, int], dict[tuple[int, int
 _FLAN_MIDM_TRITON_WARMED: set[_FlanTritonRoute] = set()
 
 
+def _flan_midm_widths(plans: dict) -> dict:
+    """FLAN_LLGEMM_MIDM_WIDTHS=0 keeps only the first rows (@FIRST_ROWS@) of a table."""
+    flag = os.environ.get("FLAN_LLGEMM_MIDM_WIDTHS", "1")
+    if flag not in ("0", "1"):
+        raise ValueError(f"FLAN_LLGEMM_MIDM_WIDTHS must be 0 or 1, not {flag!r}")
+    if flag == "1":
+        return plans
+    kept = {shape: {m: c for m, c in plan.items() if m in @FIRST_ROWS@} for shape, plan in plans.items()}
+    return {shape: plan for shape, plan in kept.items() if plan}
+
+
 @lru_cache(maxsize=1)
 def _flan_midm_plans() -> dict[tuple[int, int], dict[int, _FlanLLSplitK]]:
     flag = os.environ.get("FLAN_LLGEMM_MIDM", "1")
@@ -255,7 +361,7 @@ def _flan_midm_plans() -> dict[tuple[int, int], dict[int, _FlanLLSplitK]]:
         raise ValueError(f"FLAN_LLGEMM_MIDM must be 0 or 1, not {flag!r}")
     if flag == "0":
         return {}
-    return _FLAN_MIDM_PLANS_BY_CAPABILITY.get(current_platform.get_device_capability(), {})
+    return _flan_midm_widths(_FLAN_MIDM_PLANS_BY_CAPABILITY.get(current_platform.get_device_capability(), {}))
 
 
 @lru_cache(maxsize=1)
@@ -266,7 +372,7 @@ def _flan_midm_triton_plans() -> dict[tuple[int, int], dict[int, _FlanTritonSpli
     # FLAN_LLGEMM_MIDM=0 (or a GPU without the split-K table) turns these routes off with the rest.
     if flag == "0" or not _flan_midm_plans():
         return {}
-    return _FLAN_MIDM_TRITON_PLANS_BY_CAPABILITY.get(current_platform.get_device_capability(), {})
+    return _flan_midm_widths(_FLAN_MIDM_TRITON_PLANS_BY_CAPABILITY.get(current_platform.get_device_capability(), {}))
 
 
 def _flan_midm_compile(config: _FlanLLSplitK) -> None:
@@ -495,6 +601,7 @@ EDITS = [
 
 def block_text():
     text = BLOCK
+    text = text.replace("@FIRST_ROWS@", repr(FIRST_ROWS))  # in the widths filter's docstring and body
     for mark, fill in (("@TABLE@", table_text()), ("@TRITON_TABLE@", triton_table_text()),
                        ("@KERNELS@", triton_kernels_text())):  # the kernels last: their text is not scanned again
         assert text.count(mark) == 1, mark
@@ -528,13 +635,14 @@ def main():
         s = s.replace(old, new)
     open(out, "w").write(s)
     total = {}
-    for m in (32, 40, 80):
+    widths = sorted({m for _, _, plan in (*MIDM.values(), *TRITON.values()) for m in plan})
+    for m in widths:
         rows = [(launches * (c - ll), shape) for shape, (_, launches, plan) in MIDM.items()
                 for mm, (_, c, ll) in plan.items() if mm == m]
         total[m] = sum(us for us, _ in rows)
         print(f"M={m}: {len(rows)} shapes, projected {total[m]:.1f} us per target forward "
               f"({sum(us for us, shape in rows if shape != (32, 2048)):.1f} us without the aux-stream in_proj_ba)")
-    for m in (32, 40, 80):
+    for m in widths:
         rows = [(launches * (c - tri), shape) for shape, (_, launches, plan) in TRITON.items()
                 for mm, (_, c, tri, _) in plan.items() if mm == m]
         saved = sum(us for us, _ in rows)
