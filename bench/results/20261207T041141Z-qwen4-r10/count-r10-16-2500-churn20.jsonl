@@ -1,0 +1,17 @@
+{"stream": 0, "prompt_tokens": 351, "completion_tokens": 10663, "lines": 2354, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 1, "prompt_tokens": 820, "completion_tokens": 3492, "lines": 900, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 2, "prompt_tokens": 1291, "completion_tokens": 10853, "lines": 2392, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 3, "prompt_tokens": 1761, "completion_tokens": 4453, "lines": 1112, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 4, "prompt_tokens": 2231, "completion_tokens": 4433, "lines": 1108, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 5, "prompt_tokens": 2701, "completion_tokens": 8393, "lines": 1900, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 6, "prompt_tokens": 3171, "completion_tokens": 10138, "lines": 2249, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 7, "prompt_tokens": 3641, "completion_tokens": 5333, "lines": 1288, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 8, "prompt_tokens": 4111, "completion_tokens": 4338, "lines": 1089, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 9, "prompt_tokens": 4581, "completion_tokens": 6758, "lines": 1573, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 10, "prompt_tokens": 5051, "completion_tokens": 7868, "lines": 1795, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 11, "prompt_tokens": 5521, "completion_tokens": 6648, "lines": 1551, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 12, "prompt_tokens": 5991, "completion_tokens": 6873, "lines": 1596, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 13, "prompt_tokens": 6461, "completion_tokens": 4668, "lines": 1155, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 14, "prompt_tokens": 6930, "completion_tokens": 3264, "lines": 843, "first_bad": null, "bad_text": null, "ok": true}
+{"stream": 15, "prompt_tokens": 7401, "completion_tokens": 4153, "lines": 1052, "first_bad": null, "bad_text": null, "ok": true}
+COUNT_PROBE n=16 m=2500 churn=20.0s ok=16/16

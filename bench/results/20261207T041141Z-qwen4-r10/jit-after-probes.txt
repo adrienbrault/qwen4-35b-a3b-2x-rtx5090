@@ -1,0 +1,8 @@
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:27 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _qsa_prepare_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:32 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _cut_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:32 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fill_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:33 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _ple_conv_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:33 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _ple_conv_writeback_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:16:41 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:25:44 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _pack_logprobs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 (Worker_TP0 pid=201) WARNING 12-07 04:25:44 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _unpack_logprobs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.

@@ -1,0 +1,8 @@
+{"tag": "sdr", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.036, "prefill_tok_s": 23202, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "sdr", "rep": 1, "prompt_tokens": 24049, "ttft_s": 1.028, "prefill_tok_s": 23388, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "sdr", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.028, "prefill_tok_s": 23395, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "sdr", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23388, "max_bg_gap_ms_median": null}
+{"tag": "sdr", "rep": 0, "prompt_tokens": 24049, "ttft_s": 1.23, "prefill_tok_s": 19550, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "sdr", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.222, "prefill_tok_s": 19684, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "sdr", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.222, "prefill_tok_s": 19677, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "sdr", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19677, "max_bg_gap_ms_median": 96}

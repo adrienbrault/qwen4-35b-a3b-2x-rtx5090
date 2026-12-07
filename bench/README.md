@@ -78,9 +78,28 @@ Per-stream p50 / aggregate decode (tok/s), then the median engine step. The seco
 
 NVFP4 KV adds 0.0040 nats of mean KL and costs 0.76 points of top-1 agreement over the boot-to-boot floor, most on prose.
 
+### Release r10
+
+Release r10 is the r10 image (stage r10 of [`docker/Dockerfile`](../docker/Dockerfile): the r8 image plus split-K tables at every verify width from 24 to 80 rows, skinny-GEMM plans for the DFlash2 drafter at 8 and 16 rows, and one fixed all-reduce tactic table) started with NVFP4 KV, as r9. Its qualify boot (`20261207T041141Z-qwen4-r10`, boot log `boot-qualify.log.gz` from 04:11:50 UTC) ran the launcher of this repository with the r10 image: the strict gate (`gate-r10`, PASS 85/0/0), the prefill probe, qualify with the gate attached (the README's receipt, `qualify.json`, created 04:17:19 UTC), an identity record, the known-answer, count and decode-agreement probes, and a count of the Triton kernels compiled during inference after those probes (`jit-after-probes.txt`).
+
+| Run (UTC) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 | Prefill (tok/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [04:17](results/20261207T041141Z-qwen4-r10/qualify.txt) | 673 / 690 | 403 / 1,635 | 308 / 2,418 | 214 / 3,415 | 226 / 3,490 | 874 | 310 / 4,999 | 23,259 |
+
+| Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r10 2026-12-07 04:17 | 5.13 | 7.51 | 8.28 | 11.36 | 11.69 | 5.29 | 11.25 |
+| r9 2026-12-06 22:40 | 5.27 | 7.49 | 8.34 | 11.48 | 11.63 | 5.41 | 11.25 |
+
+Per-stream p50 / aggregate decode (tok/s), then the median engine step. The two runs are on different boots; qualify cells move between boots (above), and no paired screen of the r10 image against r9 is archived here. The paired evidence for r10's changes is the two three-pair screens below (`midw` and `sdr` against r9).
+
+**Boot.** The boot log reports `GPU KV cache size: 2,620,023 tokens` (9.99 times the 262,144-token window) and `Extended KV cache to 1849 blocks (12.34 GiB)` per card, the pool of r9's second served boot. [`boot-grep.txt`](results/20261207T041141Z-qwen4-r10/boot-grep.txt) counts the lines that show r10's changes at boot: both ranks log the pinned tactic table (`PCIe IPC all-reduce tactics from /usr/local/share/flan-qwen4/pcie-ar-r9.json`, after the overlay's marker) and a skinny plan hit for each of the four drafter shapes; the log also lists the split-K plans per shape with their row counts (`midm split-K plan`, `midm Triton split-K plan`). r10 changes no code of the KV cache, so the blocks per running request and the context at 16 running requests measured on r9 (above) describe it.
+
+**Probes.** Known answers 71/72 (`--n 12 --concurrency 1,4`), the miss a bold `**Canberra**` at one stream; counting 12/12 streams to 2,500 and 16/16 with churn; decode agreement 94.03 and 94.17 % with logprob gaps 0.0993 and 0.0976 (r9 on its qualify boot: 94.18 and 94.24 %, 0.0955 and 0.0974). Qualify's determinism check reads WARN, the advisory of every Qwen4 boot here.
+
 ## Paired screens
 
-A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, which has three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the three-pair verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin). The other five read `undecided`. The README quotes the step column only.
+A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w` and `sdr` against `r9s`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes. The README quotes the step column only.
 
 ## Directories
 
@@ -104,6 +123,9 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261206T223157Z-qwen4-kvn4`](results/20261206T223157Z-qwen4-kvn4) | Release r9 before serving: the qualify boot of the r8 image with NVFP4 KV (boot log `boot-r8n4.log`, host memory `host-mem-r8n4.txt`, gate `gate-r8n4` PASS 85/0/0, `prefill-r8n4.jsonl`, `qualify` with the gate attached, `identity`, `kl-r8n4.json.gz` and its comparison, `decode-agree-r8n4-lp-run1`/`-run2`, and `qualify-2` with `metrics.txt.gz`, `runs.tsv` and `summary.txt`), and two fp8 boots of the same image around it: `boot-fp8.log`, `host-mem-fp8.txt`, the KL reference `kl-ref-fp8` and `decode-agree-fp8-lp` before; `boot-fp8b.log`, `host-mem-fp8b.txt` and `kl-fp8b` with its comparison after ([above](#release-r9-nvfp4-kv)). |
 | [`20261207T004752Z-qwen4-r9`](results/20261207T004752Z-qwen4-r9) | The vLLM logs of the two served boots of r9 through this repository's launcher (`serve-boot1.log.gz` from 00:47:52 UTC, `serve-boot2.log.gz` from 01:01:30 UTC): KV pool 2,618,606 and 2,620,023 tokens, engine initialization 77.74 s and 72.84 s, ready to accept requests 3 min 13 s and 3 min 6 s after the first log line. |
 | [`20261206T1916Z-qwen4-gdn-replay-v2b`](results/20261206T1916Z-qwen4-gdn-replay-v2b) | The same microbenchmark repeated on both cards, with the sizes where replay pays read by tokens per launch. |
+| [`20261207T0109Z-qwen4-gemm-widths`](results/20261207T0109Z-qwen4-gemm-widths) | `docker/generators/midm_gemm_bench.py` at the verify widths between the 32-, 40- and 80-row tables (`round1/`, one card each: `bench-gpu*.log` with the `BEST` lines, `bench-gpu*.jsonl.gz` with every measurement), and `midm-pick.txt`, the table entries picked from it: the r10 width tables ([below](#verify-width-and-drafter-gemm-microbenchmarks)). |
+| [`20261207T033957Z-qwen4-skinny-drafter`](results/20261207T033957Z-qwen4-skinny-drafter) | The DFlash2 drafter's linears on vLLM's skinny GEMM before baking: the plan microbenchmark on both cards (`bench-gpu*.jsonl`, `.log` with the `PLAN` lines the r10 generator reads; [below](#verify-width-and-drafter-gemm-microbenchmarks)), `check.txt` (a CPU check of the generated plans module for each `FLAN_SKINNY_DRAFTER` value), and the vLLM log of the `sdr` screen arm's boot (`sdr-boot.log.gz`, from 03:39:57 UTC) with its plan-hit lines (`sdr-boot-grep.txt`). |
+| [`20261207T041141Z-qwen4-r10`](results/20261207T041141Z-qwen4-r10) | Image r10, the served image: bake record. From its qualify boot (20261207T041150Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify, identity, prefill, known-answer, count and decode-agreement probes, and `jit-after-probes.txt` ([above](#release-r10)). |
 
 ### Screen arms
 
@@ -127,8 +149,12 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | `r8img` | the r8 image | `r7img` |
 | `r8f` | the r8 image with fp8 KV, as served before r9 (boot 20261206T231714Z) | — |
 | `kvn4` | the r8 image with NVFP4 KV: the configuration served as r9 (boot 20261206T233408Z) | `r8f` |
+| `r9w` | release r9 unchanged, on the mid-width profile (boot 20261207T021529Z) | — |
+| `midw` | r9 + the split-K tables at every verify width, the r10 `low_latency_gemm.py` (boot 20261207T023149Z) | `r9w` |
+| `r9s` | release r9 unchanged (boot 20261207T031715Z) | — |
+| `sdr` | r9 + the drafter's skinny-GEMM plans and warmup, the r10 `skinny_gemm_plans.py` and `kernel_warmup.py` with `FLAN_SKINNY_DRAFTER=1` (boot 20261207T033943Z) | `r9s` |
 
-The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). `r7img` ran on two boots: the `gr` verdict compares against the blocks of the first boot (20261206T175220Z), kept in [`r7img-20261206T175220Z/`](results/20261206T085640Z-qwen4-screens/r7img-20261206T175220Z) with that boot's prefill probe; the `r7img-b0` to `-b2` files beside the verdicts are the second boot's (20261206T192409Z), which the `r8img` verdict compares against. The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
+The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). `r7img` ran on two boots: the `gr` verdict compares against the blocks of the first boot (20261206T175220Z), kept in [`r7img-20261206T175220Z/`](results/20261206T085640Z-qwen4-screens/r7img-20261206T175220Z) with that boot's prefill probe; the `r7img-b0` to `-b2` files beside the verdicts are the second boot's (20261206T192409Z), which the `r8img` verdict compares against. The arms `r9w`, `midw`, `r9s` and `sdr` each drew their own all-reduce tactics at boot; r10 pins one table. The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
 
 ## Probes
 
@@ -156,6 +182,7 @@ Repeats serve-kit's three greedy chat known-answer prompts (17 × 23, the capita
 | `known-answer-r7.jsonl` | `--n 6 --concurrency 1,4,8` | 54/54 |
 | `known-answer-grc.jsonl` (v2 directory), `known-answer-r8.jsonl` | `--n 6 --concurrency 1,4,8` | 54/54 each |
 | `known-answer-r8c.jsonl` | `--n 6 --concurrency 1,4,8` | 53/54: one `**Canberra**` at one stream, where replay is off |
+| `known-answer-r10.jsonl` | `--n 12 --concurrency 1,4` | 71/72: one `**Canberra**` at one stream |
 
 ### `sampled_probe.py`
 
@@ -178,6 +205,8 @@ Long greedy counting streams at once: each stream counts from 1 to M, one number
 | `count-probe-grc.jsonl`, `count-probe-r8c.jsonl` | `12 2500` | 12/12 exact each |
 | `count-probe-grc-c6.jsonl` | `6 1500` | 6/6 exact |
 | `count-probe-r8c-churn.jsonl` | `24 1500 churn:2.5` | 24/24 exact |
+| `count-r10-12-2500.jsonl` | `12 2500` | 12/12 exact |
+| `count-r10-16-2500-churn20.jsonl` | `16 2500 churn:20` | 16/16 exact |
 
 ### `decode_agree.py`
 
@@ -193,6 +222,7 @@ All runs: `--n 32 --concurrency 16 --max-tokens 384`; the `-lp` runs add `--deco
 | `decode-agree-r7-lp-run1`, `-run2` | r7 | 95.12, 94.43 | 0.0816, 0.0870 | 1.167, 1.210 |
 | `decode-agree-fp8-lp` (kvn4 directory) | r8, fp8 KV, the evening of r9's runs | 94.63 | 0.0844 | 1.138 |
 | `decode-agree-r8n4-lp-run1`, `-run2` (kvn4 directory) | r9: r8 with NVFP4 KV | 94.18, 94.24 | 0.0955, 0.0974 | 1.324, 1.461 |
+| `decode-agree-r10-lp-run1`, `-run2` (r10 directory) | r10, NVFP4 KV | 94.03, 94.17 | 0.0993, 0.0976 | 1.433, 1.381 |
 
 ## Gated DeltaNet replay microbenchmark
 
@@ -201,6 +231,12 @@ All runs: `--n 32 --concurrency 16 --max-tokens 384`; the `-lp` runs add `--deco
 - **Timing** (`sweep`, `TILE` rows): per running-request count and drafted-token count, every tile (value rows / warps / stages) of the replay kernel on cold and warm caches; the fastest cold tile per size makes a tile table (r8 sets the v2 run's as `FLAN_GDN_REPLAY_TILES`; v2b's tables differ from it at two sizes on each card), and the range is the sizes where that tile is faster than the CUDA op's time measured inside the engine. At 16 requests × 5 tokens: 28.3 µs against 45.3 µs; at 8 × 5: 15.2 to 15.5 µs against 19.3 µs. The `GDNREPLAY_VERDICT` line gives the range: 5 to 16 in the v2 run and v2b's GPU 0 run, 4 to 16 in v2b's GPU 1 run; r8 serves 5 to 16.
 - **Protocol** (`PROTOCOL` row): a toy engine with vLLM's state-slot protocol runs 4,000 steps (requests joining and finishing, prefix-cache hits, block boundaries, random acceptance), once with the replay kernel forced to write every state and once lazy with the canary on; steps outside the range run vLLM's own kernels after `materialize_all`, as in the engine. `result: pass` means outputs and accepted states were bit-identical at every step. `class_vs_U` compares, on the same inputs, vLLM's Triton port (`tport`, on the steps whose tile is the port's: 0 mismatches in 140, 102 and 93 steps) and its CUDA op (`cuda`: at most 36, 55 and 53 ulp of each state's largest element in the three runs) with the forced-eager replay kernel.
 
+## Verify-width and drafter GEMM microbenchmarks
+
+Both ran inside the served vLLM image on one idle card each, with every weight streamed from DRAM (each timed call cycles through copies of the weight totalling at least 2.7 times the 96 MB L2), timed by CUDA graph replay, and every config checked against an fp32 reference.
+
+- **Verify widths** (`qwen4-gemm-widths`, 2026-12-07 01:09 UTC): `midm_gemm_bench.py` over the dense BF16 linears the decode-GEMM router reaches, at 24, 25, 30, 35 and 45 to 75 rows in steps of 5, the CUDA graph sizes the served schedule verifies at between the 32-, 40- and 80-row tables (3 requests × 8 rows; 5 to 15 requests × 5 rows). `midm-pick.txt` keeps, per shape and row count, the CuTe split-K or Triton split-K config with at least 5 % less time per launch than cuBLAS (the split-K kernel on a tie within 3 %), with both times; `make_llgemm_midm_overlay.py` carries those entries as `MIDM_WIDTHS` and `TRITON_WIDTHS`. Example, the shared-expert gate/up (512 × 2048) at 24 rows: 5.16 µs on cuBLAS, 2.98 µs on the split-K kernel; the Gated DeltaNet `in_proj_qkvz` (6144 × 2048) at 24 rows: 17.50 against 16.02 µs on Triton.
+- **Drafter linears** (`qwen4-skinny-drafter`): the plan microbenchmark over the drafter's four BF16 linears at 8 and 16 rows, cuBLAS, cuDNN through FlashInfer, a Triton split-K kernel and a sweep of vLLM's skinny GEMM configs; a `PLAN` line per shape lists the skinny configs that beat cuBLAS by more than 5 %, the rule of vLLM's own table. Per launch at 8 rows, cuBLAS against the chosen skinny config: `qkv_proj` (1280 × 2048) 11.56 against 4.24 µs, `o_proj` (2048 × 1024) 6.38 against 3.42, `down_proj` (2048 × 3072) 16.35 against 7.51, `fc` (2048 × 10240) 52.98 against 24.02; at 16 rows 11.61 against 5.81, 6.34 against 4.59, 16.56 against 9.51 and 53.58 against 28.75 µs.
 
 ## Server log extracts
 

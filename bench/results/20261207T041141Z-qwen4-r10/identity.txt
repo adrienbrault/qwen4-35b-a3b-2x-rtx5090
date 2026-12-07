@@ -1,0 +1,7 @@
+count      token_ids   128 token_ids:sha256:12cd4ef6e1959851c82ddff0d4483a920a17298f09347de55f573ed44507a865
+primes     token_ids   128 token_ids:sha256:ef4ec78070804ae6dda9707b62a926d41836a2e2aee40c1f7b88ac8c11efeef3
+code       token_ids   128 token_ids:sha256:f502b81fd2e0cab404b8511b38ae395f432774bb24d7d93a2756aee68762a669
+json       token_ids   128 token_ids:sha256:9cf479a715a9f3ce09c5f1f7444f0d4438fa6896d00597c513e3e6585112eb00
+translate  token_ids   128 token_ids:sha256:213be0ddc6eae684205297bb39722bbf2692958a792c82886834053d13907774
+reason     token_ids   128 token_ids:sha256:beed70156a97c04e72af8887619e9e4f9a0a0d654f6360508dfe6184007013c7
+record: flan/serve-kit-targets/results/2026-12-07/qwen4-r10/identity.json

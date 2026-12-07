@@ -1,0 +1,349 @@
+{
+  "outcome": "more",
+  "reasons": [
+    "prose@c3: undecided after 3 pairs (+4.02 % ±73.30 %)",
+    "prose@c6: undecided after 3 pairs (+6.08 % ±33.76 %)",
+    "code@c6-32k: undecided after 3 pairs (+4.18 % ±10.16 %)",
+    "prose@c12: undecided after 3 pairs (+1.00 % ±18.40 %)",
+    "prose@c14: undecided after 3 pairs (+5.43 % ±23.86 %)"
+  ],
+  "warnings": [
+    "code@c6-32k: the candidate's frames carry bunched_frames, merged_outputs, the base's do not"
+  ],
+  "notes": [],
+  "seed": "20261205",
+  "class": "numerics",
+  "design": "one_boot_per_arm",
+  "guard": {
+    "margin": 0.04,
+    "source": "bench.verdict.guard"
+  },
+  "arm_gap_s": 998.3199999332428,
+  "base": {
+    "label": "r9w",
+    "blocks": 3,
+    "boot": "20261207T021529Z-r9w",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e"
+    ]
+  },
+  "candidate": {
+    "label": "midw",
+    "blocks": 3,
+    "boot": "20261207T023149Z-midw",
+    "models": [
+      "qwen4-35b-a3b"
+    ],
+    "image_digests": [
+      "sha256:e5e167b5b8abb82dd9976d17e8eec3f3d14c5774cd0b97fb0943e821d2400e0e"
+    ]
+  },
+  "pairs": 3,
+  "min_pairs": 3,
+  "max_pairs": 12,
+  "gain_shapes": [],
+  "shapes": [
+    {
+      "id": "prose@c3",
+      "concurrency": 3,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.0401690224150005,
+        "sd": 0.19106094629257842,
+        "half_width": 0.7329939750986627,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.0401690224150005,
+        "sd": 0.19106094629257842,
+        "half_width": 0.7329939750986627,
+        "decision": "undecided"
+      },
+      "d": [
+        0.030529863233559773,
+        -0.14588989378655448,
+        0.2358670977979962
+      ],
+      "lag1": -0.4741624183314991,
+      "step": 0.03464424702629806,
+      "tokens_per_step": 0.00015194709090030992,
+      "step_with_stalls": 0.03547377876921979,
+      "stalls": {
+        "base": 1,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0008979350486720153,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "prose@c6",
+      "concurrency": 6,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.06076677155188115,
+        "sd": 0.08323230444756824,
+        "half_width": 0.3375550574237665,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.06076677155188115,
+        "sd": 0.08323230444756824,
+        "half_width": 0.3375550574237665,
+        "decision": "undecided"
+      },
+      "d": [
+        -0.0181494484501199,
+        0.14773055667806556,
+        0.052719206427697785
+      ],
+      "lag1": -0.5458370797146196,
+      "step": 0.0265060789868173,
+      "tokens_per_step": 0.021800245493574993,
+      "step_with_stalls": 0.0265060789868173,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c6-32k",
+      "concurrency": 6,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "frames flagged bunched_frames, merged_outputs: frames may not be steps",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.041772179277060374,
+        "sd": 0.018894517919845314,
+        "half_width": 0.10160972569372032,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.041772179277060374,
+        "sd": 0.018894517919845314,
+        "half_width": 0.10160972569372032,
+        "decision": "undecided"
+      },
+      "d": [
+        0.025189112006235526,
+        0.0623419138125163,
+        0.0377855120124293
+      ],
+      "lag1": -0.5925919489442191,
+      "step": 0.028888581416683785,
+      "tokens_per_step": 0.04215496803589628,
+      "step_with_stalls": 0.028888581416683785,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": [
+          "bunched_frames",
+          "merged_outputs"
+        ]
+      }
+    },
+    {
+      "id": "prose@c12",
+      "concurrency": 12,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.00998574106145167,
+        "sd": 0.0413654525429887,
+        "half_width": 0.18401716322123257,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.00998574106145167,
+        "sd": 0.0413654525429887,
+        "half_width": 0.18401716322123257,
+        "decision": "undecided"
+      },
+      "d": [
+        0.030760954446341415,
+        0.03684586645695376,
+        -0.037649597718940164
+      ],
+      "lag1": -0.21081937240886073,
+      "step": 0.017463384744717054,
+      "tokens_per_step": 0.013987062875979875,
+      "step_with_stalls": 0.017463384744717054,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "code@c12-32k",
+      "concurrency": 12,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.026276131369454465,
+        "sd": 0.009248123712835173,
+        "half_width": 0.06623359909677758,
+        "decision": "flat"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.026276131369454465,
+        "sd": 0.009248123712835173,
+        "half_width": 0.06623359909677758,
+        "decision": "flat"
+      },
+      "d": [
+        0.019758162854721206,
+        0.02220948548064161,
+        0.03686074577300058
+      ],
+      "lag1": -0.0966797362475945,
+      "step": 0.017846863312109534,
+      "tokens_per_step": 0.00968440263458148,
+      "step_with_stalls": 0.017846863312109534,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "prose@c14",
+      "concurrency": 14,
+      "statistic": "decode_tok_s",
+      "statistic_reason": "class numerics",
+      "margin": 0.04,
+      "boot_floor": {
+        "sd": 0.0049,
+        "boots": 4,
+        "bound": 0.01430804186620876
+      },
+      "gain_shape": false,
+      "decision": {
+        "pairs": 3,
+        "mean": 0.05428242087080637,
+        "sd": 0.05625376166787612,
+        "half_width": 0.23861691283893777,
+        "decision": "undecided"
+      },
+      "all_pairs": {
+        "pairs": 3,
+        "mean": 0.05428242087080637,
+        "sd": 0.05625376166787612,
+        "half_width": 0.23861691283893777,
+        "decision": "undecided"
+      },
+      "d": [
+        0.054890810711126115,
+        0.11022952014142806,
+        -0.0022730682401350677
+      ],
+      "lag1": -0.4945634475501044,
+      "step": 0.04757838787200782,
+      "tokens_per_step": -0.007290125028548792,
+      "step_with_stalls": 0.04757838787200782,
+      "stalls": {
+        "base": 0,
+        "candidate": 0
+      },
+      "stall_cost": {
+        "base": 0.0,
+        "candidate": 0.0
+      },
+      "flags": {
+        "base": [],
+        "candidate": []
+      }
+    }
+  ],
+  "controls": [],
+  "next": {
+    "block": 3,
+    "arms": [
+      "midw",
+      "r9w"
+    ]
+  }
+}

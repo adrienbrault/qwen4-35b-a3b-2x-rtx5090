@@ -1,0 +1,8 @@
+   2 flan skinny plan query (1280, 2048): hit
+   2 flan skinny plan query (2048, 1024): hit
+   2 flan skinny plan query (2048, 10240): hit
+   2 flan skinny plan query (2048, 3072): hit
+   1 JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 JIT compilation during inference: _ple_conv_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 JIT compilation during inference: _ple_conv_writeback_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+   1 JIT compilation during inference: _qsa_prepare_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.

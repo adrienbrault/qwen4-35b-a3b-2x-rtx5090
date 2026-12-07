@@ -1,0 +1,6 @@
+   2 flan arpin: PCIe IPC all-reduce tactics from /usr/local/share/flan-qwen4/pcie-ar-r9.json
+   2 flan skinny plan query (1280, 2048): hit
+   2 flan skinny plan query (2048, 1024): hit
+   2 flan skinny plan query (2048, 10240): hit
+   2 flan skinny plan query (2048, 3072): hit
+   1 GPU KV cache size: 2,620,023 tokens, Maximum concurrency for 262,144 tokens per request: 9.99x
