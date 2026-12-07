@@ -2,7 +2,7 @@
 
 # Configuration: switches and rollback images
 
-The served configuration is image r8 started by [`scripts/serve.sh`](../scripts/serve.sh). This page lists the run-time switches the overlay files read and how to go back to an earlier image. Every measurement it cites is from 2026-12-06 and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
+The served configuration is release r9: image r8 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV. This page lists the launcher's r9 settings, the run-time switches the overlay files read and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 or 2026-12-07 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
 
 ## Run-time switches
 
@@ -25,6 +25,17 @@ The overlays read these environment variables when vLLM starts. The image's `ENV
 `FLAN_CAND_SAMPLE` needs batch-sharded sampling (`--enable-batch-sharded-sampling`, which the launcher passes for images labelled r6 or later) and tensor parallel 2; on any other step it leaves the batch-sharded sampler in charge. Steps with logprobs, structured output, penalties, logit bias or top-k above 256 always take the batch-sharded sampler.
 
 Each switch's "other values" give back the code path of the image before the change, but an image with one switch off was not measured as a whole: the measured configuration without r8's replay is the r7 image below, and without the r7 changes the r6 image.
+
+## Launcher settings of r9
+
+Release r9 changes no image file. [`scripts/serve.sh`](../scripts/serve.sh) passes two settings that r8 did not:
+
+| Setting | r9 | r8 | Measured |
+| --- | --- | --- | --- |
+| `--kv-cache-dtype` | `nvfp4`: the 10 sparse-attention (QSA) layers keep their KV in NVFP4; the indexer cache stays `fp8` (`--attention-config.indexer_kv_dtype fp8`) and the DFlash2 drafter's KV its own dtype (`"kv_cache_dtype":"auto"`). Pool 2,611,521 tokens on the qualify boot. Not lossless: 0.004 nats of mean KL over the fp8 boot-to-boot floor | `fp8`: pool 1,730,150 tokens | r9 qualify boot [`qwen4-kvn4`](../bench/results/20261206T223157Z-qwen4-kvn4) (KL, decode agreement, KV use); screen [`verdict-kvn4-vs-r8f`](../bench/results/20261206T085640Z-qwen4-screens/verdict-kvn4-vs-r8f.md) |
+| `-e HUMMING_CACHE_DIR=/root/.cache/humming` | Humming writes its compiled MoE kernels into the per-image cache mount, which persists between boots of the same image | unset: Humming writes to `~/.humming/cache`, outside the mount, so every boot compiles them again | served boots [`qwen4-r9`](../bench/results/20261207T004752Z-qwen4-r9): engine initialization 77.74 s, then 72.84 s |
+
+To serve r8 as it was measured, set `--kv-cache-dtype fp8` in `scripts/serve.sh`; `HUMMING_CACHE_DIR` can stay. Every release before r9 was measured with `fp8` KV, so a rollback to an earlier image below needs the same change.
 
 ## Rollback images
 
@@ -49,4 +60,4 @@ The launcher reads the image's `org.opencontainers.image.version` label: for r6 
 
 The IDs are those of the measured images ([bake records](../bench/results/20261206T191555Z-qwen4-r8/bake.json)); a rebuild from `docker/` gives the same files at the same paths under a different ID. A rebuild's first boot compiles its kernels into a new cache directory, since the launcher keys the cache by image ID.
 
-Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label.
+Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment with `--kv-cache-dtype fp8` and without `HUMMING_CACHE_DIR`; the r9 qualify boot ran this launcher without `HUMMING_CACHE_DIR`. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label.
