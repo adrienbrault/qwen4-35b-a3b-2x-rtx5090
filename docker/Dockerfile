@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r10 -t qwen4-35b-a3b-dflash2:r10 docker/
+# to docker/overlay/:  docker build --target r11 -t qwen4-35b-a3b-dflash2:r11 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -30,7 +30,13 @@
 #                   drafter's linears at 8 and 16 rows with a boot warmup that walks the drafter (skinny_gemm_plans.py
 #                   and kernel_warmup.py from generators/make_skinny_drafter_overlay.py), and one fixed PCIe IPC
 #                   all-reduce tactic table (flashinfer_pcie_ipc_all_reduce.py from generators/make_arpin_overlay.py,
-#                   and the table pcie-ar-r9.json), on through ENV. The last stage is the served release.
+#                   and the table pcie-ar-r9.json), on through ENV.
+#   r11 2026-12-07  one speculative Gated DeltaNet state block per request instead of seven, every speculative-decode
+#                   row on r8's replay kernel over a two-column view of (running state, log), the accepted state rebuilt
+#                   from the log (fused_gdn_decode_post_conv_replay.py, qwen_gdn_linear_attn.py and gdn_attn.py over r8's
+#                   files, abstract.py and mamba_utils.py from generators/make_gdn_slots_overlay.py), and the Gated
+#                   DeltaNet conv update's channel tile by batch size (causal_conv1d.py from
+#                   generators/make_conv1d_blockn_overlay.py), both on through ENV. The last stage is the served release.
 # Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
 # base digest below is the only image they fit.
 
@@ -185,5 +191,33 @@ RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r10 \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r10" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r10 AS r11
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r11/fused_gdn_decode_post_conv_replay.py ${V}/third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py
+COPY overlay/r11/qwen_gdn_linear_attn.py ${V}/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+COPY overlay/r11/gdn_attn.py ${V}/v1/attention/backends/gdn_attn.py
+COPY overlay/r11/abstract.py ${V}/model_executor/layers/mamba/abstract.py
+COPY overlay/r11/mamba_utils.py ${V}/v1/worker/mamba_utils.py
+COPY overlay/r11/causal_conv1d.py ${V}/model_executor/layers/mamba/ops/causal_conv1d.py
+COPY overlay/r11/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r11
+# One speculative Gated DeltaNet state block per request instead of seven (generators/make_gdn_slots_overlay.py over
+# r8's replay files; KV pool +24.2 %, one-stream steps about 1 % longer; FLAN_GDN_SLOTS=0 gives back r10's allocation),
+# and the conv update's channel tile by batch size (generators/make_conv1d_blockn_overlay.py, bit-identical output; an
+# empty FLAN_CONV1D_BLOCK_N gives back 256 at every batch).
+ENV FLAN_GDN_SLOTS=1 FLAN_CONV1D_BLOCK_N=1-2:32,4-4:64,16-16:128
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r11 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_replay.py \
+        model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py v1/attention/backends/gdn_attn.py \
+        model_executor/layers/mamba/abstract.py v1/worker/mamba_utils.py model_executor/layers/mamba/ops/causal_conv1d.py \
+    && grep -q "make_gdn_slots_overlay.py" v1/worker/mamba_utils.py \
+    && grep -q "make_gdn_slots_overlay.py" model_executor/layers/mamba/abstract.py \
+    && grep -q "_flan_conv1d_block_n(batch)" model_executor/layers/mamba/ops/causal_conv1d.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r11" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
