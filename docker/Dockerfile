@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r11 -t qwen4-35b-a3b-dflash2:r11 docker/
+# to docker/overlay/:  docker build --target r12 -t qwen4-35b-a3b-dflash2:r12 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -36,7 +36,10 @@
 #                   from the log (fused_gdn_decode_post_conv_replay.py, qwen_gdn_linear_attn.py and gdn_attn.py over r8's
 #                   files, abstract.py and mamba_utils.py from generators/make_gdn_slots_overlay.py), and the Gated
 #                   DeltaNet conv update's channel tile by batch size (causal_conv1d.py from
-#                   generators/make_conv1d_blockn_overlay.py), both on through ENV. The last stage is the served release.
+#                   generators/make_conv1d_blockn_overlay.py), both on through ENV.
+#   r12 2026-12-07  the Humming MoE w13 GEMM without stream-K: each output rounded once from fp32 instead of bf16
+#                   slice adds with unordered atomics (fused_humming_moe.py from generators/make_humming_nosk_overlay.py),
+#                   on through ENV. The last stage is the served release.
 # Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
 # base digest below is the only image they fit.
 
@@ -219,5 +222,24 @@ RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r11 \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r11" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r11 AS r12
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r12/fused_humming_moe.py ${V}/model_executor/layers/fused_moe/experts/fused_humming_moe.py
+COPY overlay/r12/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r12
+# The Humming MoE w13 GEMM without stream-K (generators/make_humming_nosk_overlay.py): each w13 output is rounded once
+# from the fp32 accumulator instead of bf16 slice adds with unordered atomics, so the output is closer to fp32 and the
+# same on every run; step time within 0.6 % of r11 at every measured cell. FLAN_HUMMING_W13_NO_STREAM_K=0 gives back
+# r11's stream-K.
+ENV FLAN_HUMMING_W13_NO_STREAM_K=1
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r12 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" \
+        model_executor/layers/fused_moe/experts/fused_humming_moe.py \
+    && grep -q "make_humming_nosk_overlay.py" model_executor/layers/fused_moe/experts/fused_humming_moe.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r12" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
