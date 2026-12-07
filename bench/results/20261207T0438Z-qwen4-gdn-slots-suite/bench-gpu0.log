@@ -1,0 +1,9 @@
+GDNSLOTS_VERDICT protocol=pass fault=none seed=0 steps=600
+GDNSLOTS_VERDICT protocol=pass fault=none seed=1 steps=600
+GDNSLOTS_VERDICT protocol=pass fault=none seed=2 steps=600
+GDNSLOTS_VERDICT protocol=fail fault=collapse-live seed=1 steps=600
+GDNSLOTS_VERDICT protocol=fail fault=boundary-live seed=1 steps=600
+GDNSLOTS_VERDICT protocol=fail fault=owner seed=1 steps=600
+GDNSLOTS_VERDICT protocol=fail fault=view8 seed=1 steps=600
+GDNSLOTS_GPU_VERDICT pass cases=7 steps=600
+gpu0 rc=0

@@ -1,0 +1,8 @@
+{"tag": "r10v", "rep": 0, "prompt_tokens": 24049, "ttft_s": 1.047, "prefill_tok_s": 22977, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r10v", "rep": 1, "prompt_tokens": 24049, "ttft_s": 1.032, "prefill_tok_s": 23298, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r10v", "rep": 2, "prompt_tokens": 24048, "ttft_s": 1.026, "prefill_tok_s": 23438, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r10v", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23298, "max_bg_gap_ms_median": null}
+{"tag": "r10v", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.248, "prefill_tok_s": 19265, "bg": 4, "max_bg_gap_ms": 97}
+{"tag": "r10v", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.937, "prefill_tok_s": 12417, "bg": 4, "max_bg_gap_ms": 98}
+{"tag": "r10v", "rep": 2, "prompt_tokens": 24047, "ttft_s": 1.22, "prefill_tok_s": 19713, "bg": 4, "max_bg_gap_ms": 96}
+{"tag": "r10v", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19265, "max_bg_gap_ms_median": 97}

@@ -1,0 +1,7 @@
+   1 2026-12-07T10:11:48.805532092Z (Worker_TP0 pid=201) INFO 12-07 10:11:48 [qwen_gdn_linear_attn.py:994] FLAN_GDN_SLOTS=1: one speculative GDN state block, spec rows lazy
+   2 flan arpin: PCIe IPC all-reduce tactics from /usr/local/share/flan-qwen4/pcie-ar-r9.json
+   2 flan skinny plan query (1280, 2048): hit
+   2 flan skinny plan query (2048, 1024): hit
+   2 flan skinny plan query (2048, 10240): hit
+   2 flan skinny plan query (2048, 3072): hit
+   1 GPU KV cache size: 3,253,048 tokens, Maximum concurrency for 262,144 tokens per request: 12.41x
