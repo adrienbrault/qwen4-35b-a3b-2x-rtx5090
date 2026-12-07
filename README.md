@@ -28,7 +28,9 @@ Measured on December 7, 2026 UTC (`10:16 UTC`) on the qualify boot of release `r
 
 Qualify cells move from boot to boot with the greedy text the drafter sees; the engine step is the steadier signal. Against `r10`'s qualify run (2026-12-07 `04:17 UTC`, another boot), `r11`'s median step is `0.09–0.17 ms` longer on five cells and `0.05–0.13 ms` shorter with four fresh streams and with the long stream ([both runs](bench/README.md#release-r11)). The paired evidence for `r11`'s changes is two three-pair screens against `r10`, below.
 
-![Decode: per-stream rate and summed rate at 1, 4, 8 and 16 streams, for fresh prompts, fresh prompts with one long-context stream, and cached code](docs/img/decode.svg)
+| Decode throughput | Prefill curve |
+| :---: | :---: |
+| ![Decode throughput: aggregate output tok/s at 1, 4, 8 and 16 streams for floor, floor + long context, and cached code](docs/img/decode.svg) | ![Prefill curve: appended input tok/s from 4K to 256K context depth](docs/img/prefill.svg) |
 
 <details>
 <summary>Fresh prompts and cached code full tables (2026-12-07 UTC)</summary>
@@ -48,10 +50,6 @@ Qualify cells move from boot to boot with the greedy text the drafter sees; the 
 Step is the engine's median decode step.
 
 </details>
-
-![Time to first token, p50 and p99, per cell](docs/img/ttft.svg)
-
-![Prefill: tokens per second appended to a cached prefix, at context depths from 4K to 256K tokens](docs/img/prefill.svg)
 
 <details>
 <summary>Prefill at depth full table (2026-12-07 UTC)</summary>
