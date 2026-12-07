@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # Starts the served recipe: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor parallel 2
-# on two RTX 5090s, image r8 built from docker/. Each setting carries the reason it is on. This machine's paths come
+# on two RTX 5090s, image r10 built from docker/. Each setting carries the reason it is on. This machine's paths come
 # from the environment (scripts/host.env.example lists them; copy it to scripts/host.env and `. scripts/host.env`):
 #   MODEL_DIR    the checkpoint (scripts/fetch.sh), mounted read-only
 #   DRAFT_DIR    the DFlash2 drafter (scripts/fetch-dflash2.sh), mounted read-only
@@ -18,7 +18,7 @@ NAME=qwen4-35b-a3b
 PORT=18022
 # The recipe image, resolved to its image ID: the cache below is keyed by the ID, and a tag can move under a measured
 # recipe. QWEN4_IMAGE overrides it; serve-kit preflight reads it from the profile's env, since it does not run the $(...).
-IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r8)}
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r10)}
 [[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2; exit 1; }
 IMAGE_SHA256=${IMAGE#sha256:}
 # One cache per image: a compile cache shared across images can load a stale ahead-of-time artifact.
@@ -45,6 +45,10 @@ mkdir -p "$CACHE_DIR"
 # (FLAN_GDN_REPLAY=5-16 and its tile table). At 5-16 running requests each GDN layer writes one fp32 state per request
 # per step and replays the accepted drafted tokens at the next step, instead of writing a state per drafted token.
 # -e FLAN_GDN_REPLAY= turns it off (r7's path).
+# Round 9 (image r10) needs no flag either; three changes are on through the image's ENV: split-K tables at every
+# verify width from 24 to 80 rows, skinny-GEMM plans for the drafter's linears at 8 and 16 rows (FLAN_SKINNY_DRAFTER=1)
+# and one fixed PCIe IPC all-reduce tactic table (FLAN_PCIE_AR_TUNE). -e FLAN_LLGEMM_MIDM_WIDTHS=0,
+# -e FLAN_SKINNY_DRAFTER=0 or -e FLAN_PCIE_AR_TUNE= turns one off (r8's path).
 DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]]}'
 R6_FLAGS=()
 VERSION=${QWEN4_IMAGE_VERSION:-$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$IMAGE")}
