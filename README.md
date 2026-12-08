@@ -94,6 +94,9 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
   - **−17%** sampled KL (`0.0455 → 0.0376`), largest on chat (`0.0912 → 0.0779`) and chat-think (`0.1054 → 0.0819`)
   - Costs **+3.0–5.1%** decode step time and **−13.2%** KV pool (`3.25M → 2.82M`)
   - Counting to 2,500 passes **12/12** and **16/16** churning streams; two-turn cache equality passes **16/16**; 16-stream decode agreement holds **94.4%**
+
+### Serving checks and probes
+
 - **Long context and prefill contention** ([Gate report][gate-txt])
   - **11.6 s** cold 255K prefill (`21.9k tok/s`), **0.16 s** resent (`253K` cached tokens), 255K needle recalled at 10% depth
   - **101 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,397 tok/s** aggregate across 16 streams with one at 255K
