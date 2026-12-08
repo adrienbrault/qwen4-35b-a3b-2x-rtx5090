@@ -80,28 +80,29 @@ Appended prefill holds `20,715–22,740 tok/s` from 4K to 256K context with deco
 
 </details>
 
-### Quality against BF16 (2026-12-08 UTC)
+### Quality against BF16
 
-Mean next-token KL divergence (nats, lower is better) and top-1 agreement against `Qwen/Qwen4-35B-A3B` BF16 (`849378c8`, TP4 eager, BF16 KV; repeat floor `0`). All quantized rows run on the same served image with NVFP4 KV ([method](bench/README.md#kl-against-bf16-on-the-r15-checkpoint)).
+Mean next-token KL divergence (nats, lower is better) and top-1 agreement against Qwen/Qwen4-35B-A3B BF16 (BF16 KV; repeat floor 0). All rows below run on the served stack with NVFP4 KV ([method](bench/README.md#kl-against-bf16-on-the-r15-checkpoint)).
 
-| Checkpoint | Frozen (1,718 tok) | BF16-sampled (23,482 tok) | KV pool | Evidence |
+| Checkpoint | Frozen (1,718) | BF16-sampled (23,482) | KV pool | Receipts |
 | --- | ---: | ---: | ---: | --- |
-| **`r15` (FP8 layers 15–24 + 4/6 NVFP4)** | **0.0178 (94.82 %)** | **0.0376 (95.03 %)** | 2,823,765 | [Frozen][kl-r15-txt] · [Sampled][kl-r15-sampled-txt] |
-| `r14` (all 40 layers 4/6 NVFP4) | 0.0202 (94.12 %) | 0.0455 (94.64 %) | 3,253,048 | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
-| `r12` (`primitive-ai` min-max RTN) | 0.0205 (95.46 %) | 0.0475 (94.56 %) | 3,253,048 | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
+| **Served (FP8 15–24 + 4/6 NVFP4)** | **0.0178 (94.8%)** | **0.0376 (95.0%)** | 2.82M | [Frozen][kl-r15-txt] · [Sampled][kl-r15-sampled-txt] |
+| All-NVFP4 (4/6) | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
+| Min-max RTN (primitive-ai) | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
 
-- **What `r15` trades against `r14` (2026-12-08 UTC)** ([Verdict][verdict-p10] · [r15 probes](bench/README.md#release-r15))
-  - Cuts BF16-sampled KL from `0.0455` to `0.0376` nats (chat `0.0912 → 0.0779`, chat-think `0.1054 → 0.0819`) in exchange for `3.0–5.1 %` longer decode steps in a three-pair screen and a `13.2 %` smaller KV pool.
-  - Decode agreement at 16 streams holds `94.36–94.49 %` (`r14`: `94.32–94.41 %`); counting to 2,500 passes `12/12` and `16/16` churning streams; two-turn cache equality passes `16/16`.
-- **Long context, prefix reuse and prefill contention (2026-12-08 UTC)** ([Gate report][gate-txt])
-  - Cold `254,612`-token prefill took `11.6 s` (`21,856 tok/s`); resent, first token returned in `0.16 s` (`253,120` cached tokens), and a `254,616`-token prompt recalled a needle at `10 %` depth.
-  - Beside a `33,039`-token cold prefill (`2.0 s`, `2,048`-token chunks), max inter-token gap across 15 concurrent decoding streams was `101 ms`; adding a 255K stream to 16 concurrent streams held `4,397 tok/s` aggregate decode.
-- **Vision and reasoning efforts (2026-12-08 UTC)** ([image probe][images-r15] · [frontend screen][verdict-r12py])
-  - Switching to vLLM's Python frontend cut 16-screenshot (`1280×800`) TTFT from `35–45 s` cold / `17–19 s` warm on the Rust frontend to `1.5 s` / `0.08 s`, with flat decode steps.
-  - 1, 16, 32 and 64 screenshots answered correctly (`0.13`, `1.49`, `2.96`, `5.98 s` cold; `0.06–0.11 s` warm; `<= 1.10 GiB` host RAM delta). Efforts `minimal`/`medium`/`max` alias cleanly to `low`/`high`/`xhigh`.
-- **Verification gate (2026-12-08 UTC)** ([Gate report][gate-txt] · [near-tie](bench/README.md#the-chat-canberra-near-tie))
-  - Strict gate passed `85/86` checks (`0` warn), covering 33-screenshot vision history, prefix reuse, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health.
-  - The sole failure is `chat-canberra` at one stream: `r15` answers `**Canberra**` in markdown bold (BF16 answers plain `Canberra` by only `0.125` nats; `r15` prefers `**` by `0.625` nats; [r15][margin-r15] · [BF16][margin-bf16]). At 4 streams `r15` answers plain `Canberra` `12/12` times.
+- **Tradeoff vs all-NVFP4** ([Verdict][verdict-p10] · [Probes](bench/README.md#release-r15))
+  - **−17%** sampled KL (`0.0455 → 0.0376`), largest on chat (`0.0912 → 0.0779`) and chat-think (`0.1054 → 0.0819`)
+  - Costs **+3.0–5.1%** decode step time and **−13.2%** KV pool (`3.25M → 2.82M`)
+  - Counting to 2,500 passes **12/12** and **16/16** churning streams; two-turn cache equality passes **16/16**; 16-stream decode agreement holds **94.4%**
+- **Long context and prefill contention** ([Gate report][gate-txt])
+  - **11.6 s** cold 255K prefill (`21.9k tok/s`), **0.16 s** resent (`253K` cached tokens), 255K needle recalled at 10% depth
+  - **101 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,397 tok/s** aggregate across 16 streams with one at 255K
+- **Vision** ([Image probe][images-r15] · [Frontend verdict][verdict-r12py])
+  - Switching to vLLM's Python frontend cut 16-screenshot (`1280×800`) TTFT from **35–45 s → 1.5 s** cold and **17–19 s → 0.08 s** warm, with flat decode speed
+  - **1, 16, 32, and 64** screenshots answered correctly (`0.13–5.98 s` cold, `0.06–0.11 s` warm, `<= 1.1 GiB` host RAM delta)
+- **Verification gate** ([Gate report][gate-txt] · [Near-tie](bench/README.md#the-chat-canberra-near-tie))
+  - **85 / 86** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health
+  - Sole miss: `chat-canberra` at 1 stream outputs bold `**Canberra**` instead of plain `Canberra` (a `0.125`-nat near-tie in BF16; [served][margin-r15] · [BF16][margin-bf16]; passes **12/12** plain at 4 streams)
 
 ## Quick start
 
