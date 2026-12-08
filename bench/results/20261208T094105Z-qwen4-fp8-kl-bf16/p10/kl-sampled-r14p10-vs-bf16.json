@@ -1,0 +1,263 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r14p10",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.03755415755290053,
+  "p95_kl": 0.18237273641898225,
+  "max_kl": 4.752801915669975,
+  "top1_agreement": 0.9503023592538966,
+  "top5_agreement": 0.8799591176218443,
+  "mean_abs_delta_logprob": 0.09320620120126831,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.07794664066136713,
+      "top1_agreement": 0.9134554643082754
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.08192462648936895,
+      "top1_agreement": 0.9074857000746083
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.02156908980902876,
+      "top1_agreement": 0.9681908548707754
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.02798294461388228,
+      "top1_agreement": 0.947998046875
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.01037625296068218,
+      "top1_agreement": 0.9822550831792976
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.012822405270570464,
+      "top1_agreement": 0.9777835859905907
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.016252473665973308,
+      "top1_agreement": 0.9949832775919732
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.0166264967528359,
+      "top1_agreement": 0.9579349904397706
+    }
+  ],
+  "worst": [
+    {
+      "item": "tool-04-nothink",
+      "category": "tool",
+      "position": 39,
+      "kl": 4.752801915669975,
+      "token": "<|im_end|>",
+      "context": "imperial\n</parameter>\n</function>\n</tool_call>",
+      "reference_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 1.0
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.0
+        },
+        {
+          "token": "́",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "<tool_call>",
+          "prob": 0.991
+        },
+        {
+          "token": "<|im_end|>",
+          "prob": 0.009
+        },
+        {
+          "token": "\u001b[",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 270,
+      "kl": 4.13462879584392,
+      "token": " bishop",
+      "context": " a quarter to a third of the land, held the best",
+      "reference_top": [
+        {
+          "token": " jobs",
+          "prob": 0.696
+        },
+        {
+          "token": " offices",
+          "prob": 0.29
+        },
+        {
+          "token": "-paying",
+          "prob": 0.003
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " bishop",
+          "prob": 0.635
+        },
+        {
+          "token": " church",
+          "prob": 0.265
+        },
+        {
+          "token": " Church",
+          "prob": 0.046
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 46,
+      "kl": 3.7971670747897646,
+      "token": " (",
+      "context": ": social structure/inequality (three estates), fiscal crisis",
+      "reference_top": [
+        {
+          "token": " from",
+          "prob": 0.901
+        },
+        {
+          "token": " (",
+          "prob": 0.095
+        },
+        {
+          "token": ",",
+          "prob": 0.002
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " (",
+          "prob": 0.942
+        },
+        {
+          "token": ",",
+          "prob": 0.047
+        },
+        {
+          "token": " from",
+          "prob": 0.01
+        }
+      ]
+    },
+    {
+      "item": "chat-04-nothink",
+      "category": "chat",
+      "position": 328,
+      "kl": 3.770789600695896,
+      "token": " against",
+      "context": " costly wars—including significant financial and military support for the American Revolution",
+      "reference_top": [
+        {
+          "token": " in",
+          "prob": 0.794
+        },
+        {
+          "token": " against",
+          "prob": 0.177
+        },
+        {
+          "token": "—",
+          "prob": 0.027
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " against",
+          "prob": 0.876
+        },
+        {
+          "token": "—",
+          "prob": 0.119
+        },
+        {
+          "token": " in",
+          "prob": 0.005
+        }
+      ]
+    },
+    {
+      "item": "chat-04-nothink",
+      "category": "chat",
+      "position": 504,
+      "kl": 3.7285695796761034,
+      "token": " industrial",
+      "context": " widespread starvation and resentment grew. The economic downturn also led to",
+      "reference_top": [
+        {
+          "token": " industrial",
+          "prob": 0.892
+        },
+        {
+          "token": " high",
+          "prob": 0.065
+        },
+        {
+          "token": " unemployment",
+          "prob": 0.039
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " high",
+          "prob": 0.982
+        },
+        {
+          "token": " industrial",
+          "prob": 0.012
+        },
+        {
+          "token": " unemployment",
+          "prob": 0.005
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

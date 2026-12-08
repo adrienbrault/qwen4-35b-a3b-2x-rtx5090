@@ -1,0 +1,239 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r14",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.020236512338151023,
+  "p95_kl": 0.0919616861902764,
+  "max_kl": 0.7920053380860678,
+  "top1_agreement": 0.9412107101280559,
+  "top5_agreement": 0.8928987194411963,
+  "mean_abs_delta_logprob": 0.10668096380780125,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.009382129171513884,
+      "top1_agreement": 0.9750889679715302
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.022335397284160875,
+      "top1_agreement": 0.927007299270073
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.046695487583204874,
+      "top1_agreement": 0.8782051282051282
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.013267277581530214,
+      "top1_agreement": 0.9561200923787528
+    }
+  ],
+  "worst": [
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 261,
+      "kl": 0.7920053380860678,
+      "token": " other",
+      "context": "\n        let counts = word_counts(\"The cat saw the",
+      "reference_top": [
+        {
+          "token": " CAT",
+          "prob": 0.376
+        },
+        {
+          "token": " cat",
+          "prob": 0.332
+        },
+        {
+          "token": " dog",
+          "prob": 0.228
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " dog",
+          "prob": 0.752
+        },
+        {
+          "token": " cat",
+          "prob": 0.115
+        },
+        {
+          "token": " CAT",
+          "prob": 0.062
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 10,
+      "kl": 0.6686164361456345,
+      "token": " sea",
+      "context": "ides are the regular rise and fall of the",
+      "reference_top": [
+        {
+          "token": " sea",
+          "prob": 0.493
+        },
+        {
+          "token": " ocean",
+          "prob": 0.435
+        },
+        {
+          "token": " surface",
+          "prob": 0.019
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " sea",
+          "prob": 0.919
+        },
+        {
+          "token": " ocean",
+          "prob": 0.075
+        },
+        {
+          "token": " level",
+          "prob": 0.002
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 185,
+      "kl": 0.5827906497393163,
+      "token": "_re",
+      "context": " = available - quantity\n        return True\n\n    def to",
+      "reference_top": [
+        {
+          "token": "_pick",
+          "prob": 0.271
+        },
+        {
+          "token": "_re",
+          "prob": 0.211
+        },
+        {
+          "token": "_csv",
+          "prob": 0.1
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "_re",
+          "prob": 0.668
+        },
+        {
+          "token": "_pick",
+          "prob": 0.055
+        },
+        {
+          "token": "_csv",
+          "prob": 0.043
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.5005179153514264,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " step",
+          "prob": 0.236
+        },
+        {
+          "token": " Process",
+          "prob": 0.183
+        },
+        {
+          "token": " Step",
+          "prob": 0.162
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.372
+        },
+        {
+          "token": " step",
+          "prob": 0.121
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.094
+        }
+      ]
+    },
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 289,
+      "kl": 0.4612066826335897,
+      "token": " vec",
+      "context": "        assert_eq!(top_words(&counts, 1),",
+      "reference_top": [
+        {
+          "token": " vec",
+          "prob": 0.568
+        },
+        {
+          "token": " [(\"",
+          "prob": 0.344
+        },
+        {
+          "token": " [",
+          "prob": 0.068
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " [(\"",
+          "prob": 0.776
+        },
+        {
+          "token": " vec",
+          "prob": 0.173
+        },
+        {
+          "token": " [",
+          "prob": 0.044
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

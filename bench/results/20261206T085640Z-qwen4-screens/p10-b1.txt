@@ -1,0 +1,20 @@
+shape            conc  pass   step ms   cv %  ex-stall stalls  miss % tok/step    decode decode agg tail %  ttft s  flags
+code@c1             1     4     5.416   0.33     5.416      0   0.23~    4.211     777.4      777.4   5.82   0.100  -
+prose@c1            1     4     5.362   0.61     5.362      0   0.15~    3.038     566.1      566.1   4.29   0.104  -
+code@c4-32k         4     4     7.693   1.02     7.693      0    0.34    4.213     544.5     2188.5  15.42   0.240  -
+code@c8-32k         8     4     8.578   0.46     8.578      0    0.15    3.587     422.8     3348.6  10.87   0.390  -
+prose@c8            8     4     8.508   0.89     8.508      0    0.04    2.376     275.5     2232.5  24.84   0.713  -
+code@c16-32k       16     4    11.649   0.94    11.649      0    1.06    3.616     313.7     4985.8  42.47   6.650  -
+prose@c16          16     4    11.629   0.40    11.629      0    0.43    2.413     197.6     3323.0  37.80   1.150  -
+means over passes; step ms: the steady window (all streams decoding) over its engine steps, rebuilt from every stream's frames, ex-stall without step gaps over 3x the median; miss %: stream-steps without a frame (text held back), ~ at one stream: gaps of about two steps (a skipped frame or a slow step); decode: per-stream tokens inside the window over its time, median per pass; decode agg: the sum over the concurrent streams; tail %: decode time outside the window; * from whole requests (no usage on every frame): tokens over each stream's steps, decode (n-1)/(t_last-t_first) over each stream, tail included. A flagged shape is decided on decode, never on step time.
+note: code@c1: 3 of 4 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c1: 4 of 4 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: code@c4-32k: the streams' frames fell on up to 2 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
+note: code@c8-32k: the streams' frames fell on up to 3 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
+note: prose@c8: 32 of 32 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c8: the streams' frames fell on up to 3 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
+note: code@c16-32k: 33 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: code@c16-32k: the streams' frames fell on up to 2 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
+note: prose@c16: 64 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
+note: prose@c16: the streams' frames fell on up to 2 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
+receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-screen1/p10-b1.json

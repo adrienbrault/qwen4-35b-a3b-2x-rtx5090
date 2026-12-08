@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (r14p10) against reference qwen4-35b-a3b (bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0178 nats, p95 0.0901, max 0.6910; top-1 agreement 94.82 %, top-5 90.02 %; mean |Δ logprob| 0.0967 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0074  top-1 98.04 %
+  math          411 positions  mean KL 0.0168  top-1 93.43 %
+  prose         312 positions  mean KL 0.0412  top-1 89.42 %
+  structured    433 positions  mean KL 0.0153  top-1 95.84 %
+  KL 0.6910 at code-rust token 261 " other" after "\n        let counts = word_counts(\"The cat saw the": reference " CAT" 0.376, " cat" 0.332, " dog" 0.228 | candidate " dog" 0.675, " cat" 0.219, " CAT" 0.049
+  KL 0.4661 at structured-tools token 150 " Tomorrow" after " \"wind_kmh\": 22}\nAssistant:": reference " {\"" 0.352, " Tomorrow" 0.188, " Yes" 0.095 | candidate " Tomorrow" 0.461, " Yes" 0.103, " The" 0.097
+  KL 0.3682 at prose-explain token 150 " enclosed" after "-shaped bay can amplify the range to many metres, while an": reference " almost" 0.846, " enclosed" 0.147, " inland" 0.005 | candidate " enclosed" 0.556, " almost" 0.433, " inland" 0.009
+  KL 0.3464 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " step" 0.236, " Process" 0.183, " Step" 0.162 | candidate ":" 0.277, "\n\n" 0.131, " step" 0.115
+  KL 0.3151 at code-python token 185 "_re" after " = available - quantity\n        return True\n\n    def to": reference "_pick" 0.271, "_re" 0.211, "_csv" 0.100 | candidate "_re" 0.372, "_csv" 0.155, "_dict" 0.057
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

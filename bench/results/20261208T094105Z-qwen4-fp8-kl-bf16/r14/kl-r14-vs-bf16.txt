@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (r14) against reference qwen4-35b-a3b (bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0202 nats, p95 0.0920, max 0.7920; top-1 agreement 94.12 %, top-5 89.29 %; mean |Δ logprob| 0.1067 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0094  top-1 97.51 %
+  math          411 positions  mean KL 0.0223  top-1 92.70 %
+  prose         312 positions  mean KL 0.0467  top-1 87.82 %
+  structured    433 positions  mean KL 0.0133  top-1 95.61 %
+  KL 0.7920 at code-rust token 261 " other" after "\n        let counts = word_counts(\"The cat saw the": reference " CAT" 0.376, " cat" 0.332, " dog" 0.228 | candidate " dog" 0.752, " cat" 0.115, " CAT" 0.062
+  KL 0.6686 at prose-explain token 10 " sea" after "ides are the regular rise and fall of the": reference " sea" 0.493, " ocean" 0.435, " surface" 0.019 | candidate " sea" 0.919, " ocean" 0.075, " level" 0.002
+  KL 0.5828 at code-python token 185 "_re" after " = available - quantity\n        return True\n\n    def to": reference "_pick" 0.271, "_re" 0.211, "_csv" 0.100 | candidate "_re" 0.668, "_pick" 0.055, "_csv" 0.043
+  KL 0.5005 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " step" 0.236, " Process" 0.183, " Step" 0.162 | candidate ":" 0.372, " step" 0.121, "\n\n" 0.094
+  KL 0.4612 at code-rust token 289 " vec" after "        assert_eq!(top_words(&counts, 1),": reference " vec" 0.568, " [(\"" 0.344, " [" 0.068 | candidate " [(\"" 0.776, " vec" 0.173, " [" 0.044
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

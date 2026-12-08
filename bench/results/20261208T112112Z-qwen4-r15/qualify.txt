@@ -1,0 +1,21 @@
+cell               ok  err early decode p50 decode agg     burst   prefill  ttft p50  ttft p99
+floor@c1           12    0     0      511.7      521.5     486.1         —       0.1       0.1
+floor@c4           40    0     0      309.3     1258.9    1155.2         —       0.1       0.4
+floor@c8           40    0     0      247.8     2018.5    1800.2         —       0.1       0.8
+floor@c16          40    0     0      178.5     2794.9    2371.7         —       0.1       1.5
+floor-long@c16     46    0     0      183.0     2972.1    2517.3         —       0.1       1.4
+ceiling@c1          1    0     0      856.4      856.4     843.3         —       0.0       0.0
+ceiling@c16        16    0     0      289.5     4626.7    3995.3         —       0.8       0.9
+prefill@4k          1    0     0      497.7          —         —   21992.3       0.2       0.2
+prefill@8k          1    0     0      506.7          —         —   22266.2       0.3       0.3
+prefill@16k         1    0     0      575.3          —         —   20715.4       0.5       0.5
+prefill@32k         1    0     0      532.8          —         —   22022.1       0.8       0.8
+prefill@64k         1    0     0      577.7          —         —   22740.2       1.5       1.5
+prefill@128k        1    0     0      504.3          —         —   21905.5       3.0       3.0
+prefill@250k        1    0     0      616.8          —         —   20922.5       6.1       6.1
+PASS [bench/determinism] N12 runtime: two greedy runs gave identical output token IDs (token_ids:sha256:d666192f62ec6f722a00565f8f0537c548a54a3fcc29b8d4feee3e93e3953544)
+     {"determinism":{"digest":"token_ids:sha256:d666192f62ec6f722a00565f8f0537c548a54a3fcc29b8d4feee3e93e3953544","evidence":"token_ids","repeat_identical":true,"reference":null,"matches_reference":null,"advisory":"vLLM's Gated DeltaNet attention has no batch-invariant mode (VLLM_BATCH_INVARIANT=1 refuses to boot: 'batch_invariant mode is not supported for GDN_ATTN'), so identical greedy requests fork at near-tie tokens with the batch shape; two boots of one Qwen4 recipe diverge on 5 of 6 identity prompts at tokens 12-99."},"runs":[{"t_submit":0.0,"wall_s":0.393,"ttft_s":0.393,"prompt_tokens":46,"g
+by category: correctness 1 pass
+PASS: 1 pass, 0 fail, 0 warn, 0 skip (204.678s)
+not publishable: the gate report is FAIL
+receipt: flan/serve-kit-targets/results/2026-12-08/qwen4-p10/qualify/qualify.json
