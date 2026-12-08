@@ -26,7 +26,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - **262,144** tokens per request
   - **16** concurrent slots
   - **2,823,765** NVFP4 KV tokens (10.77× window)
-- **Enabled features** ([Served configuration](#served-configuration))
+- **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DFlash2 speculative decoding (7 drafts at 1–4 streams, 4 at 5–16)
   - Prefix caching with `cached_tokens` in usage and chunked prefill
   - Vision up to 64 images per prompt
@@ -124,28 +124,9 @@ To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [doc
 
 **Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-txt]).
 
-## How the configuration fits and scales
-
-- **Mixed-precision routed experts (`r14`–`r15`)**
-  - Layers 15–24 use FP8 E4M3 routed experts with per-channel FP32 scales (`0.026` relative RMS weight error), while the other 30 layers use data-free Four-Over-Six NVFP4 (`0.082` RMS error, searching 15 candidate scales per 16-weight block; [quantizers](tools)).
-  - Cuts BF16-sampled KL from `0.0475` (`primitive-ai` RTN) → `0.0455` (`r14`) → `0.0376` (`r15`) at `1.66 GiB`/GPU extra weight footprint (`−13.2 %` KV pool, `+3.0–5.1 %` step vs `r14`; [verdict][verdict-p10]).
-- **NVFP4 KV cache and single-slot Gated DeltaNet replay (`r8`–`r9`, `r11`)**
-  - The 10 sparse-attention (QSA) layers store KV in NVFP4 (`fp8` indexer, `bf16` drafter), raising the pool from `1.73M` to `2.62M` tokens (`r9`, [KV summary][kv-summary]).
-  - Gated DeltaNet layers store one speculative state slot per request (instead of seven) and replay accepted tokens from a compact update log, lifting the pool `+24.2 %` (`2.62M → 3.25M` in `r11`, `2.82M` with `r15` FP8 layers) while cutting `c16` step time `4.7 %` ([r8 verdict][verdict-r8] · [slots verdict][verdict-gs]).
-- **Lossless DFlash2 speculative decoding (`r4`–`r7`)**
-  - Proposes `7` draft tokens at 1–4 streams and `4` at 5–16 while the target model verifies every token; lifts `c1` fresh decode from `474` to `612 tok/s` vs 3-token MTP ([MTP qualify][mtp-qualify] vs [r4 qualify][qualify-r4-txt]).
-  - Window-trimmed split-KV drafter attention (`2.5–4×` faster drafter attention), `K + 1` query rows, SM120 skinny-GEMM drafter linears, and an NVFP4 drafter `lm_head` cut drafter overhead across all batch sizes ([r6][verdict-r6] · [r7][verdict-r7] · [r10][verdict-sdr]).
-- **SM120 GEMM tables, split-K verify kernels and candidate-exchange sampling (`r5`–`r7`, `r10`, `r12`)**
-  - Custom SM120 split-K `hc` tables, CuTe/Triton split-K verify GEMMs at every width (24–80 rows), and a pinned PCIe IPC all-reduce tactic table cut decode steps `5.8–8.1 %` (`r5`) plus `1.8–4.8 %` at intermediate widths (`r10`; [widths verdict][verdict-midw]).
-  - Batch-sharded sampling with top-K candidate exchange replaces full-logit all-gathers (`r6`–`r7`), and disabling stream-K on the Humming `w13` GEMM rounds each output once from fp32 deterministically (`r12`, [nosk verdict][verdict-nosk]).
-- **Python frontend, 64-image cap and reasoning-effort aliases (`r13`)**
-  - Moving request preprocessing from the Rust frontend to vLLM's Python frontend eliminates a `35–45 s` cold / `17–19 s` warm 16-screenshot bottleneck (`1.5 s` / `0.08 s`), raises `--limit-mm-per-prompt` to `64` at zero KV cost, and aliases `minimal`/`medium`/`max` onto `low`/`high`/`xhigh` ([verdict][verdict-r12py] · [images][images-r13]).
-- **Chunked prefill and host-RAM n-gram table**
-  - Caps concurrent prefill chunks at `2,048` tokens (`8,192` solo) and keeps the 20B FP8 n-gram table in pinned host memory (`~32 GiB` shared across TP2 workers, leaving `~7.7 GiB` free on a 64 GB host; [Gate report][gate-txt]).
-
 ## Progression across served configurations
 
-Newest first. All other sections describe release `r15`. The top five rows (`2026-12-07 14:42` onward) use writing/reasoning floor prompts only; earlier rows mixed coding and extraction prompts and are not directly comparable on floor tok/s.
+Newest first. The five rows below use writing/reasoning-only floor prompts; earlier releases (`r4–r11`, mixed coding/extraction floor) are in the collapsible table.
 
 <!-- sonde-llm:progression:start variant=base -->
 
@@ -156,6 +137,16 @@ Newest first. All other sections describe release `r15`. The top five rows (`202
 | **r13**<br>`26-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10<br>0.23 | 22.3k | 3.25M | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
 | **r12**<br>`26-12-07` | 501.7 (495.8) | 1,328.7 (335.9) | 2,088.2 (263.4) | 2,918.4 (178.8) | 0.10<br>0.14 | 22.7k | 3.25M | Humming MoE `w13` without stream-K (deterministic fp32 rounding) ([Qualify][qualify-r12] · [Verdict][verdict-nosk]) |
 | **r11** (new floor)<br>`26-12-07` | 501.0 (480.9) | 1,324.9 (324.9) | 2,115.5 (260.4) | 2,917.0 (179.0) | 0.10<br>0.18 | 22.6k | 3.25M | Re-qualified on writing/reasoning-only floor prompts ([Qualify][qualify-r11]) |
+
+Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`); Prefill is mean appended prefill (`tok/s`) across the depth ramp; TTFT is p50.
+
+<!-- sonde-llm:progression:end -->
+
+<details>
+<summary>Earlier releases (r4–r11, old mixed floor workload)</summary>
+
+| Release | Floor c1 | Floor c4 | Floor c8 | Floor c16 | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Description |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | **r11**<br>`26-12-07` | 670.4 (608.0) | 1,536.0 (372.8) | 2,418.9 (301.9) | 3,413.6 (226.9) | 0.10<br>0.22 | 22.6k | 3.25M | Single GDN speculative slot (`+24.2 %` KV pool) + batch conv tile ([Slots][verdict-gs] · [Conv][verdict-cvb]) |
 | **r10**<br>`26-12-07` | 690.1 (673.3) | 1,634.7 (402.9) | 2,417.8 (307.5) | 3,415.4 (214.2) | 0.10<br>0.22 | 23.3k | 2.62M | Full-width split-K (`+1.8–4.8 %`), drafter skinny GEMMs, pinned AR table ([Widths][verdict-midw] · [Qualify][qualify-r10]) |
 | **r9**<br>`26-12-06` | 655.2 (634.8) | 1,613.4 (376.6) | 2,460.6 (301.8) | 3,422.4 (224.4) | 0.10<br>0.15 | 23.2k | 2.62M | NVFP4 KV on 10 QSA layers (`+51 %` KV pool) ([Verdict][verdict-r9] · [Qualify][qualify-dir]) |
@@ -165,24 +156,26 @@ Newest first. All other sections describe release `r15`. The top five rows (`202
 | **r5**<br>`26-12-06` | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10<br>0.31 | 23.4k | 1.75M | SM120 split-K `hc` + verify GEMMs + split-KV drafter (`c1–c8 +5.8–8.1 %`) ([Verdict][verdict-r5] · [Qualify][qualify-r5]) |
 | **r4**<br>`26-12-06` | 600.7 (612.0) | 1,400.9 (337.1) | 2,034.1 (277.7) | 3,116.4 (207.3) | 0.10<br>0.23 | 23.4k | 1.75M | First served DFlash2 image (`+29 %` c1 vs 3-token MTP¹) ([Qualify][qualify-r4]) |
 
-Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`); Prefill is mean appended prefill (`tok/s`) across the depth ramp; TTFT is p50 (`c1 / c16`).
-
-<!-- sonde-llm:progression:end -->
-
 ¹ Pre-DFlash2 baseline on unmodified `vllm/vllm-openai:qwen4` with 3-token MTP (2026-12-05 `23:28 UTC`): `474 tok/s` c1 fresh, `2,750 tok/s` c16 fresh, `3,682 tok/s` c16 cached code ([MTP qualify][mtp-qualify]).
 
-## Served configuration
+</details>
 
-[scripts/serve.sh](scripts/serve.sh) launches release `r15` (image `r13`, `sha256:a2a0276c…`) on `127.0.0.1:18022` with all overlays enabled via image environment variables ([switches and rollbacks](docs/CONFIGURATION.md)).
+## Changes, configs, and patches applied
 
-| Item | Setting |
-| --- | --- |
-| Checkpoint | <ul><li>[AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`), downloaded by `scripts/fetch.sh` and verified against `SHA256SUMS`</li><li>Quantized directly from `Qwen/Qwen4-35B-A3B` BF16 (`c93e56b8`): FP8 routed experts on layers 15–24, Four-Over-Six NVFP4 on the other 30, FP8 n-gram table, BF16 elsewhere (reproducible from the checkpoint repo's `recipe/` or `tools/`)</li></ul> |
-| Parallelism | <ul><li>TP2 across both RTX 5090 cards (no NVLink)</li><li>FlashInfer PCIe IPC all-reduce (`--disable-custom-all-reduce`, `VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1`) with a fixed tactic table</li></ul> |
-| Request and cache | <ul><li>`262,144` max context (`245,760` client window + `16,384` margin), `16` concurrent slots</li><li>`nvfp4` KV cache on the 10 QSA layers (`2,823,765` tokens, `10.77×` window), `fp8` indexer cache, `bf16` drafter KV</li><li>Prefix caching enabled with `cached_tokens` reported (`--enable-prefix-caching --enable-prompt-tokens-details`)</li></ul> |
-| Scheduling | <ul><li>Async scheduling and chunked prefill (`--async-scheduling --enable-chunked-prefill`)</li><li>`8,192`-token max batch budget paired with `--long-prefill-token-threshold 2048`</li></ul> |
-| Speculative decode | <ul><li>RadixArk DFlash2 drafter: `7` drafts at 1–4 streams, `4` at 5–16</li><li>NVFP4 drafter `lm_head` (BF16 target verification), split-KV 2,048-token drafter attention, `K + 1` query rows, SM120 skinny-GEMM drafter linears</li></ul> |
-| GPU execution & API | <ul><li>Humming MoE backend (`--moe-backend humming`, non-stream-K `w13`), SM120 split-K `hc`/verify GEMMs, single-slot GDN replay, batch-sized GDN conv tiles, candidate-exchange sampling</li><li>Python frontend (`VLLM_USE_RUST_FRONTEND=0`), `qwen4` reasoning and tool-call parsers, `minimal`/`medium`/`max` effort aliases, `--limit-mm-per-prompt '{"image":64}'`</li></ul> |
+Every optimization layered onto `vllm/vllm-openai:qwen4` ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+
+| Change | Speed / TTFT | KV pool | Quality / Notes |
+| --- | --- | ---: | --- |
+| **DFlash2 speculative decoding** (`7` drafts at c1–4, `4` at c5–16) | **+29%** c1 vs MTP | — | Lossless target verification ([Qualify][qualify-r4]) |
+| **SM120 split-K `hc` & verify GEMMs + split-KV drafter** | **+5.8–8.1%** c1–c8 | 0% | CuTe/Triton split-K + 2K window drafter ([Verdict][verdict-r5]) |
+| **NVFP4 draft `lm_head` + batch-sharded / candidate-exchange sampling** | **+6.0–6.7%** c4–c16; **+4.5%** c16 | −1.4% | Exact greedy & top-k ([r6][verdict-r6] · [r7][verdict-r7]) |
+| **Full-width split-K (24–80 rows) + skinny drafter + pinned AR table** | **+1.8–4.8%** c3–c14 | 0% | Stable PCIe IPC all-reduce tactics ([Widths][verdict-midw] · [Drafter][verdict-sdr]) |
+| **Gated DeltaNet state replay + single speculative slot** | **+4.7%** c16; −1% c1 | **+24.2%** | `2.62M → 3.25M` tokens; batch conv tiles ([r8][verdict-r8] · [Slots][verdict-gs]) |
+| **NVFP4 KV cache on 10 QSA layers** (FP8 indexer, BF16 drafter) | Flat | **+51%** | `1.73M → 2.62M` tokens; `+0.005` KL at depth ([KV][kv-summary]) |
+| **Non-stream-K Humming `w13` MoE GEMM** | Flat (±0.6%) | 0% | Single fp32→bf16 rounding, deterministic ([Verdict][verdict-nosk]) |
+| **Python frontend + 64-image cap + effort aliases** | **35–45 s → 1.5 s** 16-img TTFT | 0% | `0.08 s` warm resend; flat decode ([Verdict][verdict-r12py] · [Images][images-r13]) |
+| **Four-Over-Six NVFP4 + FP8 experts on layers 15–24** | −3.0–5.1% step | −13.2% | Sampled KL `0.0475 → 0.0376` ([Verdict][verdict-p10] · [KL][kl-r15-sampled-txt]) |
+| **Chunked prefill (`2,048` / `8,192`) + pinned host-RAM n-gram table** | **101 ms** max gap @ 33K prefill | — | `~32 GiB` shared RAM, `~7.7 GiB` free ([Gate][gate-txt]) |
 
 ## Hardware
 
