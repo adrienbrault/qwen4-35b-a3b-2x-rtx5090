@@ -1,0 +1,21 @@
+{"tag": "r13", "i": 0, "completion_tokens": 40, "finish": "stop", "content": "Red", "reasoning_chars": 165, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 1, "completion_tokens": 64, "finish": "stop", "content": "Red", "reasoning_chars": 237, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 2, "completion_tokens": 39, "finish": "stop", "content": "Red", "reasoning_chars": 172, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 3, "completion_tokens": 35, "finish": "stop", "content": "Red", "reasoning_chars": 145, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 4, "completion_tokens": 68, "finish": "stop", "content": "Red\n\n\nRed", "reasoning_chars": 238, "red": false, "pass_at_64": false}
+{"tag": "r13", "i": 5, "completion_tokens": 78, "finish": "stop", "content": "Red", "reasoning_chars": 298, "red": true, "pass_at_64": false}
+{"tag": "r13", "i": 6, "completion_tokens": 60, "finish": "stop", "content": "Red", "reasoning_chars": 206, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 7, "completion_tokens": 45, "finish": "stop", "content": "Red", "reasoning_chars": 190, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 8, "completion_tokens": 47, "finish": "stop", "content": "Red\n", "reasoning_chars": 185, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 9, "completion_tokens": 59, "finish": "stop", "content": "Red", "reasoning_chars": 218, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 10, "completion_tokens": 56, "finish": "stop", "content": "Red", "reasoning_chars": 233, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 11, "completion_tokens": 59, "finish": "stop", "content": "Red\n", "reasoning_chars": 215, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 12, "completion_tokens": 61, "finish": "stop", "content": "Red", "reasoning_chars": 226, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 13, "completion_tokens": 43, "finish": "stop", "content": "RedRed", "reasoning_chars": 166, "red": false, "pass_at_64": false}
+{"tag": "r13", "i": 14, "completion_tokens": 66, "finish": "stop", "content": "Red\n", "reasoning_chars": 261, "red": true, "pass_at_64": false}
+{"tag": "r13", "i": 15, "completion_tokens": 44, "finish": "stop", "content": "Red", "reasoning_chars": 181, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 16, "completion_tokens": 65, "finish": "stop", "content": "Red.", "reasoning_chars": 246, "red": true, "pass_at_64": false}
+{"tag": "r13", "i": 17, "completion_tokens": 49, "finish": "stop", "content": "Red", "reasoning_chars": 214, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 18, "completion_tokens": 42, "finish": "stop", "content": "Red", "reasoning_chars": 180, "red": true, "pass_at_64": true}
+{"tag": "r13", "i": 19, "completion_tokens": 38, "finish": "stop", "content": "Red", "reasoning_chars": 171, "red": true, "pass_at_64": true}
+{"tag": "r13", "summary": true, "n": 20, "median_completion_tokens": 52.5, "p90_completion_tokens": 68, "min": 35, "max": 78, "pass_at_64": 15, "red": 18}

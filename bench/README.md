@@ -4,7 +4,7 @@
 
 Every number in this repository's README and docs comes from a file under [`results/`](results), kept as the measuring tools wrote it. Each directory is named `<UTC timestamp>-<name>`; the timestamp is the earliest UTC time recorded in its files (a receipt's `created_utc`, a log line, a boot ID), or the time the files were archived when they record none. All measurements ran from 2026-12-05 to 2026-12-08 (UTC) on one machine: two RTX 5090s (32,607 MiB each, stock 575 W and 600 W limits) on PCIe 5 x8/x8, a Ryzen 7 9800X3D and 64 GB of DDR5.
 
-Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. From r11 the receipts come from its successor, sonde-llm 0.1.0, with the same commands; the second r11 run (`20261207T143908Z-qwen4-r11-q3`) used its commit `00c251d`, which changed the floor prompts and the prefill ramp (below). The rest come from the seven probes in this directory and from microbenchmarks, described below. From r13, the gate runs at sonde-llm commit `b97f9fd`, whose vision checks send a history of 33 distinct screenshots (one more than its default `min_images` of 32) and time the ingestion of 16 screenshots cold and warm (`live/image-ingest`): 86 checks, one more than the r12 gate's 85.
+Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. From r11 the receipts come from its successor, sonde-llm 0.1.0, with the same commands; the second r11 run (`20261207T143908Z-qwen4-r11-q3`) used its commit `00c251d`, which changed the floor prompts and the prefill ramp (below). The rest come from the eight probes in this directory and from microbenchmarks, described below, except `convert-report.json`, the report of `tools/quant_nvfp4_experts.py` on the r14 checkpoint. From r13, the gate runs at sonde-llm commit `b97f9fd`, whose vision checks send a history of 33 distinct screenshots (one more than its default `min_images` of 32) and time the ingestion of 16 screenshots cold and warm (`live/image-ingest`): 86 checks, one more than the r12 gate's 85. From r14, it runs at commit `0eb5501`, whose image-ingest check allows 512 completion tokens instead of 64 ([below](#reasoning-length-on-the-image-ingest-question)).
 
 ## What qualify measures
 
@@ -310,6 +310,86 @@ On the `r12py` boot, after its blocks ([`20261207T232346Z-qwen4-frontend`](resul
 
 Every answer named the right colour. The probe's per-process CPU seconds put the Rust frontend's time in its own process (`vllm-rs`): 44.9 and 64.3 CPU seconds on the cold 16-screenshot steps and 33.7 and 34.4 on their resends, which hit the prefix cache for 15,680 of about 16,465 prompt tokens. The largest host-memory drop was 1.52 and 1.53 GiB on the Rust boots and 0.79 GiB on the Python one. Each boot's log (`boot-grep-*.txt`) shows the encoder cache profiled with one image of the maximum size, a budget of 16,384 tokens (0.06 GiB) whatever the cap.
 
+### Release r14
+
+Release r14 is release r13 on another checkpoint: the published checkpoint with its 40 routed-expert shards replaced by shards that [`tools/quant_nvfp4_experts.py`](../tools/quant_nvfp4_experts.py) quantized from the BF16 release (`Qwen/Qwen4-35B-A3B`, revision `e45bb952`), which [`scripts/build-experts.sh`](../scripts/build-experts.sh) assembles. The image (r13), the launcher's settings, the KV format, the drafter and the kernels are r13's, and the new shards keep the published shards' tensor names, dtypes and shapes. On the measurement host the checkpoint's directory is `qwen4-35b-a3b-nvfp4a16-q46b`, so files name it or carry the label `q46b`.
+
+Its qualify boot (`20261208T071852Z-qwen4-r14`, boot log `boot-qualify.log.gz` from 07:15:34 UTC; `container.txt` records the image ID and the checkpoint directory before and after the probes) ran the launcher of this repository with the r13 image on the r14 checkpoint, measured with sonde-llm at commit `0eb5501`: the strict gate (`gate-r14`, PASS 86/0/0), the prefill probe, qualify with the gate attached (the README's receipt, `qualify.json`, created 07:18:52 UTC), an identity record, the known-answer, counting, two-turn and decode-agreement probes, and the image probe at the cap (`images-r14.jsonl`). sonde-llm `0eb5501` differs from `b97f9fd`, r13's, in one line: the `live/image-ingest` check allows 512 completion tokens instead of 64 ([below](#reasoning-length-on-the-image-ingest-question)); qualify's floor prompts and prefill ramp are r13's.
+
+| Run (UTC) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-08 07:18](results/20261208T071852Z-qwen4-r14/qualify.txt) | 505 / 494 | 331 / 1,344 | 267 / 2,088 | 178 / 2,939 | 200 / 3,185 | 856 | 297 / 4,717 |
+| r13 [2026-12-08 01:07](results/20261208T010733Z-qwen4-r13/qualify.txt) | 496 / 508 | 343 / 1,297 | 270 / 2,097 | 186 / 2,975 | 191 / 3,078 | 658 | 297 / 4,701 |
+
+| Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r14 2026-12-08 07:18 | 5.14 | 7.18 | 8.04 | 11.01 | 11.31 | 5.29 | 11.35 |
+| r13 2026-12-08 01:07 | 5.17 | 7.17 | 8.05 | 11.00 | 11.23 | 5.30 | 11.40 |
+
+| Tokens per step | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r14 2026-12-08 07:18 | 2.54 | 2.63 | 2.45 | 2.46 | 2.64 | 4.53 | 3.36 |
+| r13 2026-12-08 01:07 | 2.62 | 2.56 | 2.44 | 2.45 | 2.62 | 3.48 | 3.38 |
+
+| TTFT p50 / p99 (s) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r14 2026-12-08 07:18 | 0.10 / 0.10 | 0.12 / 0.40 | 0.13 / 0.74 | 0.14 / 1.46 | 0.19 / 1.41 | 0.10 / 0.10 | 0.34 / 0.56 |
+| r13 2026-12-08 01:07 | 0.10 / 0.10 | 0.13 / 0.39 | 0.13 / 0.74 | 0.23 / 1.45 | 0.24 / 1.47 | 0.07 / 0.07 | 0.69 / 0.85 |
+
+Per-stream p50 / aggregate decode (tok/s), the median engine step, the mean output tokens per step and the time to first token, one run of each release on its own boot. The step times differ by -0.7 to +0.8 %, unpaired: the new weights run the same kernels on tensors of the same shapes. The tokens per step follow the greedy text, which the new weights change; `ceiling@c1` is one request (4.53 against 3.48 tokens per step at a 5.29 against 5.30 ms step).
+
+| Prefill step | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `prefill@4k` | 4,164 | 0 | 4,164 | 0.18 | 22,908 | 602.6 | 5.13 | 3.08 |
+| `prefill@8k` | 8,264 | 2,240 | 6,024 | 0.27 | 22,769 | 633.3 | 5.16 | 3.24 |
+| `prefill@16k` | 16,458 | 6,720 | 9,738 | 0.43 | 22,653 | 497.8 | 5.13 | 2.54 |
+| `prefill@32k` | 32,891 | 15,680 | 17,211 | 0.77 | 22,509 | 537.6 | 5.09 | 2.72 |
+| `prefill@64k` | 65,709 | 31,360 | 34,349 | 1.52 | 22,535 | 605.0 | 5.18 | 3.12 |
+| `prefill@128k` | 131,480 | 64,960 | 66,520 | 3.02 | 22,043 | 546.0 | 5.24 | 2.84 |
+| `prefill@250k` | 256,737 | 129,920 | 126,817 | 6.11 | 20,767 | 489.1 | 5.25 | 2.56 |
+
+The appended prefill reads 20,767 to 22,908 tok/s (r13: 20,777 to 22,908), and the decode step stays between 5.09 and 5.25 ms from 4K to 256K tokens. The prefill probe read 23,158 tok/s median alone and 19,453 beside four streams (r13: 22,793 and 19,440).
+
+**Boot.** The boot log reports `Extended KV cache to 1849 blocks (12.34 GiB)` per card and `GPU KV cache size: 3,253,048 tokens` (12.41 times the 262,144-token window), the pool of the r11 and r12 qualify boots and one block per card above r13's. [`boot-grep.txt`](results/20261208T071852Z-qwen4-r14/boot-grep.txt) counts the same lines as r13's, and `jit-after-probes.txt` lists the same ten kernels compiled at their first use.
+
+**Identity and probes.** Five of the identity record's six greedy token-ID digests differ from r13's ([`identity.txt`](results/20261208T071852Z-qwen4-r14/identity.txt) against [r13's](results/20261208T010733Z-qwen4-r13/identity.txt); `count` is the same): the new weights change the greedy text. Known answers 72/72 (`--n 12 --concurrency 1,4`; r13: 70/72, two bold `**Canberra**` at four streams); counting 12/12 streams to 2,500 and 16/16 with churn; decode agreement 94.41 and 94.32 % with logprob gaps 0.0944 and 0.0883, p99 1.412 and 1.230 (r13: 94.26 and 94.48 %, 0.0927 and 0.0887). The two-turn probe at 16 streams found turn 2's tokens equal with and without turn 1 in the cache in 16 of 16 streams (largest top-1 logprob difference 0.085), with the same prompt-only cache reads as r13's run (`hits_cached=42560`, `PASS=False` on its hit check). Qualify's determinism check reads PASS.
+
+**Gate.** A history of 33 distinct screenshots read correctly (time to first token 0.25 s), and 16 screenshots of 1280x800 reached their first token in 1.52 s cold and 0.09 s warm; each effort alias renders as its target. The 257,530-token cold prompt reached its first token in 11.8 s (21,898 tok/s) and 0.23 s resent; with it decoding among 16 streams the aggregate read 4,593 tok/s against 4,980 for the short streams alone (r13: 4,903 against 5,001, one run each).
+
+**Images at the cap** (`image_cap_probe.py --cap 64 --bg 0 --repeat --ladder 1280x800:1,16,32,64`, no other requests): 1, 16, 32 and 64 screenshots of 1280x800 each answered with the right colour, first token after 0.12, 1.49, 2.97 and 5.98 s cold and 0.06 to 0.12 s on an identical resend; host available memory dropped by at most 0.94 GiB.
+
+#### KL against BF16 on the r14 checkpoint
+
+A boot of the r12 image on the r14 checkpoint (01:39:20 UTC, [`boot-r12q46b.log.gz`](results/20261208T013911Z-qwen4-4o6-kl-bf16/boot-r12q46b.log.gz): KV pool 3,253,048 tokens; `container-qwen4-35b-r12q46b.txt` records the image ID and the checkpoint directory), started by r12's launcher with only the checkpoint changed, scored against the BF16 records of the r12 measurement above (revision `849378c8`) by the same method. r13 and r14 run r12's kernels: r13 changes request handling only, and its identity record equals r12's. The quantizer read the BF16 weights at revision `e45bb952`. Its report, [`convert-report.json`](results/20261208T013911Z-qwen4-4o6-kl-bf16/convert-report.json), written on the machine that built the checkpoint, lists each shard's sha256 (the sums in `scripts/experts-r14.SHA256SUMS`) and, per layer and projection, the relative RMS weight error against BF16 (0.0823 to 0.0826), the share of block scales that took a clipping scale (22 %) or a Four-Over-Six scale (39 to 42 %), and the block scales the clamp at 448 changed (6,995 in all).
+
+| Comparison | Files | Mean KL (nats) | p95 | Top-1 (%) | Top-5 (%) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| r14 checkpoint against BF16, frozen | [`kl-r12q46b-vs-bf16.txt`](results/20261208T013911Z-qwen4-4o6-kl-bf16/kl-r12q46b-vs-bf16.txt) | 0.0202 | 0.0920 | 94.12 | 89.29 |
+| published checkpoint (r12) against BF16, frozen | [`kl-r12b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-r12b-vs-bf16.txt) | 0.0205 | 0.0949 | 95.46 | 89.00 |
+| r14 checkpoint against BF16, BF16-sampled | [`kl-sampled-r12q46b-vs-bf16.txt`](results/20261208T013911Z-qwen4-4o6-kl-bf16/kl-sampled-r12q46b-vs-bf16.txt) | 0.0455 | 0.2202 | 94.64 | 87.30 |
+| published checkpoint (r12) against BF16, BF16-sampled | [`kl-sampled-r12b-vs-bf16.txt`](results/20261207T224349Z-qwen4-r12-kl-bf16/kl-sampled-r12b-vs-bf16.txt) | 0.0475 | 0.2325 | 94.56 | 87.14 |
+
+| Category, r14 checkpoint (published checkpoint) | Mean KL (nats) | Top-1 (%) |
+| --- | ---: | ---: |
+| frozen: code / structured / math / prose | 0.0094 / 0.0133 / 0.0223 / 0.0467 (0.0087 / 0.0142 / 0.0214 / 0.0491) | 97.51 / 95.61 / 92.70 / 87.82 (97.33 / 96.54 / 94.65 / 91.67) |
+| sampled, thinking off: tool / math / code / chat | 0.0170 / 0.0121 / 0.0230 / 0.0912 (0.0138 / 0.0105 / 0.0237 / 0.1058) | 99.16 / 98.30 / 96.65 / 90.75 (99.33 / 98.08 / 96.97 / 89.92) |
+| sampled, thinking on: tool / math / code / chat | 0.0180 / 0.0148 / 0.0354 / 0.1054 (0.0203 / 0.0172 / 0.0361 / 0.1028) | 95.32 / 97.62 / 94.53 / 89.68 (95.79 / 97.20 / 94.68 / 89.78) |
+
+On the BF16-sampled corpus the mean KL falls by 4 %, most of it in chat without thinking (0.1058 to 0.0912); tool calls without thinking and chat with thinking rise. On the frozen corpus the mean is level, with top-1 agreement 1.3 points lower (about 23 of 1,718 positions): prose improves, math and code move the other way. Counting to 2,500 in 12 streams was exact in three runs on that boot (`count-qwen4-35b-r12q46b-*.jsonl`).
+
+#### Reasoning length on the image-ingest question
+
+The gate's `live/image-ingest` check sends 16 red screenshots of 1280x800 and asks "What color were all the screenshots? One word." at the server's default sampling and reasoning effort, and wants the answer `red` cold and warm. Up to sonde-llm `b97f9fd` it allowed 64 completion tokens, reasoning included; `0eb5501` allows 512, the budget of its other image checks. A confirm run under `b97f9fd` (`20261208T030647Z-qwen4-r14-confirm`, 03:06 to 03:24 UTC) booted each release afresh and ran the strict gate three times: r14 failed `image-ingest` on runs 2 and 3 and passed every other check (`gate-r14-*.txt`), r13 passed all three (`gate-r13-*.txt`); counting to 2,500 in 12 streams was exact twice on each.
+
+On two more fresh boots, [`ingest_len_probe.py`](ingest_len_probe.py) sent that question 20 times per release with 1,024 tokens allowed (`ingest-len-r14.jsonl`, `ingest-len-r13.jsonl`):
+
+| Release | Answers `red` | Completion tokens median / p90 / max | Within 64 tokens and `red` |
+| --- | ---: | ---: | ---: |
+| r14 | 20/20 | 64.5 / 116 / 116 | 10/20 |
+| r13 | 18/20 (two repeated the word: `RedRed`, `Red\n\n\nRed`) | 52.5 / 68 / 78 | 15/20 |
+
+r14 answers correctly and reasons longer before the one-word answer on this question.
+
 ## Paired screens
 
 A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g`, `cvb` against `r10v`, `nosk` against `r11s` and `r12py` against `r12c`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb`, `nosk` and `r12py` verdicts `undecided` on all seven. `r12py` changes the frontend, not the engine, so its screen is a regression guard. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
@@ -349,6 +429,9 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261207T224349Z-qwen4-r12-kl-bf16`](results/20261207T224349Z-qwen4-r12-kl-bf16) | Release r12 against BF16 (above): the boot log, `kl score` on the frozen corpus (`kl-r12b.json.gz`, `kl-r12b-vs-bf16.*`) against the BF16 record (`kl-ref-bf16.json.gz`), the BF16-sampled comparison (`kl-sampled-r12b-vs-bf16.*`), and both corpora's BF16 floors (`kl-bf16b-vs-bf16.*`, `kl-sampled-bf16b-vs-bf16.*`). |
 | [`20261207T232346Z-qwen4-frontend`](results/20261207T232346Z-qwen4-frontend) | Checks on the `r12py` screen boot (the r12 image on the Python frontend), after its blocks (named by the start of the effort check; the files record no time): `efforts-r12py.jsonl` (each `reasoning_effort` value), `images-r12py.jsonl` (`image_cap_probe.py` at the cap of 16) and `r12py-boot-grep.txt` ([above](#python-frontend-against-the-rust-frontend)). |
 | [`20261208T010733Z-qwen4-r13`](results/20261208T010733Z-qwen4-r13) | Image r13, the served image: bake record. From its qualify boot (20261208T010331Z): the vLLM boot log and `boot-grep.txt`, `container-env.txt`, gate PASS 86/0/0, qualify (sonde-llm `b97f9fd`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams, decode agreement twice and the image probe at the cap of 64. |
+| [`20261208T013911Z-qwen4-4o6-kl-bf16`](results/20261208T013911Z-qwen4-4o6-kl-bf16) | The r14 checkpoint against BF16 ([above](#kl-against-bf16-on-the-r14-checkpoint)): the quantizer's report (`convert-report.json`), the boot log of the r12 image on that checkpoint, its pool and container records, `kl score` on the frozen corpus (`kl-r12q46b.json.gz`, `kl-r12q46b-vs-bf16.*`) against the r12 directory's BF16 record, the BF16-sampled comparison (`kl-sampled-r12q46b-vs-bf16.*`), and counting to 2,500 in 12 streams three times. |
+| [`20261208T030647Z-qwen4-r14-confirm`](results/20261208T030647Z-qwen4-r14-confirm) | Fresh boots of r14 and r13 under sonde-llm `b97f9fd`: three strict gates and two counting runs each, the container records, and on two more boots the image-ingest question 20 times per release (`ingest-len-*.jsonl`, [above](#reasoning-length-on-the-image-ingest-question)). |
+| [`20261208T071852Z-qwen4-r14`](results/20261208T071852Z-qwen4-r14) | Release r14, the served release: from its qualify boot (20261208T071520Z), the vLLM boot log and `boot-grep.txt`, `container.txt` and `container-env.txt`, gate PASS 86/0/0, qualify (sonde-llm `0eb5501`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams, decode agreement twice and the image probe at the cap of 64. No bake record: r14 runs the r13 image. |
 
 ### Screen arms
 
@@ -482,6 +565,15 @@ Screenshot histories against the per-prompt image cap: each step sends one conve
 | `probe-img128.jsonl`, `probe-img64.jsonl`, `probe-img128py.jsonl` (imgcap directory) | `--cap 128` or `64 --bg 0 --repeat --ladder 1280x800:1,4,16 --ladder 1920x1080:1,4` | 5/5 each ([above](#python-frontend-against-the-rust-frontend)) |
 | `images-r12py.jsonl` (frontend directory) | `--cap 16 --bg 0 --repeat --ladder 1280x800:1,4,16,17` | 4/4: 17 screenshots returned the cap's 400 |
 | `images-r13.jsonl` (r13 directory) | `--cap 64 --bg 0 --repeat --ladder 1280x800:1,16,32,64` | 4/4 |
+| `images-r14.jsonl` (r14 directory) | `--cap 64 --bg 0 --repeat --ladder 1280x800:1,16,32,64` | 4/4 |
+
+### `ingest_len_probe.py`
+
+How long the served model reasons before answering the gate's image-ingest question: N user turns, each one solid red 1280x800 PNG and "Screenshot k of the app.", each answered "Noted.", then "What color were all the screenshots? One word.", sent non-streamed with the server's default sampling and reasoning effort and `--max-tokens` (default 1,024) in place of the gate's budget. Per sample it records the completion tokens, the content, whether the content is `red` (the gate's rule: the trimmed word, case and trailing punctuation ignored) and whether it would pass at 64 tokens; a summary line gives the median and p90 completion tokens. It sends identical images where the gate salts each, so the prefix cache serves every sample after the first.
+
+| File | Arguments | Result |
+| --- | --- | --- |
+| `ingest-len-r14.jsonl`, `ingest-len-r13.jsonl` (r14 confirm directory) | `<base>/v1 r14` or `r13`, defaults (`--n 20 --images 16 --max-tokens 1024 --concurrency 4`) | `red` 20/20 and 18/20; median 64.5 and 52.5 completion tokens |
 
 ## Gated DeltaNet replay microbenchmark
 

@@ -1,0 +1,1 @@
+sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf /srv/qwen5090/fast/models/qwen4-35b-a3b-nvfp4a16-q46b
