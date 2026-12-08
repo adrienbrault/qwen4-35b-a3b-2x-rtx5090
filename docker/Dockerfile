@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r12 -t qwen4-35b-a3b-dflash2:r12 docker/
+# to docker/overlay/:  docker build --target r13 -t qwen4-35b-a3b-dflash2:r13 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -39,7 +39,11 @@
 #                   generators/make_conv1d_blockn_overlay.py), both on through ENV.
 #   r12 2026-12-07  the Humming MoE w13 GEMM without stream-K: each output rounded once from fp32 instead of bf16
 #                   slice adds with unordered atomics (fused_humming_moe.py from generators/make_humming_nosk_overlay.py),
-#                   on through ENV. The last stage is the served release.
+#                   on through ENV.
+#   r13 2026-12-08  reasoning_effort aliases for vLLM's Python frontend: the Qwen4 renderer maps minimal, medium and
+#                   max onto low, high and xhigh (renderers/qwen4.py from generators/make_effort_alias_overlay.py), on
+#                   through ENV. The Python frontend and the image cap are launcher settings (scripts/serve.sh). The
+#                   last stage is the served release.
 # Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
 # base digest below is the only image they fit.
 
@@ -241,5 +245,23 @@ RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r12 \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r12" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r12 AS r13
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+COPY overlay/r13/qwen4.py ${V}/renderers/qwen4.py
+COPY overlay/r13/SHA256SUMS /usr/local/share/flan-qwen4/SHA256SUMS-r13
+# reasoning_effort aliases on the Python frontend (generators/make_effort_alias_overlay.py): the checkpoint's encoder
+# accepts low, high, xhigh and off, so minimal, medium and max returned a 400 there; the renderer now maps them onto low,
+# high and xhigh after its own none -> off. The frontend and the image cap are launcher settings (scripts/serve.sh).
+# FLAN_QWEN4_EFFORT_ALIASES=0 gives back r12's renderer.
+ENV FLAN_QWEN4_EFFORT_ALIASES=1
+RUN cd "${V}" && sha256sum -c /usr/local/share/flan-qwen4/SHA256SUMS-r13 \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" renderers/qwen4.py \
+    && grep -q "make_effort_alias_overlay.py" renderers/qwen4.py \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r13" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
