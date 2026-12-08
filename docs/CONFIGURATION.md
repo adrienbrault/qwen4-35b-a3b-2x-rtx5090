@@ -2,7 +2,7 @@
 
 # Configuration: switches and rollback images
 
-The served configuration is release r14: image r13 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on the checkpoint whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoint r14 introduced, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
+The served configuration is release r15: image r13 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on the checkpoint [`scripts/build-fp8-experts.sh`](../scripts/build-fp8-experts.sh) assembles: r14's, whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16, with the experts of layers 15-24 in FP8. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoints r14 and r15 introduced, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
 
 ## Run-time switches
 
@@ -31,7 +31,7 @@ The overlays read these environment variables when vLLM starts. The image's `ENV
 
 `FLAN_CAND_SAMPLE` needs batch-sharded sampling (`--enable-batch-sharded-sampling`, which the launcher passes for images labelled r6 or later) and tensor parallel 2; on any other step it leaves the batch-sharded sampler in charge. Steps with logprobs, structured output, penalties, logit bias or top-k above 256 always take the batch-sharded sampler.
 
-Each switch's "other values" give back the code path of the image before the change, but an image with one switch off was not measured as a whole: the measured configuration without r14's checkpoint is release r13 (the published checkpoint, above), without r13's changes release r12 (the r12 image with the Rust frontend and an image cap of 16, below), without r12's change release r11 (the r11 image with this launcher), without r11's changes release r10 (the r10 image with this launcher), without r10's changes release r9 (the r8 image with this launcher), without r8's replay the r7 image below, and without the r7 changes the r6 image.
+Each switch's "other values" give back the code path of the image before the change, but an image with one switch off was not measured as a whole: the measured configuration without r15's FP8 layers is release r14 (r14's checkpoint, above), without r14's checkpoint release r13 (the published checkpoint, above), without r13's changes release r12 (the r12 image with the Rust frontend and an image cap of 16, below), without r12's change release r11 (the r11 image with this launcher), without r11's changes release r10 (the r10 image with this launcher), without r10's changes release r9 (the r8 image with this launcher), without r8's replay the r7 image below, and without the r7 changes the r6 image.
 
 ## Launcher settings since r9
 
@@ -63,6 +63,16 @@ Release r14 changes no image file and no launcher flag: it serves another checkp
 
 To serve r13 as it was measured, set `MODEL_DIR=$BASE_MODEL_DIR` in `scripts/host.env`; the image and launcher stay as they are. A rollback to an earlier image below also takes the published checkpoint, which every release before r14 served.
 
+## FP8 experts since r15
+
+Release r15 changes no image file and no launcher flag either: its checkpoint is r14's with the routed experts of layers 15-24 in FP8.
+
+| Setting | r15 | r14 | Measured |
+| --- | --- | --- | --- |
+| `MODEL_DIR` | the checkpoint [`scripts/build-fp8-experts.sh`](../scripts/build-fp8-experts.sh) assembles from r14's: the routed-expert shards of layers 15-24 quantized from `Qwen/Qwen4-35B-A3B` BF16 by [`tools/quant_fp8_experts.py`](../tools/quant_fp8_experts.py) (FP8 E4M3 weights, one FP32 scale per output channel) and checked against [`scripts/experts-r15-fp8.SHA256SUMS`](../scripts/experts-r15-fp8.SHA256SUMS), and a second quantization group in `config.json` that declares them with dynamic per-token FP8 activations, which the Humming MoE backend runs in BF16. Mean KL to BF16 0.0178 nats on the frozen corpus and 0.0376 on the BF16-sampled one, a KV pool of 2,823,765 tokens, and engine steps 3.0 to 5.1 % longer than r14's (2026-12-08) | `R14_MODEL_DIR`: the checkpoint `scripts/build-experts.sh` assembles; 0.0202 and 0.0455 nats, 3,253,048 tokens | KL [`qwen4-fp8-kl-bf16`](../bench/results/20261208T094105Z-qwen4-fp8-kl-bf16), both checkpoints on the r13 image; screen [`verdict-p10-vs-q14`](../bench/results/20261206T085640Z-qwen4-screens/verdict-p10-vs-q14.md); r15 qualify boot [`qwen4-r15`](../bench/results/20261208T112112Z-qwen4-r15) |
+
+To serve r14 as it was measured, set `MODEL_DIR=$R14_MODEL_DIR` in `scripts/host.env`; the image and launcher stay as they are. r15's strict gate fails the `chat-canberra` check, which r14's passes ([the near-tie](../bench/README.md#the-chat-canberra-near-tie)).
+
 ## Rollback images
 
 Each stage of [`docker/Dockerfile`](../docker/Dockerfile) is the complete image of one release. Build an earlier one with its target and serve it by image ID. Started this way with r12's two launcher settings (above), the r12 image is release r12, the rollback for r13; the r11 image is release r11, the r10 image is release r10, and the r8 image is release r9:
@@ -90,4 +100,4 @@ The launcher reads the image's `org.opencontainers.image.version` label: for r6 
 
 The IDs are those of the measured images ([bake records](../bench/results/20261208T010733Z-qwen4-r13/bake.json)); a rebuild from `docker/` gives the same files at the same paths under a different ID. A rebuild's first boot compiles its kernels into a new cache directory, since the launcher keys the cache by image ID.
 
-Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment with `--kv-cache-dtype fp8` and without `HUMMING_CACHE_DIR`; the r9 qualify boot ran this launcher without `HUMMING_CACHE_DIR`, the r10, r11 and r12 qualify boots ran it with the Rust frontend and an image cap of 16, the r13 qualify boot ran it as it is on the published checkpoint, and the r14 qualify boot ran it as it is on the r14 checkpoint. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label; its frontend and image cap follow the settings above, not the label.
+Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment with `--kv-cache-dtype fp8` and without `HUMMING_CACHE_DIR`; the r9 qualify boot ran this launcher without `HUMMING_CACHE_DIR`, the r10, r11 and r12 qualify boots ran it with the Rust frontend and an image cap of 16, the r13 qualify boot ran it as it is on the published checkpoint, and the r14 and r15 qualify boots ran it as it is on their own checkpoints. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label; its frontend and image cap follow the settings above, not the label.
