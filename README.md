@@ -181,7 +181,7 @@ Every optimization layered onto `vllm/vllm-openai:qwen4` ([Dockerfile](docker/Do
 
 | Part | Details |
 | --- | --- |
-| GPUs | <ul><li>Two NVIDIA RTX 5090 (`32,607 MiB` GDDR7 each), PCIe Gen5 x8/x8, no NVLink</li><li>Stock power limits (`575 W` and `600 W`); power draw not logged</li></ul> |
+| GPUs | <ul><li>Two NVIDIA RTX 5090 (`32,607 MiB` GDDR7 each), PCIe Gen5 x8/x8, **PCIe P2P enabled**, no NVLink</li><li>Stock power limits (`575 W` and `600 W`); power draw not logged</li></ul> |
 | Host and memory | <ul><li>AMD Ryzen 7 9800X3D, 64 GB DDR5 (`61,824 MiB` visible)</li><li>`~32 GiB` pinned shared memory for the FP8 n-gram table, leaving `7.7–7.8 GiB` available during the `r15` gate run</li></ul> |
 
 ## Method, caveats and repository map
