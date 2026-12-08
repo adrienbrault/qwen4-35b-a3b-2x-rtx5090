@@ -134,43 +134,25 @@ Newest first. All other sections describe release `r15`. The top five rows (`202
 
 <!-- sonde-llm:progression:start variant=base -->
 
-| Measured (UTC) | Model | Image | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT p50 c1 (s) | TTFT p50 c16 (s) | KV pool | Receipt |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 2026-12-08 11:21 | qwen4-35b-a3b | r13 | 521.5 (511.7) | 1,258.9 (309.3) | 2,018.5 (247.8) | 2,794.9 (178.5) | 0.10 | 0.14 | 2,823,765 | `e458c699` |
-| 2026-12-08 07:18 | qwen4-35b-a3b | r13 | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10 | 0.14 | 3,253,048 | `19111833` |
-| 2026-12-08 01:07 | qwen4-35b-a3b | r13 | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10 | 0.23 | 3,251,289 | `a17a4d11` |
-| 2026-12-07 19:00 | qwen4-35b-a3b | r12 | 501.7 (495.8) | 1,328.7 (335.9) | 2,088.2 (263.4) | 2,918.4 (178.8) | 0.10 | 0.14 | 3,253,048 | `a490b405` |
-| 2026-12-07 14:42 | qwen4-35b-a3b | r11 | 501.0 (480.9) | 1,324.9 (324.9) | 2,115.5 (260.4) | 2,917.0 (179.0) | 0.10 | 0.18 | 3,253,048 | `f9fbd3b2` |
-| 2026-12-07 10:16 | qwen4-35b-a3b | r11 | 670.4 (608.0) | 1,536.0 (372.8) | 2,418.9 (301.9) | 3,413.6 (226.9) | 0.10 | 0.22 | 3,253,048 | `e6b70fdd` |
-| 2026-12-07 04:17 | qwen4-35b-a3b | r10 | 690.1 (673.3) | 1,634.7 (402.9) | 2,417.8 (307.5) | 3,415.4 (214.2) | 0.10 | 0.22 | — | `d88b3ff2` |
-| 2026-12-06 22:40 | qwen4-35b-a3b | r8 | 655.2 (634.8) | 1,613.4 (376.6) | 2,460.6 (301.8) | 3,422.4 (224.4) | 0.10 | 0.15 | — | `55e16f08` |
-| 2026-12-06 20:30 | qwen4-35b-a3b | r7 | 662.4 (618.5) | 1,629.8 (390.1) | 2,374.9 (305.8) | 3,170.3 (209.3) | 0.10 | 0.22 | — | `03ce8972` |
-| 2026-12-06 20:23 | qwen4-35b-a3b | r8 | 597.0 (562.9) | 1,616.3 (402.2) | 2,463.3 (311.9) | 3,379.6 (224.2) | 0.10 | 0.15 | — | `b44ef1aa` |
-| 2026-12-06 17:27 | qwen4-35b-a3b | r7 | 615.8 (635.8) | 1,684.9 (434.9) | 2,320.3 (287.0) | 3,249.4 (210.8) | 0.10 | 0.15 | — | `3de03f33` |
-| 2026-12-06 13:23 | qwen4-35b-a3b | r6 | 623.8 (580.1) | 1,597.3 (410.8) | 2,288.6 (279.4) | 3,061.6 (197.8) | 0.10 | 0.24 | — | `a87b12de` |
-| 2026-12-06 12:01 | qwen4-35b-a3b | r5 | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10 | 0.31 | — | `6ecf0f28` |
-| 2026-12-06 02:29 | qwen4-35b-a3b | r4 | 600.7 (612.0) | 1,400.9 (337.1) | 2,034.1 (277.7) | 3,116.4 (207.3) | 0.10 | 0.23 | — | `5008058a` |
+| Release | Floor c1 | Floor c4 | Floor c8 | Floor c16 | TTFT c1 / c16 | Prefill | KV pool | Description |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **r15**<br>`2026-12-08` | 521.5 (511.7) | 1,258.9 (309.3) | 2,018.5 (247.8) | 2,794.9 (178.5) | 0.10 / 0.14 s | 21.8k | 2.82M | FP8 experts on layers 15–24; sampled KL `0.0455 → 0.0376` ([Qualify][qualify-r15] · [Verdict][verdict-p10]) |
+| **r14**<br>`2026-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10 / 0.14 s | 22.3k | 3.25M | Four-Over-Six NVFP4 experts; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
+| **r13**<br>`2026-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10 / 0.23 s | 22.3k | 3.25M | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
+| **r12**<br>`2026-12-07` | 501.7 (495.8) | 1,328.7 (335.9) | 2,088.2 (263.4) | 2,918.4 (178.8) | 0.10 / 0.14 s | 22.7k | 3.25M | Humming MoE `w13` without stream-K (deterministic fp32 rounding) ([Qualify][qualify-r12] · [Verdict][verdict-nosk]) |
+| **r11** (new floor)<br>`2026-12-07` | 501.0 (480.9) | 1,324.9 (324.9) | 2,115.5 (260.4) | 2,917.0 (179.0) | 0.10 / 0.18 s | 22.6k | 3.25M | Re-qualified on writing/reasoning-only floor prompts ([Qualify][qualify-r11]) |
+| **r11**<br>`2026-12-07` | 670.4 (608.0) | 1,536.0 (372.8) | 2,418.9 (301.9) | 3,413.6 (226.9) | 0.10 / 0.22 s | 22.6k | 3.25M | Single GDN speculative slot (`+24.2 %` KV pool) + batch conv tile ([Slots][verdict-gs] · [Conv][verdict-cvb]) |
+| **r10**<br>`2026-12-07` | 690.1 (673.3) | 1,634.7 (402.9) | 2,417.8 (307.5) | 3,415.4 (214.2) | 0.10 / 0.22 s | 23.3k | 2.62M | Full-width split-K (`+1.8–4.8 %`), drafter skinny GEMMs, pinned AR table ([Widths][verdict-midw] · [Qualify][qualify-r10]) |
+| **r9**<br>`2026-12-06` | 655.2 (634.8) | 1,613.4 (376.6) | 2,460.6 (301.8) | 3,422.4 (224.4) | 0.10 / 0.15 s | 23.2k | 2.62M | NVFP4 KV on 10 QSA layers (`+51 %` KV pool) ([Verdict][verdict-r9] · [Qualify][qualify-dir]) |
+| **r8**<br>`2026-12-06` | 597.0 (562.9) | 1,616.3 (402.2) | 2,463.3 (311.9) | 3,379.6 (224.2) | 0.10 / 0.15 s | 23.5k | 1.73M | Gated DeltaNet state replay at 5–16 streams (`c16 +4.7 %`) ([Verdict][verdict-r8] · [Qualify][qualify-r8]) |
+| **r7**<br>`2026-12-06` | 615.8 (635.8) | 1,684.9 (434.9) | 2,320.3 (287.0) | 3,249.4 (210.8) | 0.10 / 0.15 s | 23.4k | 1.73M | Candidate-exchange sampling + `K + 1` drafter query rows (`c16 +4.5 %`) ([Verdict][verdict-r7] · [Qualify][qualify-r7]) |
+| **r6**<br>`2026-12-06` | 623.8 (580.1) | 1,597.3 (410.8) | 2,288.6 (279.4) | 3,061.6 (197.8) | 0.10 / 0.24 s | 23.5k | 1.73M | NVFP4 drafter `lm_head` + batch-sharded sampling (`c4–c16 +6.0–6.7 %`) ([Verdict][verdict-r6] · [Qualify][qualify-r6]) |
+| **r5**<br>`2026-12-06` | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10 / 0.31 s | 23.4k | 1.75M | SM120 split-K `hc` + verify GEMMs + split-KV drafter (`c1–c8 +5.8–8.1 %`) ([Verdict][verdict-r5] · [Qualify][qualify-r5]) |
+| **r4**<br>`2026-12-06` | 600.7 (612.0) | 1,400.9 (337.1) | 2,034.1 (277.7) | 3,116.4 (207.3) | 0.10 / 0.23 s | 23.4k | 1.75M | First served DFlash2 image (`+29 %` c1 vs 3-token MTP¹) ([Qualify][qualify-r4]) |
 
-Floor columns hold the floor cell's decode aggregate with its per-stream decode p50 in parentheses (tok/s); TTFT is the p50 at that concurrency. Receipt is the first eight hex digits of the receipt file's sha256.
+Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`); Prefill is mean appended prefill (`tok/s`) across the depth ramp; TTFT is p50 (`c1 / c16`).
 
 <!-- sonde-llm:progression:end -->
-
-Each stage below was gated on paired alternating-block screens or KL checks before promotion ([methodology](bench/README.md#paired-screens) · [rollbacks](docs/CONFIGURATION.md)).
-
-| Stage | What changed | Key effect vs previous stage | Evidence |
-| --- | --- | --- | --- |
-| **r15** | FP8 routed experts on layers 15–24 (`−13.2 %` KV pool) | Sampled KL `0.0455 → 0.0376`; steps `+3.0–5.1 %` | [Verdict][verdict-p10] · [KL][kl-r15-sampled-txt] · [Qualify][qualify-r15] |
-| **r14** | Four-Over-Six NVFP4 routed experts (data-free) | Sampled KL `0.0475 → 0.0455`; step & pool flat | [KL][kl-bf16-sampled-txt] · [Qualify][qualify-r14] |
-| **r13** | Python frontend, 64-image cap, effort aliases | 16-image TTFT `35–45 s → 1.5 s`; decode steps flat | [Verdict][verdict-r12py] · [Qualify][qualify-r13] |
-| **r12** | Humming MoE `w13` GEMM without stream-K | Deterministic fp32 rounding; steps within `±0.6 %` | [Verdict][verdict-nosk] · [Qualify][qualify-r12] |
-| **r11** | Single GDN speculative slot + batch conv tile | KV pool `+24.2 %`; `c4` `+2.1 %`, `c1` `−1 %` | [Slots][verdict-gs] · [Conv][verdict-cvb] · [Qualify][qualify-r11] |
-| **r10** | Full-width split-K + drafter skinny GEMMs + AR table | `c3–c14` `+1.8–4.8 %`; `c1` `+0.6–1.5 %` | [Widths][verdict-midw] · [Drafter][verdict-sdr] · [Qualify][qualify-r10] |
-| **r9** | NVFP4 KV cache on the 10 QSA layers | KV pool `+51 %` (`1.73M → 2.62M`); steps flat | [Verdict][verdict-r9] · [Qualify][qualify-dir] |
-| **r8** | Gated DeltaNet state replay (5–16 streams) | `c16` `+4.7 %`, `c8` `+1.0 %` | [Verdict][verdict-r8] · [Qualify][qualify-r8] |
-| **r7** | Candidate-exchange sampling + `K + 1` query rows | `c8` `+2.8 %`, `c16` `+4.5 %` | [Verdict][verdict-r7] · [Qualify][qualify-r7] |
-| **r6** | NVFP4 drafter `lm_head` + batch-sharded sampling | `c4–c16` `+6.0–6.7 %`, `c1` `+2.9 %` | [Verdict][verdict-r6] · [Qualify][qualify-r6] |
-| **r5** | SM120 split-K `hc` + verify GEMMs + split-KV drafter | `c1–c8` `+5.8–8.1 %` | [Verdict][verdict-r5] · [Qualify][qualify-r5] |
-| **r4** | DFlash2 drafter (`7/4` drafts) + SM120 decode tables | `c1` fresh `+29 %` vs 3-token MTP¹ | [Qualify][qualify-r4] |
 
 ¹ Pre-DFlash2 baseline on unmodified `vllm/vllm-openai:qwen4` with 3-token MTP (2026-12-05 `23:28 UTC`): `474 tok/s` c1 fresh, `2,750 tok/s` c16 fresh, `3,682 tok/s` c16 cached code ([MTP qualify][mtp-qualify]).
 
