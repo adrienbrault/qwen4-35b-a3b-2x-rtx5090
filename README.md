@@ -12,7 +12,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
   - [AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24)
-    - Data-free quantization from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 (Apache-2.0; [Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint))
+    - Data-free quantization from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16
     - FP8 routed experts on layers 15–24
     - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) routed experts on the other 30 layers
     - FP8 n-gram table (host RAM), BF16 elsewhere
