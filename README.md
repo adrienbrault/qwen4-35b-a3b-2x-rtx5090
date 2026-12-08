@@ -11,8 +11,8 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 **Goal.** Run many coding agents concurrently on two RTX 5090s and 64 GB RAM, balancing quality, speed, and concurrency.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (Apache-2.0): data-free quantization directly from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 — FP8 routed experts on layers 15–24, [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
-  - Paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
+  - [AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (Apache-2.0): data-free quantization directly from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 — FP8 routed experts on layers 15–24, [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
+  - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
   - `vllm/vllm-openai:qwen4` (TP2) built to image `r13` with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
   - Served release `r15` runs that image on vLLM's Python frontend with NVFP4 KV cache and Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
@@ -158,11 +158,11 @@ Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`)
 
 ## Served configuration
 
-[`scripts/serve.sh`](scripts/serve.sh) launches release `r15` (image `r13`, `sha256:a2a0276c…`) on `127.0.0.1:18022` with all overlays enabled via image environment variables ([switches and rollbacks](docs/CONFIGURATION.md)).
+[scripts/serve.sh](scripts/serve.sh) launches release `r15` (image `r13`, `sha256:a2a0276c…`) on `127.0.0.1:18022` with all overlays enabled via image environment variables ([switches and rollbacks](docs/CONFIGURATION.md)).
 
 | Item | Setting |
 | --- | --- |
-| Checkpoint | <ul><li>[`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`), downloaded by `scripts/fetch.sh` and verified against `SHA256SUMS`</li><li>Quantized directly from `Qwen/Qwen4-35B-A3B` BF16 (`c93e56b8`): FP8 routed experts on layers 15–24, Four-Over-Six NVFP4 on the other 30, FP8 n-gram table, BF16 elsewhere (reproducible from the checkpoint repo's `recipe/` or `tools/`)</li></ul> |
+| Checkpoint | <ul><li>[AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`), downloaded by `scripts/fetch.sh` and verified against `SHA256SUMS`</li><li>Quantized directly from `Qwen/Qwen4-35B-A3B` BF16 (`c93e56b8`): FP8 routed experts on layers 15–24, Four-Over-Six NVFP4 on the other 30, FP8 n-gram table, BF16 elsewhere (reproducible from the checkpoint repo's `recipe/` or `tools/`)</li></ul> |
 | Parallelism | <ul><li>TP2 across both RTX 5090 cards (no NVLink)</li><li>FlashInfer PCIe IPC all-reduce (`--disable-custom-all-reduce`, `VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1`) with a fixed tactic table</li></ul> |
 | Request and cache | <ul><li>`262,144` max context (`245,760` client window + `16,384` margin), `16` concurrent slots</li><li>`nvfp4` KV cache on the 10 QSA layers (`2,823,765` tokens, `10.77×` window), `fp8` indexer cache, `bf16` drafter KV</li><li>Prefix caching enabled with `cached_tokens` reported (`--enable-prefix-caching --enable-prompt-tokens-details`)</li></ul> |
 | Scheduling | <ul><li>Async scheduling and chunked prefill (`--async-scheduling --enable-chunked-prefill`)</li><li>`8,192`-token max batch budget paired with `--long-prefill-token-threshold 2048`</li></ul> |
