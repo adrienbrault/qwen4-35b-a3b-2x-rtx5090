@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # Starts the served recipe: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor parallel 2
-# on two RTX 5090s, image r12 built from docker/. Each setting carries the reason it is on. This machine's paths come
+# on two RTX 5090s, image r13 built from docker/. Each setting carries the reason it is on. This machine's paths come
 # from the environment (scripts/host.env.example lists them; copy it to scripts/host.env and `. scripts/host.env`):
 #   MODEL_DIR    the checkpoint (scripts/fetch.sh), mounted read-only
 #   DRAFT_DIR    the DFlash2 drafter (scripts/fetch-dflash2.sh), mounted read-only
@@ -18,7 +18,7 @@ NAME=qwen4-35b-a3b
 PORT=18022
 # The recipe image, resolved to its image ID: the cache below is keyed by the ID, and a tag can move under a measured
 # recipe. QWEN4_IMAGE overrides it; serve-kit preflight reads it from the profile's env, since it does not run the $(...).
-IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r12)}
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r13)}
 [[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2; exit 1; }
 IMAGE_SHA256=${IMAGE#sha256:}
 # One cache per image: a compile cache shared across images can load a stale ahead-of-time artifact.
@@ -56,6 +56,9 @@ mkdir -p "$CACHE_DIR"
 # Image r12 needs no flag either; one change is on through the image's ENV: the Humming MoE w13 GEMM without stream-K
 # (FLAN_HUMMING_W13_NO_STREAM_K=1; each output rounded once from fp32, the same on every run).
 # -e FLAN_HUMMING_W13_NO_STREAM_K=0 turns it off (r11's path).
+# Image r13 needs no flag either; one change is on through the image's ENV: the Qwen4 renderer maps reasoning_effort
+# minimal, medium and max onto low, high and xhigh (FLAN_QWEN4_EFFORT_ALIASES=1), which the Python frontend below needs.
+# -e FLAN_QWEN4_EFFORT_ALIASES=0 turns it off (r12's renderer).
 DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]]}'
 R6_FLAGS=()
 VERSION=${QWEN4_IMAGE_VERSION:-$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$IMAGE")}
@@ -79,9 +82,12 @@ DOCKER=(
   # Humming (the NVFP4 MoE kernels) defaults to ~/.humming/cache, also outside it: every boot would recompile every MoE
   # kernel. Its cubins are keyed by the full kernel source, compiler flags and header mtimes (humming/jit/compiler.py).
   -e HUMMING_CACHE_DIR=/root/.cache/humming
-  # Qwen4 recipe (recipes.vllm.ai): the Rust frontend; on the measurement host's Inkling-2-Mini vLLM recipe it gave the
-  # same token IDs and a lower time to first token.
-  -e VLLM_USE_RUST_FRONTEND=1
+  # vLLM's Python frontend (release r13) in place of the Qwen4 recipe's Rust frontend: on 2026-12-07 the Rust frontend
+  # took 35-45 s cold and 17-19 s warm to preprocess 16 screenshots of 1280x800 and the Python frontend 1.5 s and
+  # 0.08 s, with the engine step unchanged in a three-pair screen. Its encoder rejects reasoning_effort minimal, medium
+  # and max, which the r13 image's renderer maps onto low, high and xhigh (see above). -e VLLM_USE_RUST_FRONTEND=1 is
+  # r12's frontend.
+  -e VLLM_USE_RUST_FRONTEND=0
   # TP all-reduce over FlashInfer's PCIe IPC kernel: RTX 5090s have no NVLink, and on the Inkling-2-Mini day-0 image
   # vLLM's custom all-reduce had no sm_120 code and this kernel beat NCCL.
   -e VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1
@@ -125,8 +131,10 @@ VLLM=(
   --async-scheduling
   # A long prompt prefills in chunks between decode steps instead of stalling every stream.
   --enable-chunked-prefill
-  # Agents resend every screenshot in the history: the cap must exceed the profile's min_images.
-  --limit-mm-per-prompt '{"image":16}'
+  # Agents resend every screenshot in the history: the cap must exceed the profile's min_images (sonde-llm's preflight:
+  # 32). 64 (r13; 16 before) costs no KV pool: vLLM profiles the encoder cache with one maximum-size image whatever the
+  # cap.
+  --limit-mm-per-prompt '{"image":64}'
   # Reasoning is returned in reasoning_content, apart from the answer.
   --reasoning-parser qwen4
   # Tool calls come back structured, and the model decides when to call one.
