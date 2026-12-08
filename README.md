@@ -11,7 +11,10 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 **Goal.** Run many coding agents concurrently on two RTX 5090s and 64 GB RAM, balancing quality, speed, and concurrency.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (Apache-2.0): data-free quantization directly from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 — FP8 routed experts on layers 15–24, [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
+  - [AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (Apache-2.0, quantized data-free from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16; [Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)):
+    - FP8 routed experts on layers 15–24
+    - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) routed experts on the other 30 layers
+    - FP8 n-gram table (host RAM), BF16 elsewhere
   - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
   - `vllm/vllm-openai:qwen4` (TP2) built to image `r13` with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
