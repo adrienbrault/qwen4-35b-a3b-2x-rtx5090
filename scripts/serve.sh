@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Starts the served recipe: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor parallel 2
-# on two RTX 5090s, image r13 built from docker/. Each setting carries the reason it is on. This machine's paths come
-# from the environment (scripts/host.env.example lists them; copy it to scripts/host.env and `. scripts/host.env`):
-#   MODEL_DIR    the checkpoint (scripts/fetch.sh), mounted read-only
+# Starts the served recipe, release r14: Qwen4-35B-A3B with the DFlash2 drafter in one detached vLLM container, tensor
+# parallel 2 on two RTX 5090s, image r13 built from docker/, on the checkpoint scripts/build-experts.sh assembles. Each
+# setting carries the reason it is on. This machine's paths come from the environment (scripts/host.env.example lists
+# them; copy it to scripts/host.env and `. scripts/host.env`):
+#   MODEL_DIR    the checkpoint (scripts/build-experts.sh; the published one from scripts/fetch.sh is release r13's),
+#                mounted read-only
 #   DRAFT_DIR    the DFlash2 drafter (scripts/fetch-dflash2.sh), mounted read-only
 #   CACHE_ROOT   compile and kernel caches, one directory per image ID below it
 #   QWEN4_IMAGE  the image ID (sha256:...); default: the ID of the tag docker/README.md builds
@@ -24,8 +26,14 @@ IMAGE_SHA256=${IMAGE#sha256:}
 # One cache per image: a compile cache shared across images can load a stale ahead-of-time artifact.
 CACHE_ROOT=${CACHE_ROOT:-$HOME/.cache/qwen4-35b-a3b}
 CACHE_DIR=$CACHE_ROOT/vllm-$IMAGE_SHA256
-# The checkpoint, mounted read-only.
-MODEL_DIR=${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16}
+# The checkpoint, mounted read-only. Release r14 (2026-12-08): primitive-ai/Qwen4-35B-A3B-NVFP4A16 (revision 038c3e15)
+# with its 40 routed-expert shards quantized from the BF16 release (Qwen/Qwen4-35B-A3B, revision e45bb952) by
+# tools/quant_nvfp4_experts.py: per 16-value block, the block scale with the lowest squared weight error among min-max,
+# ten clipping scales and four Four-Over-Six scales, gate and up on one global scale; data-free, the same tensor names,
+# dtypes, shapes and kernels, the same KV pool. Mean KL to BF16 0.0202 and 0.0455 nats against the published
+# checkpoint's 0.0205 and 0.0475 (the README's Numbers). scripts/build-experts.sh assembles it. MODEL_DIR set to the
+# published checkpoint (scripts/fetch.sh) serves release r13.
+MODEL_DIR=${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16-4o6}
 # RadixArk's DFlash2 drafter for this model (revision cb9d9b21, scripts/fetch-dflash2.sh), mounted read-only at
 # /qwen4-dflash2: vLLM picks the DFlash2 speculator only when the drafter path it is given contains "dflash".
 DRAFT_DIR=${DRAFT_DIR:-$HOME/models/Qwen4-35B-A3B-Dflash2}
