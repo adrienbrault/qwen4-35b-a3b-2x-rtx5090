@@ -3,18 +3,19 @@
 # Builds the checkpoint of release r14: the published checkpoint (primitive-ai/Qwen4-35B-A3B-NVFP4A16, scripts/fetch.sh)
 # with its 40 routed-expert shards replaced by shards that tools/quant_nvfp4_experts.py quantizes from the BF16 release,
 # Qwen/Qwen4-35B-A3B at a pinned revision: Four-Over-Six block scales with an 11-step clipping search, data-free.
-#   scripts/build-experts.sh    (BASE_MODEL_DIR: the fetched checkpoint; MODEL_DIR: the checkpoint to build)
-# 1. Quantizes into EXPERTS_DIR (default: MODEL_DIR-experts, beside MODEL_DIR). The BF16 experts are read by HTTP range
+# Release r15's checkpoint (scripts/build-fp8-experts.sh) is built from this one, which also serves r14 again.
+#   scripts/build-experts.sh    (BASE_MODEL_DIR: the fetched checkpoint; R14_MODEL_DIR: the checkpoint to build)
+# 1. Quantizes into EXPERTS_DIR (default: R14_MODEL_DIR-experts, beside it). The BF16 experts are read by HTTP range
 #    requests, one layer (1.5 GiB) at a time, 60 GiB in all, and not stored; the 40 shards take 16.9 GiB. A rerun skips
 #    the finished layers. The r14 build spent about 5 min reading and 36 min quantizing with 4 threads (JOBS).
 # 2. Compares the 40 shards with scripts/experts-r14.SHA256SUMS, those of the r14 build. numpy adds each block's float32
 #    error in an order that can depend on the CPU and the numpy build, so a near-tie between two block-scale candidates
 #    can resolve the other way; the build has not been repeated on another machine. On a mismatch the script stops and
 #    names the shards; ALLOW_MISMATCH=1 builds anyway, a checkpoint that differs from r14's and was not measured.
-# 3. Assembles MODEL_DIR.new: every file of BASE_MODEL_DIR except the 40 expert shards, as hard links (copies across
+# 3. Assembles R14_MODEL_DIR.new: every file of BASE_MODEL_DIR except the 40 expert shards, as hard links (copies across
 #    filesystems), and the 40 quantized shards; checks every tensor of the index for the published dtype and shape and
-#    the 40 shards' sha256; writes .source; then moves it to MODEL_DIR. Nothing is written into BASE_MODEL_DIR. The hard
-#    links share files with it: replace MODEL_DIR with this script, never edit a file in it.
+#    the 40 shards' sha256; writes .source; then moves it to R14_MODEL_DIR. Nothing is written into BASE_MODEL_DIR. The
+#    hard links share files with it: replace R14_MODEL_DIR with this script, never edit a file in it.
 # Needs python3 with numpy (PYTHON), curl, and the Hugging Face Hub (the BF16 repository is not gated).
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -22,7 +23,7 @@ BF16_REPO=Qwen/Qwen4-35B-A3B
 BF16_REV=e45bb9529f2e6c3f4c2c91984926a3e1619f296d
 BASE_SOURCE=primitive-ai/Qwen4-35B-A3B-NVFP4A16@038c3e1511a2a0548b84b5f4ca9f39ecac157e18
 BASE=${BASE_MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16}
-OUT=${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16-4o6}
+OUT=${R14_MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-NVFP4A16-4o6}
 WORK=${EXPERTS_DIR:-$OUT-experts}
 SUMS=$ROOT/scripts/experts-r14.SHA256SUMS
 PY=${PYTHON:-python3}
@@ -34,7 +35,7 @@ b=$(real "$BASE"); o=$(real "$OUT"); w=$(real "$WORK")
 for x in "$o" "$w"; do
     [[ $x != "$b" && $x != "$b"/* && $b != "$x"/* ]] || { echo "$x overlaps BASE_MODEL_DIR ($b)" >&2; exit 1; }
 done
-[[ $o != "$w" ]] || { echo "EXPERTS_DIR and MODEL_DIR must differ" >&2; exit 1; }
+[[ $o != "$w" ]] || { echo "EXPERTS_DIR and R14_MODEL_DIR must differ" >&2; exit 1; }
 
 # 1. Quantize (resumable).
 mkdir -p "$WORK"
@@ -109,4 +110,4 @@ if [[ -e $OUT ]]; then mv "$OUT" "$OUT.old"; fi
 mv "$OUT.new" "$OUT"
 rm -rf "$OUT.old"
 echo "built $OUT: $(cat "$OUT/.source")"
-echo "serve it with MODEL_DIR=$OUT scripts/serve.sh; $WORK holds the quantizer's report and can be removed"
+echo "release r14: serve it with MODEL_DIR=$OUT scripts/serve.sh; scripts/build-fp8-experts.sh builds release r15 from it; $WORK holds the quantizer's report and can be removed"

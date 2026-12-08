@@ -1,0 +1,226 @@
+{
+ "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+ "format": "fp8-e4m3 channel scales (float-quantized)",
+ "layers": [
+  {
+   "layer": 15,
+   "file": "experts-layer15.safetensors",
+   "sha256": "ecb30952ca26983c0aa43b2baa24887e976497b57d3aa4f13ee9ecb20e373362",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.5,
+   "quant_s": 5.0,
+   "gate_proj": {
+    "rel_err": 0.02636680655589487,
+    "rel_err_max": 0.026458749500831092
+   },
+   "up_proj": {
+    "rel_err": 0.026385473840889045,
+    "rel_err_max": 0.02647874951269823
+   },
+   "down_proj": {
+    "rel_err": 0.026267288916005913,
+    "rel_err_max": 0.026350326164355255
+   }
+  },
+  {
+   "layer": 16,
+   "file": "experts-layer16.safetensors",
+   "sha256": "155f4bb1e2833c3f5533374b534e405c92cb47b10af85ffd8e76f3ca30ebe31d",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.4,
+   "quant_s": 5.1,
+   "gate_proj": {
+    "rel_err": 0.026383463080222387,
+    "rel_err_max": 0.026470850227607468
+   },
+   "up_proj": {
+    "rel_err": 0.026393941642407104,
+    "rel_err_max": 0.026506371423071357
+   },
+   "down_proj": {
+    "rel_err": 0.026268690808157164,
+    "rel_err_max": 0.02635115704934127
+   }
+  },
+  {
+   "layer": 17,
+   "file": "experts-layer17.safetensors",
+   "sha256": "2cc010b057c12b5ed91d11e600de337a85b9c9202c314a382c4a104cca0da1ed",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 5.0,
+   "quant_s": 5.0,
+   "gate_proj": {
+    "rel_err": 0.026373268953434066,
+    "rel_err_max": 0.026503817188763337
+   },
+   "up_proj": {
+    "rel_err": 0.026390435490243946,
+    "rel_err_max": 0.02648186629921626
+   },
+   "down_proj": {
+    "rel_err": 0.026232802934073318,
+    "rel_err_max": 0.026331312853385053
+   }
+  },
+  {
+   "layer": 18,
+   "file": "experts-layer18.safetensors",
+   "sha256": "448e585477f6676a09cbe882611215d97f009e8654568d87c579dce7789eb0fb",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.7,
+   "quant_s": 4.9,
+   "gate_proj": {
+    "rel_err": 0.026321019907429744,
+    "rel_err_max": 0.0264612841713947
+   },
+   "up_proj": {
+    "rel_err": 0.026348766861630516,
+    "rel_err_max": 0.026476911789030822
+   },
+   "down_proj": {
+    "rel_err": 0.026189370974822514,
+    "rel_err_max": 0.026329320679388837
+   }
+  },
+  {
+   "layer": 19,
+   "file": "experts-layer19.safetensors",
+   "sha256": "1e4049e7bfba3a85fc8944f6c1a6f65d273659b200856bf77a6e6d389e024c70",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 5.1,
+   "quant_s": 5.0,
+   "gate_proj": {
+    "rel_err": 0.026407966807167498,
+    "rel_err_max": 0.026472012224248914
+   },
+   "up_proj": {
+    "rel_err": 0.026415225521220748,
+    "rel_err_max": 0.026493327683019662
+   },
+   "down_proj": {
+    "rel_err": 0.026279023804305395,
+    "rel_err_max": 0.02636493678054956
+   }
+  },
+  {
+   "layer": 20,
+   "file": "experts-layer20.safetensors",
+   "sha256": "24fd726baa4a2b71795e1098bc415f60c9fd08d72132965b8fbc483dbde173a0",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.3,
+   "quant_s": 4.6,
+   "gate_proj": {
+    "rel_err": 0.02641418107833475,
+    "rel_err_max": 0.026495477509717324
+   },
+   "up_proj": {
+    "rel_err": 0.026429358547773403,
+    "rel_err_max": 0.026505319852210277
+   },
+   "down_proj": {
+    "rel_err": 0.02626789295316761,
+    "rel_err_max": 0.026347987852479812
+   }
+  },
+  {
+   "layer": 21,
+   "file": "experts-layer21.safetensors",
+   "sha256": "b83180b488ee4a820b5be85b3a7a778151ed23db02b0ae6b3f375eb9091408a6",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.7,
+   "quant_s": 4.7,
+   "gate_proj": {
+    "rel_err": 0.026389774173684356,
+    "rel_err_max": 0.026474742340360995
+   },
+   "up_proj": {
+    "rel_err": 0.02640433539393574,
+    "rel_err_max": 0.02649257326519394
+   },
+   "down_proj": {
+    "rel_err": 0.026253640403805914,
+    "rel_err_max": 0.02633152800505301
+   }
+  },
+  {
+   "layer": 22,
+   "file": "experts-layer22.safetensors",
+   "sha256": "803389ab813ed5880bde9efbd4d72eb146a03348a0e457aff3d0eec4c6ae4cc4",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.3,
+   "quant_s": 4.8,
+   "gate_proj": {
+    "rel_err": 0.026353793641444953,
+    "rel_err_max": 0.02648011545278697
+   },
+   "up_proj": {
+    "rel_err": 0.026363395985740837,
+    "rel_err_max": 0.026476308465351685
+   },
+   "down_proj": {
+    "rel_err": 0.026208745968000078,
+    "rel_err_max": 0.02634213289167944
+   }
+  },
+  {
+   "layer": 23,
+   "file": "experts-layer23.safetensors",
+   "sha256": "cd859b064459b80bece9cfd66e279a85eab3bef724b8a17d4ccafc160f23a9d1",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.8,
+   "quant_s": 4.6,
+   "gate_proj": {
+    "rel_err": 0.02636886832927051,
+    "rel_err_max": 0.0264951292737574
+   },
+   "up_proj": {
+    "rel_err": 0.0263819011350605,
+    "rel_err_max": 0.026484861369903502
+   },
+   "down_proj": {
+    "rel_err": 0.026230640657145317,
+    "rel_err_max": 0.026356034660832126
+   }
+  },
+  {
+   "layer": 24,
+   "file": "experts-layer24.safetensors",
+   "sha256": "b7b8b7a03c569b3d45de98dd7ec0eb4e2fef799b5baacda968c4a3d13713cb44",
+   "bytes": 808667632,
+   "source": "Qwen/Qwen4-35B-A3B@e45bb9529f2e6c3f4c2c91984926a3e1619f296d+fp8-channel",
+   "requests": 24,
+   "fetch_s": 4.5,
+   "quant_s": 4.5,
+   "gate_proj": {
+    "rel_err": 0.0263995700908422,
+    "rel_err_max": 0.026505677061909785
+   },
+   "up_proj": {
+    "rel_err": 0.026397438847925933,
+    "rel_err_max": 0.026476398036016736
+   },
+   "down_proj": {
+    "rel_err": 0.02626941975706014,
+    "rel_err_max": 0.02634517369241399
+   }
+  }
+ ]
+}
