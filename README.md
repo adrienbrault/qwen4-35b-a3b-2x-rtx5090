@@ -33,7 +33,9 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 ## Numbers
 
-Measured on 2026-12-08 UTC (`11:21 UTC`) on the qualify boot of release `r15` (image `r13`, `sha256:a2a0276c…`, Python frontend, NVFP4 KV, FP8 experts on layers 15–24) at stock GPU power limits (`575 W` / `600 W`) and temperature zero. Per-stream decode is median first-to-last token rate; aggregate decode is summed over the concurrent overlap window. [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
+Measured on 2026-12-08 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
+
+Benchmarks bracket real coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (65K cached-code prompts, where speculative acceptance peaks).
 
 <p align="center">
   <img src="docs/img/decode.svg" alt="Decode throughput: aggregate output tok/s at 1, 4, 8 and 16 streams for floor, floor + long context, and cached code" width="49%" />
