@@ -1,0 +1,239 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r14rel46p10",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.017799042509076903,
+  "p95_kl": 0.0901268975460813,
+  "max_kl": 0.6910188833497315,
+  "top1_agreement": 0.9481955762514552,
+  "top5_agreement": 0.9002328288707663,
+  "mean_abs_delta_logprob": 0.0966623464919867,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.007447933500225665,
+      "top1_agreement": 0.9804270462633452
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.016795310912154766,
+      "top1_agreement": 0.9343065693430657
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.04121115223388359,
+      "top1_agreement": 0.8942307692307693
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.015317007209237893,
+      "top1_agreement": 0.9584295612009238
+    }
+  ],
+  "worst": [
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 261,
+      "kl": 0.6910188833497315,
+      "token": " other",
+      "context": "\n        let counts = word_counts(\"The cat saw the",
+      "reference_top": [
+        {
+          "token": " CAT",
+          "prob": 0.376
+        },
+        {
+          "token": " cat",
+          "prob": 0.332
+        },
+        {
+          "token": " dog",
+          "prob": 0.228
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " dog",
+          "prob": 0.675
+        },
+        {
+          "token": " cat",
+          "prob": 0.219
+        },
+        {
+          "token": " CAT",
+          "prob": 0.049
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 150,
+      "kl": 0.4660563609361966,
+      "token": " Tomorrow",
+      "context": " \"wind_kmh\": 22}\nAssistant:",
+      "reference_top": [
+        {
+          "token": " {\"",
+          "prob": 0.352
+        },
+        {
+          "token": " Tomorrow",
+          "prob": 0.188
+        },
+        {
+          "token": " Yes",
+          "prob": 0.095
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " Tomorrow",
+          "prob": 0.461
+        },
+        {
+          "token": " Yes",
+          "prob": 0.103
+        },
+        {
+          "token": " The",
+          "prob": 0.097
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 150,
+      "kl": 0.3681809361909779,
+      "token": " enclosed",
+      "context": "-shaped bay can amplify the range to many metres, while an",
+      "reference_top": [
+        {
+          "token": " almost",
+          "prob": 0.846
+        },
+        {
+          "token": " enclosed",
+          "prob": 0.147
+        },
+        {
+          "token": " inland",
+          "prob": 0.005
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " enclosed",
+          "prob": 0.556
+        },
+        {
+          "token": " almost",
+          "prob": 0.433
+        },
+        {
+          "token": " inland",
+          "prob": 0.009
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.34642498975411995,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " step",
+          "prob": 0.236
+        },
+        {
+          "token": " Process",
+          "prob": 0.183
+        },
+        {
+          "token": " Step",
+          "prob": 0.162
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.277
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.131
+        },
+        {
+          "token": " step",
+          "prob": 0.115
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 185,
+      "kl": 0.31507509115506205,
+      "token": "_re",
+      "context": " = available - quantity\n        return True\n\n    def to",
+      "reference_top": [
+        {
+          "token": "_pick",
+          "prob": 0.271
+        },
+        {
+          "token": "_re",
+          "prob": 0.211
+        },
+        {
+          "token": "_csv",
+          "prob": 0.1
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "_re",
+          "prob": 0.372
+        },
+        {
+          "token": "_csv",
+          "prob": 0.155
+        },
+        {
+          "token": "_dict",
+          "prob": 0.057
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Builds the checkpoint of release r14: the published checkpoint (primitive-ai/Qwen4-35B-A3B-NVFP4A16, scripts/fetch.sh)
+# Builds the checkpoint of release r14: the published checkpoint (primitive-ai/Qwen4-35B-A3B-NVFP4A16, scripts/fetch.sh base)
 # with its 40 routed-expert shards replaced by shards that tools/quant_nvfp4_experts.py quantizes from the BF16 release,
 # Qwen/Qwen4-35B-A3B at a pinned revision: Four-Over-Six block scales with an 11-step clipping search, data-free.
 # Release r15's checkpoint (scripts/build-fp8-experts.sh) is built from this one, which also serves r14 again.
@@ -29,7 +29,7 @@ SUMS=$ROOT/scripts/experts-r14.SHA256SUMS
 PY=${PYTHON:-python3}
 
 [[ $(cat "$BASE/.source" 2>/dev/null) == "$BASE_SOURCE" ]] \
-    || { echo "$BASE/.source does not name $BASE_SOURCE: run scripts/fetch.sh first (BASE_MODEL_DIR)" >&2; exit 1; }
+    || { echo "$BASE/.source does not name $BASE_SOURCE: run scripts/fetch.sh base first (BASE_MODEL_DIR)" >&2; exit 1; }
 real() { "$PY" -I -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$1"; }
 b=$(real "$BASE"); o=$(real "$OUT"); w=$(real "$WORK")
 for x in "$o" "$w"; do

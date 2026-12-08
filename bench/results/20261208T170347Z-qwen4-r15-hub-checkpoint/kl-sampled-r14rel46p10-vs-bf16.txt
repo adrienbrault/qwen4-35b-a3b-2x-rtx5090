@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b (r14rel46p10) against reference qwen4-35b-a3b (bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0376 nats, p95 0.1824, max 4.7528; top-1 agreement 95.03 %, top-5 88.00 %; mean |Δ logprob| 0.0932 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0779  top-1 91.35 %
+  chat-think   4021 positions  mean KL 0.0819  top-1 90.75 %
+  code         4024 positions  mean KL 0.0216  top-1 96.82 %
+  code-think   4096 positions  mean KL 0.0280  top-1 94.80 %
+  math         2705 positions  mean KL 0.0104  top-1 98.23 %
+  math-think   3826 positions  mean KL 0.0128  top-1 97.78 %
+  tool          598 positions  mean KL 0.0163  top-1 99.50 %
+  tool-think   1046 positions  mean KL 0.0166  top-1 95.79 %
+  KL 4.7528 at tool-04-nothink token 39 "<|im_end|>" after "imperial\n</parameter>\n</function>\n</tool_call>": reference "<|im_end|>" 1.000, "<tool_call>" 0.000, "\u{301}" 0.000 | candidate "<tool_call>" 0.991, "<|im_end|>" 0.009, "\u{1b}[" 0.000
+  KL 4.1346 at chat-04-think token 270 " bishop" after " a quarter to a third of the land, held the best": reference " jobs" 0.696, " offices" 0.290, "-paying" 0.003 | candidate " bishop" 0.635, " church" 0.265, " Church" 0.046
+  KL 3.7972 at chat-04-think token 46 " (" after ": social structure/inequality (three estates), fiscal crisis": reference " from" 0.901, " (" 0.095, "," 0.002 | candidate " (" 0.942, "," 0.047, " from" 0.010
+  KL 3.7708 at chat-04-nothink token 328 " against" after " costly wars—including significant financial and military support for the American Revolution": reference " in" 0.794, " against" 0.177, "—" 0.027 | candidate " against" 0.876, "—" 0.119, " in" 0.005
+  KL 3.7286 at chat-04-nothink token 504 " industrial" after " widespread starvation and resentment grew. The economic downturn also led to": reference " industrial" 0.892, " high" 0.065, " unemployment" 0.039 | candidate " high" 0.982, " industrial" 0.012, " unemployment" 0.005
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

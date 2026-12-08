@@ -11,7 +11,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 **Goal.** Run up to sixteen concurrent coding agents from one desktop box with 64 GB of host RAM and two 32 GB GPUs (`2 × 32,607 MiB`). Tensor parallelism shares one model copy across both cards to maximize the NVFP4 KV pool, prefix caching reuses growing agent histories, chunked prefill keeps decode responsive beside cold prompts, and RadixArk's DFlash2 drafter accelerates generation while the target model verifies every token.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [`primitive-ai/Qwen4-35B-A3B-NVFP4A16`](https://huggingface.co/primitive-ai/Qwen4-35B-A3B-NVFP4A16) (`038c3e15`, Apache-2.0) with its 40 routed-expert shards re-quantized from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 (`e45bb952`): FP8 on layers 15–24 and Four-Over-Six NVFP4 on the other 30 ([quantizers](tools)).
+  - [`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`, Apache-2.0): [`primitive-ai/Qwen4-35B-A3B-NVFP4A16`](https://huggingface.co/primitive-ai/Qwen4-35B-A3B-NVFP4A16) (`038c3e15`) with its 40 routed-expert shards re-quantized from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 (`e45bb952`): FP8 on layers 15–24 and Four-Over-Six NVFP4 on the other 30 ([quantizers](tools); outputs identical to the measured build, [Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
   - Paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (`cb9d9b21`, downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
   - `vllm/vllm-openai:qwen4` (`sha256:63a160da…`, TP2) built to image `r13` (`sha256:a2a0276c…`) with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
@@ -99,15 +99,13 @@ Requires x86-64 Linux, two RTX 5090s (32 GB each), 64 GB host RAM, CUDA 13 drive
 ```sh
 cp scripts/host.env.example scripts/host.env   # set BASE_MODEL_DIR, R14_MODEL_DIR, MODEL_DIR, DRAFT_DIR, CACHE_ROOT
 . scripts/host.env
-scripts/fetch.sh && scripts/fetch-dflash2.sh   # downloads pinned revisions (SHA-256 verified)
-scripts/build-experts.sh                       # r14 4/6 NVFP4 experts from BF16 (~40 min, writes 17 GiB)
-scripts/build-fp8-experts.sh                   # r15 FP8 experts on layers 15-24 (~10 s/layer, writes 7.5 GiB)
+scripts/fetch.sh && scripts/fetch-dflash2.sh   # r15 checkpoint and drafter at pinned revisions (SHA-256 verified)
 docker build --target r13 -t qwen4-35b-a3b-dflash2:r13 docker/
 scripts/serve.sh                               # listens on 127.0.0.1:18022 (no API key)
 docker logs -f qwen4-35b-a3b
 ```
 
-Set `MODEL_DIR=$R14_MODEL_DIR` to serve `r14` (full NVFP4, `3.25M` KV pool) or `MODEL_DIR=$BASE_MODEL_DIR` for `r13`.
+To rebuild the r15 checkpoint from source instead, run `scripts/fetch.sh base`, `scripts/build-experts.sh` (r14's 4/6 NVFP4 experts from BF16, about 40 min, writes 17 GiB) and `scripts/build-fp8-experts.sh` (FP8 experts on layers 15–24, about 10 s per layer, writes 7.5 GiB). Set `MODEL_DIR=$R14_MODEL_DIR` to serve `r14` (full NVFP4, `3.25M` KV pool; `scripts/fetch.sh r14` downloads it) or `MODEL_DIR=$BASE_MODEL_DIR` for `r13` (`scripts/fetch.sh base`).
 
 **Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-txt]).
 
@@ -182,7 +180,7 @@ Each stage below was gated on paired alternating-block screens or KL checks befo
 
 | Item | Setting |
 | --- | --- |
-| Checkpoint | <ul><li>`primitive-ai/Qwen4-35B-A3B-NVFP4A16` (`038c3e15`) with routed experts quantized from BF16 (`e45bb952`): layers 15–24 in FP8 (`tools/quant_fp8_experts.py`), other 30 layers in Four-Over-Six NVFP4 (`tools/quant_nvfp4_experts.py`)</li><li>Shards verified against [`scripts/experts-r15-fp8.SHA256SUMS`](scripts/experts-r15-fp8.SHA256SUMS) and [`scripts/experts-r14.SHA256SUMS`](scripts/experts-r14.SHA256SUMS)</li></ul> |
+| Checkpoint | <ul><li>[`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`), downloaded by `scripts/fetch.sh` and checked against its `SHA256SUMS`</li><li>`primitive-ai/Qwen4-35B-A3B-NVFP4A16` (`038c3e15`) with routed experts quantized from BF16 (`e45bb952`): layers 15–24 in FP8 (`tools/quant_fp8_experts.py`), other 30 layers in Four-Over-Six NVFP4 (`tools/quant_nvfp4_experts.py`)</li><li>Rebuilt shards verified against [`scripts/experts-r15-fp8.SHA256SUMS`](scripts/experts-r15-fp8.SHA256SUMS) and [`scripts/experts-r14.SHA256SUMS`](scripts/experts-r14.SHA256SUMS)</li></ul> |
 | Parallelism | <ul><li>TP2 across both RTX 5090 cards (no NVLink)</li><li>FlashInfer PCIe IPC all-reduce (`--disable-custom-all-reduce`, `VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1`) with a fixed tactic table</li></ul> |
 | Request and cache | <ul><li>`262,144` max context (`245,760` client window + `16,384` margin), `16` concurrent slots</li><li>`nvfp4` KV cache on the 10 QSA layers (`2,823,765` tokens, `10.77×` window), `fp8` indexer cache, `bf16` drafter KV</li><li>Prefix caching enabled with `cached_tokens` reported (`--enable-prefix-caching --enable-prompt-tokens-details`)</li></ul> |
 | Scheduling | <ul><li>Async scheduling and chunked prefill (`--async-scheduling --enable-chunked-prefill`)</li><li>`8,192`-token max batch budget paired with `--long-prefill-token-threshold 2048`</li></ul> |

@@ -4,7 +4,7 @@ Read this agreement before changing the repository. `AGENTS.md` is a symlink to 
 
 ## Scope
 
-This repository holds the serving recipe for Qwen4-35B-A3B (the `primitive-ai/Qwen4-35B-A3B-NVFP4A16` checkpoint) with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders, checkpoint build and serve-kit profile (`scripts/`), the expert quantizers (`tools/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r15: image r13 with NVFP4 KV on vLLM's Python frontend, on the checkpoint whose routed experts are quantized from BF16, FP8 on layers 15-24 (`scripts/build-fp8-experts.sh`) and NVFP4 on the other 30 (`scripts/build-experts.sh`, release r14's).
+This repository holds the serving recipe for Qwen4-35B-A3B (the `primitive-ai/Qwen4-35B-A3B-NVFP4A16` checkpoint) with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders, checkpoint build and serve-kit profile (`scripts/`), the expert quantizers (`tools/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r15: image r13 with NVFP4 KV on vLLM's Python frontend, on the checkpoint whose routed experts are quantized from BF16, FP8 on layers 15-24 (`scripts/build-fp8-experts.sh`) and NVFP4 on the other 30 (`scripts/build-experts.sh`, release r14's), published as `AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24` and downloaded by `scripts/fetch.sh`.
 
 ## Visibility
 

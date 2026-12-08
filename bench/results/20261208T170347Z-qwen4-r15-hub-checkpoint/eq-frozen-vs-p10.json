@@ -1,0 +1,239 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "r14p10",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r14rel46p10",
+  "reference_image_digest": "sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf",
+  "candidate_image_digest": "sha256:a2a0276c65734bdf5229562d688bcad9ea4bd73d15d5d02baf4450f994137bbf",
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 1.3011424662385642e-14,
+  "p95_kl": 0.0,
+  "max_kl": 2.2353627569978532e-11,
+  "top1_agreement": 1.0,
+  "top5_agreement": 1.0,
+  "mean_abs_delta_logprob": 0.0,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 3.9775138024872835e-14,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.0,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.0,
+      "top1_agreement": 1.0
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.0,
+      "top1_agreement": 1.0
+    }
+  ],
+  "worst": [
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 224,
+      "kl": 2.2353627569978532e-11,
+      "token": "0",
+      "context": " if level <= self.reorder_at.get(sku, ",
+      "reference_top": [
+        {
+          "token": "0",
+          "prob": 0.945
+        },
+        {
+          "token": "5",
+          "prob": 0.029
+        },
+        {
+          "token": "1",
+          "prob": 0.025
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "0",
+          "prob": 0.945
+        },
+        {
+          "token": "5",
+          "prob": 0.029
+        },
+        {
+          "token": "1",
+          "prob": 0.025
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 1,
+      "kl": 0.0,
+      "token": " data",
+      "context": "",
+      "reference_top": [
+        {
+          "token": " django",
+          "prob": 0.163
+        },
+        {
+          "token": " __",
+          "prob": 0.099
+        },
+        {
+          "token": " typing",
+          "prob": 0.068
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " django",
+          "prob": 0.163
+        },
+        {
+          "token": " __",
+          "prob": 0.099
+        },
+        {
+          "token": " typing",
+          "prob": 0.068
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 2,
+      "kl": 0.0,
+      "token": "classes",
+      "context": " data",
+      "reference_top": [
+        {
+          "token": "classes",
+          "prob": 0.927
+        },
+        {
+          "token": " import",
+          "prob": 0.008
+        },
+        {
+          "token": "_struct",
+          "prob": 0.006
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "classes",
+          "prob": 0.927
+        },
+        {
+          "token": " import",
+          "prob": 0.008
+        },
+        {
+          "token": "_struct",
+          "prob": 0.006
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 3,
+      "kl": 0.0,
+      "token": " import",
+      "context": " dataclasses",
+      "reference_top": [
+        {
+          "token": " import",
+          "prob": 1.0
+        },
+        {
+          "token": ".fields",
+          "prob": 0.0
+        },
+        {
+          "token": ".data",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " import",
+          "prob": 1.0
+        },
+        {
+          "token": ".fields",
+          "prob": 0.0
+        },
+        {
+          "token": ".data",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 4,
+      "kl": 0.0,
+      "token": " data",
+      "context": " dataclasses import",
+      "reference_top": [
+        {
+          "token": " data",
+          "prob": 0.98
+        },
+        {
+          "token": " as",
+          "prob": 0.011
+        },
+        {
+          "token": " replace",
+          "prob": 0.002
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " data",
+          "prob": 0.98
+        },
+        {
+          "token": " as",
+          "prob": 0.011
+        },
+        {
+          "token": " replace",
+          "prob": 0.002
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}
