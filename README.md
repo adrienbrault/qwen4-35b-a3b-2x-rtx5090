@@ -27,7 +27,11 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - **16** concurrent slots
   - **2,823,765** NVFP4 KV tokens (10.77× window)
 - **Enabled features** ([Served configuration](#served-configuration))
-  - DFlash2 speculative decoding (`7` drafts at 1–4 streams, `4` at 5–16), prefix caching with `cached_tokens` in usage, chunked prefill, vision up to 64 images per prompt, reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh` plus `minimal`/`medium`/`max` aliases), and automatic tool calls.
+  - DFlash2 speculative decoding (7 drafts at 1–4 streams, 4 at 5–16)
+  - Prefix caching with `cached_tokens` in usage and chunked prefill
+  - Vision up to 64 images per prompt
+  - Reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh` plus `minimal`/`medium`/`max` aliases)
+  - Automatic tool calls
 
 ## Numbers
 
