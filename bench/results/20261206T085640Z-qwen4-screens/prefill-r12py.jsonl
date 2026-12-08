@@ -1,0 +1,8 @@
+{"tag": "r12py", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.108, "prefill_tok_s": 21707, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r12py", "rep": 1, "prompt_tokens": 24048, "ttft_s": 1.037, "prefill_tok_s": 23196, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r12py", "rep": 2, "prompt_tokens": 24049, "ttft_s": 1.035, "prefill_tok_s": 23238, "bg": 0, "max_bg_gap_ms": null}
+{"tag": "r12py", "summary": true, "ctx": 32000, "bg": 0, "prefill_tok_s_median": 23196, "max_bg_gap_ms_median": null}
+{"tag": "r12py", "rep": 0, "prompt_tokens": 24048, "ttft_s": 1.242, "prefill_tok_s": 19369, "bg": 4, "max_bg_gap_ms": 99}
+{"tag": "r12py", "rep": 1, "prompt_tokens": 24049, "ttft_s": 1.24, "prefill_tok_s": 19399, "bg": 4, "max_bg_gap_ms": 99}
+{"tag": "r12py", "rep": 2, "prompt_tokens": 24049, "ttft_s": 1.241, "prefill_tok_s": 19386, "bg": 4, "max_bg_gap_ms": 103}
+{"tag": "r12py", "summary": true, "ctx": 32000, "bg": 4, "prefill_tok_s_median": 19386, "max_bg_gap_ms_median": 99}

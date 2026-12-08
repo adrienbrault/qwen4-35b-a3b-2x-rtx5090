@@ -1,0 +1,9 @@
+{"effort": "none", "status": 200, "reasoning_chars": 0, "answer": "391", "completion_tokens": 4, "finish": "stop"}
+{"effort": "minimal", "status": 400, "error": "{\"error\":{\"message\":\"unsupported reasoning_effort value: 'minimal', expected one of ('xhigh', 'high', 'low', 'off')\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"}
+{"effort": "low", "status": 200, "reasoning_chars": 14, "answer": "391", "completion_tokens": 17, "finish": "stop"}
+{"effort": "medium", "status": 400, "error": "{\"error\":{\"message\":\"unsupported reasoning_effort value: 'medium', expected one of ('xhigh', 'high', 'low', 'off')\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"}
+{"effort": "high", "status": 200, "reasoning_chars": 14, "answer": "391", "completion_tokens": 17, "finish": "stop"}
+{"effort": "xhigh", "status": 200, "reasoning_chars": 14, "answer": "391", "completion_tokens": 17, "finish": "stop"}
+{"effort": "max", "status": 400, "error": "{\"error\":{\"message\":\"unsupported reasoning_effort value: 'max', expected one of ('xhigh', 'high', 'low', 'off')\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"}
+{"effort": "off", "status": 400, "error": "{\"error\":{\"message\":\"1 validation error:\\n  {'type': 'literal_error', 'loc': 'body.reasoning_effort', 'msg': \\\"Input should be 'none', 'minimal', 'low', 'medium', 'high', 'xhigh' or 'max'\\\", 'input': "}
+{"effort": null, "status": 200, "reasoning_chars": 14, "answer": "391", "completion_tokens": 17, "finish": "stop"}

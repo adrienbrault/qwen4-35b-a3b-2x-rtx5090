@@ -2,9 +2,9 @@
 
 # Measurements
 
-Every number in this repository's README and docs comes from a file under [`results/`](results), kept as the measuring tools wrote it. Each directory is named `<UTC timestamp>-<name>`; the timestamp is the earliest UTC time recorded in its files (a receipt's `created_utc`, a log line, a boot ID), or the time the files were archived when they record none. All measurements ran from 2026-12-05 to 2026-12-07 (UTC) on one machine: two RTX 5090s (32,607 MiB each, stock 575 W and 600 W limits) on PCIe 5 x8/x8, a Ryzen 7 9800X3D and 64 GB of DDR5.
+Every number in this repository's README and docs comes from a file under [`results/`](results), kept as the measuring tools wrote it. Each directory is named `<UTC timestamp>-<name>`; the timestamp is the earliest UTC time recorded in its files (a receipt's `created_utc`, a log line, a boot ID), or the time the files were archived when they record none. All measurements ran from 2026-12-05 to 2026-12-08 (UTC) on one machine: two RTX 5090s (32,607 MiB each, stock 575 W and 600 W limits) on PCIe 5 x8/x8, a Ryzen 7 9800X3D and 64 GB of DDR5.
 
-Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. From r11 the receipts come from its successor, sonde-llm 0.1.0, with the same commands; the second r11 run (`20261207T143908Z-qwen4-r11-q3`) used its commit `00c251d`, which changed the floor prompts and the prefill ramp (below). The rest come from the six probes in this directory and from microbenchmarks, described below.
+Most files come from serve-kit, the author's serving-qualification harness, which is not part of this repository: `bench --mode qualify` (`qualify.json`/`.txt`), `gate --replay --strict` (`gate-*.json`/`.txt`), `measure` (one block of a paired speed screen, `<arm>-b0.txt`/`-b1.txt`), `verdict` (`verdict-*.md`/`.json`), `identity record` and `identity compare` (`identity*.json`/`.txt`), `kl record` and `kl score` (teacher-forced logprob records `kl-*.json.gz` and their comparisons `kl-*-vs-*.json`/`.txt`). Their files name the harness's own paths and the measurement host's name as recorded. From r11 the receipts come from its successor, sonde-llm 0.1.0, with the same commands; the second r11 run (`20261207T143908Z-qwen4-r11-q3`) used its commit `00c251d`, which changed the floor prompts and the prefill ramp (below). The rest come from the seven probes in this directory and from microbenchmarks, described below. From r13, the gate runs at sonde-llm commit `b97f9fd`, whose vision checks send a history of 33 distinct screenshots (one more than its default `min_images` of 32) and time the ingestion of 16 screenshots cold and warm (`live/image-ingest`): 86 checks, one more than the r12 gate's 85.
 
 ## What qualify measures
 
@@ -234,9 +234,85 @@ A boot of r12 through the release's starter (22:43:49 UTC, [`boot-r12b.log`](res
 
 The BF16 reference is deterministic (both repeats bit-identical). The gap combines the recipe's quantization (the NVFP4 routed experts, the FP8 n-gram table, NVFP4 KV on the sparse-attention layers) with kernel and parallelism differences (sm_120 at tensor parallel 2 against sm_80 at 4); this measurement does not separate them. NVFP4 KV on its own, against fp8 KV above, measured 0.0116 nats over a 0.0076 boot-to-boot floor. Chat and prose diverge most, as in that comparison.
 
+### Release r13
+
+Release r13 is the r13 image (stage r13 of [`docker/Dockerfile`](../docker/Dockerfile): the r12 image plus `reasoning_effort` aliases in the Qwen4 renderer) started by this repository's launcher with two settings changed from r12: vLLM's Python frontend (`VLLM_USE_RUST_FRONTEND=0`) and an image cap of 64 (`--limit-mm-per-prompt '{"image":64}'`). The checkpoint, KV format, drafter and kernels are r12's. Its qualify boot (`20261208T010733Z-qwen4-r13`, boot log `boot-qualify.log.gz` from 01:03:31 UTC) ran the launcher of this repository with the r13 image, measured with sonde-llm at commit `b97f9fd` (qualify's floor prompts and prefill ramp are those of the r12 run): the strict gate (`gate-r13`, PASS 86/0/0), the prefill probe, qualify with the gate attached (the README's receipt, `qualify.json`, created 01:07:33 UTC), an identity record, the known-answer, counting, two-turn and decode-agreement probes, and the image probe at the cap (`images-r13.jsonl`). `container-env.txt` records the container's `VLLM_USE_RUST_FRONTEND=0` and `FLAN_QWEN4_EFFORT_ALIASES=1`, and the boot log has no `Launching Rust frontend` line.
+
+| Run (UTC) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-08 01:07](results/20261208T010733Z-qwen4-r13/qualify.txt) | 496 / 508 | 343 / 1,297 | 270 / 2,097 | 186 / 2,975 | 191 / 3,078 | 658 | 297 / 4,701 |
+| r12 [2026-12-07 19:00](results/20261207T190025Z-qwen4-r12/qualify.txt) | 496 / 502 | 336 / 1,329 | 263 / 2,088 | 179 / 2,918 | 190 / 2,946 | 801 | 298 / 4,825 |
+
+| Step (ms) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r13 2026-12-08 01:07 | 5.17 | 7.17 | 8.05 | 11.00 | 11.23 | 5.30 | 11.40 |
+| r12 2026-12-07 19:00 | 5.18 | 7.21 | 8.05 | 11.07 | 11.35 | 5.35 | 11.34 |
+
+| Tokens per step | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r13 2026-12-08 01:07 | 2.62 | 2.56 | 2.44 | 2.45 | 2.62 | 3.48 | 3.38 |
+| r12 2026-12-07 19:00 | 2.59 | 2.60 | 2.41 | 2.43 | 2.57 | 4.27 | 3.44 |
+
+| TTFT p50 / p99 (s) | floor@c1 | floor@c4 | floor@c8 | floor@c16 | floor-long@c16 | ceiling@c1 | ceiling@c16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r13 2026-12-08 01:07 | 0.10 / 0.10 | 0.13 / 0.39 | 0.13 / 0.74 | 0.23 / 1.45 | 0.24 / 1.47 | 0.07 / 0.07 | 0.69 / 0.85 |
+| r12 2026-12-07 19:00 | 0.10 / 0.10 | 0.12 / 0.38 | 0.13 / 0.73 | 0.14 / 1.42 | 0.14 / 1.43 | 0.07 / 0.07 | 0.56 / 0.71 |
+
+Per-stream p50 / aggregate decode (tok/s), the median engine step, the mean output tokens per step and the time to first token; both runs draw the floor from the writing and reasoning categories, on different boots. The step times differ by -1.1 to +0.5 %. `ceiling@c1` is one request: its rate follows that request's tokens per step (3.48 against 4.27), at a step of 5.30 against 5.35 ms. The median time to first token at 16 fresh streams reads 0.23 s against 0.14 s, one run of each; the paired frontend screen below measures time to first token at 4 to 16 streams with 32K context, not this cell.
+
+| Prefill step | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `prefill@4k` | 4,145 | 0 | 4,145 | 0.18 | 22,908 | 442.0 | 5.19 | 2.29 |
+| `prefill@8k` | 8,237 | 2,240 | 5,997 | 0.26 | 22,811 | 523.3 | 5.19 | 2.69 |
+| `prefill@16k` | 16,437 | 6,720 | 9,717 | 0.43 | 22,580 | 579.2 | 5.16 | 2.98 |
+| `prefill@32k` | 32,752 | 15,680 | 17,072 | 0.76 | 22,496 | 480.9 | 5.21 | 2.48 |
+| `prefill@64k` | 65,435 | 31,360 | 34,075 | 1.51 | 22,555 | 440.0 | 5.19 | 2.29 |
+| `prefill@128k` | 130,831 | 64,960 | 65,871 | 3.00 | 21,954 | 596.6 | 5.23 | 3.05 |
+| `prefill@250k` | 255,657 | 129,920 | 125,737 | 6.05 | 20,777 | 590.9 | 5.31 | 3.12 |
+
+The appended prefill reads 20,777 to 22,908 tok/s (r12 at 19:00: 21,139 to 23,213), and the decode step stays between 5.16 and 5.31 ms from 4K to 256K tokens. The prefill probe read 22,793 tok/s median alone and 19,440 beside four streams (r12: 22,882 and 19,515).
+
+**Boot.** The boot log reports `Extended KV cache to 1848 blocks (12.34 GiB)` per card and `GPU KV cache size: 3,251,289 tokens` (12.40 times the 262,144-token window): one block per card and 1,759 tokens below r12's qualify boot. Boots of the r12 image in the image-cap run logged 3,253,048, 3,251,289 and 3,253,048 tokens ([`20261207T223234Z-qwen4-imgcap`](results/20261207T223234Z-qwen4-imgcap), `boot-grep-*.txt`), whatever their cap or frontend: the one-block difference occurs between boots of one configuration. [`boot-grep.txt`](results/20261208T010733Z-qwen4-r13/boot-grep.txt) counts the lines that show the earlier stages' changes at boot, as for r12; the r13 renderer logs no line.
+
+**Identity and probes.** The identity record's six greedy token-ID digests equal those of the r12 qualify boot ([`identity.txt`](results/20261208T010733Z-qwen4-r13/identity.txt) against [r12's](results/20261207T190025Z-qwen4-r12/identity.txt)). Known answers 70/72 (`--n 12 --concurrency 1,4`): both misses a bold `**Canberra**` at four streams (r12: 61/72, the same near-tie); counting 12/12 streams to 2,500 and 16/16 with churn; decode agreement 94.26 and 94.48 % with logprob gaps 0.0927 and 0.0887, p99 1.420 and 1.327 (r12: 94.21 and 94.70 %). The two-turn probe at 16 streams found turn 2's tokens equal with and without turn 1 in the cache in 16 of 16 streams (largest top-1 logprob difference 0.164), with the same prompt-only cache reads as r12's run (`hits_cached=42560`, `PASS=False` on its hit check). Qualify's determinism check reads PASS, as on r12.
+
+**Gate.** The vision checks ran at the r13 cap: a history of 33 distinct screenshots read correctly (time to first token 0.25 s), and 16 screenshots of 1280x800 reached their first token in 1.52 s cold and 0.10 s warm (15,680 tokens cached). The effort check sent the six declared efforts: `low`, `high` and `xhigh` each change the rendered prompt, and each alias renders as its target (`minimal` as `low`, `medium` as `high`, `max` as `xhigh`).
+
+**Images at the cap** (`image_cap_probe.py --cap 64 --bg 0 --repeat --ladder 1280x800:1,16,32,64`, no other requests): 1, 16, 32 and 64 screenshots of 1280x800 each answered with the right colour, first token after 0.12, 1.48, 2.97 and 5.98 s cold and 0.06 to 0.11 s on an identical resend; host available memory dropped by at most 1.32 GiB (64 screenshots, 65,664 prompt tokens).
+
+#### Python frontend against the Rust frontend
+
+r13's launcher settings were screened on the r12 image, 2026-12-07 22:47 to 23:22 UTC, as arms `r12c` (release r12 as served, Rust frontend) and `r12py` (the same with `VLLM_USE_RUST_FRONTEND=0`), three alternating pairs, default profile ([`verdict-r12py-vs-r12c`](results/20261206T085640Z-qwen4-screens/verdict-r12py-vs-r12c.md); step time, positive when `r12py`'s steps are shorter):
+
+| Shape | `r12py` against `r12c` |
+| --- | ---: |
+| code, 1 stream | +1.19 % |
+| prose, 1 stream | +0.68 % |
+| code, 4 streams at 32K | +0.36 % |
+| code, 8 streams at 32K | -0.69 % |
+| prose, 8 streams | +0.30 % |
+| code, 16 streams at 32K | +0.20 % |
+| prose, 16 streams | +0.36 % |
+
+The verdict reads `undecided` on all seven shapes (outcome `MORE`). The median time to first token per block read 0.094 to 0.096 s (`r12c`) and 0.099 to 0.102 s (`r12py`) for code at one stream with 2K context, and 0.41 to 0.52 s and 0.43 to 0.45 s for code at 16 streams with 32K each (`r12c-b*.txt`, `r12py-b*.txt`). The prefill probe read 23,062 and 23,196 tok/s alone, 19,494 and 19,386 beside four streams (`prefill-r12c.jsonl`, `prefill-r12py.jsonl`). The `r12py` boot reported a pool of 3,253,048 tokens (`r12py-boot-grep.txt` in the frontend directory).
+
+On the `r12py` boot, after its blocks ([`20261207T232346Z-qwen4-frontend`](results/20261207T232346Z-qwen4-frontend)): `efforts-r12py.jsonl` sent "What is 17 * 23? Answer with the number." at temperature 0 with each `reasoning_effort` the request model accepts, plus `off` and none sent. `none`, `low`, `high`, `xhigh` and none sent answered 391; `minimal`, `medium` and `max` returned 400 from the chat template (`unsupported reasoning_effort value: ... expected one of ('xhigh', 'high', 'low', 'off')`), and `off` returned 400 from the request model. These three 400s are what the r13 renderer's aliases remove. `images-r12py.jsonl` ran the image probe at r12's cap of 16: 1, 4 and 16 screenshots answered correctly (16 in 1.50 s cold, 0.08 s warm), and 17 returned the cap's 400.
+
+**Image preprocessing** ([`20261207T223234Z-qwen4-imgcap`](results/20261207T223234Z-qwen4-imgcap), 2026-12-07 22:32 to 22:43 UTC): three boots of the r12 image with no other requests, `img128` and `img64` on the Rust frontend with caps of 128 and 64, `img128py` on the Python frontend with a cap of 128, each running `image_cap_probe.py --bg 0 --repeat --ladder 1280x800:1,4,16 --ladder 1920x1080:1,4`. Time to first token, cold and on an identical resend (s):
+
+| Screenshots | Rust, `img128` | Rust, `img64` | Python, `img128py` |
+| --- | ---: | ---: | ---: |
+| 1 × 1280x800 | 0.16 / 0.07 | 0.15 / 0.08 | 0.18 / 0.06 |
+| 4 × 1280x800 | 0.41 / 0.66 | 5.13 / 7.32 | 0.40 / 0.11 |
+| 16 × 1280x800 | 34.72 / 17.12 | 44.61 / 18.78 | 1.52 / 0.08 |
+| 1 × 1920x1080 | 2.95 / 0.12 | 0.23 / 0.13 | 0.23 / 0.11 |
+| 4 × 1920x1080 | 11.98 / 16.48 | 11.57 / 11.14 | 0.83 / 0.09 |
+
+Every answer named the right colour. The probe's per-process CPU seconds put the Rust frontend's time in its own process (`vllm-rs`): 44.9 and 64.3 CPU seconds on the cold 16-screenshot steps and 33.7 and 34.4 on their resends, which hit the prefix cache for 15,680 of about 16,465 prompt tokens. The largest host-memory drop was 1.52 and 1.53 GiB on the Rust boots and 0.79 GiB on the Python one. Each boot's log (`boot-grep-*.txt`) shows the encoder cache profiled with one image of the maximum size, a budget of 16,384 tokens (0.06 GiB) whatever the cap.
+
 ## Paired screens
 
-A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g`, `cvb` against `r10v` and `nosk` against `r11s`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb` verdict `undecided` on all seven. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
+A screen boots one arm (a configuration) and measures it in blocks, alternating with its base arm's blocks; `verdict` compares paired blocks shape by shape. Seven shapes: code and prose at one stream (2K context), code at 4, 8 and 16 streams with 32K context each, prose at 8 and 16 streams (2K context). `Step (%)` in a verdict is the mean log ratio of the stall-free engine step time, positive when the candidate's steps are shorter; `Tokens/step (%)` is the same ratio for accepted tokens per step, which moves with the greedy text the drafter sees from boot to boot. The image's changes are all exact or lossless, so step time is the signal these screens were run for; the NVFP4 KV screen (`kvn4` against `r8f`) is a speed guard beside the KL and decode-agreement checks above. Every screen here has two pairs except `r8img` against `r7img`, `midw` against `r9w`, `sdr` against `r9s`, `gs` against `r10g`, `cvb` against `r10v`, `nosk` against `r11s` and `r12py` against `r12c`, which have three. The verdict rule decides from the third pair on, so the two-pair verdicts read `MORE` with every shape `pending`. In the `r8img` verdict, two shapes read `flat`: code at 8 and 16 streams, whose per-stream decode is credibly no worse than 4 % (the guard margin); the other five read `undecided`. The `midw` screen runs another profile, six shapes at the request counts whose verify widths lie between the 32-, 40- and 80-row tables: prose at 3, 6, 12 and 14 streams (2K context) and code at 6 and 12 streams (32K context); its verdict reads `flat` for code at 12 streams and `undecided` for the rest, and the `sdr` verdict reads `undecided` on all seven shapes; the `gs` verdict reads `flat` for prose at 16 streams and `undecided` for the rest, the `cvb`, `nosk` and `r12py` verdicts `undecided` on all seven. `r12py` changes the frontend, not the engine, so its screen is a regression guard. `gs` trades step time at one stream for KV capacity, so its screen is a regression guard, not a search for a gain. The README quotes the step column only.
 
 ## Directories
 
@@ -269,7 +345,10 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | [`20261207T101115Z-qwen4-r11`](results/20261207T101115Z-qwen4-r11) | Image r11, the served image: bake record. From its qualify boot (20261207T101125Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify, identity, prefill, known-answer, count, decode-agreement and two-turn probes, and `jit-after-probes.txt` ([above](#release-r11)). |
 | [`20261207T143908Z-qwen4-r11-q3`](results/20261207T143908Z-qwen4-r11-q3) | A second qualify boot of release r11 (r11 image, NVFP4 KV) through the launcher, measured with sonde-llm at commit `00c251d`: the vLLM boot log (`boot-r11q3.log.gz`, from 14:39:08 UTC), gate PASS 85/0/0 (`gate-r11q3`), the prefill probe (`prefill-r11q3.jsonl`), qualify with the gate attached (the README's receipt, `qualify.json`, created 14:42:20 UTC: floor cells on writing and reasoning prompts, prefill ramp with 256 decoded tokens per step) and identity ([above](#release-r11)). |
 | [`20261207T190025Z-qwen4-r12`](results/20261207T190025Z-qwen4-r12) | Image r12, the served image: bake record. From its qualify boot (20261207T185709Z): the vLLM boot log and `boot-grep.txt`, gate PASS 85/0/0, qualify (sonde-llm `dbebb18`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams and decode agreement twice. |
+| [`20261207T223234Z-qwen4-imgcap`](results/20261207T223234Z-qwen4-imgcap) | Image preprocessing on the Rust and Python frontends (named by the run's start; the files record no time): three boots of the r12 image, `img128` and `img64` (Rust frontend, caps 128 and 64) and `img128py` (Python frontend, cap 128), each with `boot-grep-<arm>.txt` and `probe-<arm>.jsonl` from `image_cap_probe.py` ([above](#python-frontend-against-the-rust-frontend)). |
 | [`20261207T224349Z-qwen4-r12-kl-bf16`](results/20261207T224349Z-qwen4-r12-kl-bf16) | Release r12 against BF16 (above): the boot log, `kl score` on the frozen corpus (`kl-r12b.json.gz`, `kl-r12b-vs-bf16.*`) against the BF16 record (`kl-ref-bf16.json.gz`), the BF16-sampled comparison (`kl-sampled-r12b-vs-bf16.*`), and both corpora's BF16 floors (`kl-bf16b-vs-bf16.*`, `kl-sampled-bf16b-vs-bf16.*`). |
+| [`20261207T232346Z-qwen4-frontend`](results/20261207T232346Z-qwen4-frontend) | Checks on the `r12py` screen boot (the r12 image on the Python frontend), after its blocks (named by the start of the effort check; the files record no time): `efforts-r12py.jsonl` (each `reasoning_effort` value), `images-r12py.jsonl` (`image_cap_probe.py` at the cap of 16) and `r12py-boot-grep.txt` ([above](#python-frontend-against-the-rust-frontend)). |
+| [`20261208T010733Z-qwen4-r13`](results/20261208T010733Z-qwen4-r13) | Image r13, the served image: bake record. From its qualify boot (20261208T010331Z): the vLLM boot log and `boot-grep.txt`, `container-env.txt`, gate PASS 86/0/0, qualify (sonde-llm `b97f9fd`), identity, prefill probe, known answers, counting with and without churn, the two-turn probe at 16 streams, decode agreement twice and the image probe at the cap of 64. |
 
 ### Screen arms
 
@@ -303,6 +382,8 @@ A screen boots one arm (a configuration) and measures it in blocks, alternating 
 | `gs` | r10 + the r11 state-slots files with `FLAN_GDN_SLOTS=1` (boot 20261207T090509Z) | `r10g` |
 | `r11s` | release r11 unchanged (boot 20261207T103410Z) | — |
 | `nosk` | r11 + the r12 `fused_humming_moe.py` with `FLAN_HUMMING_W13_NO_STREAM_K=1` (boot 20261207T105338Z) | `r11s` |
+| `r12c` | release r12 unchanged, Rust frontend (boot 20261207T224712Z) | — |
+| `r12py` | release r12 with `VLLM_USE_RUST_FRONTEND=0`, the frontend r13 serves (boot 20261207T230522Z) | `r12c` |
 
 The `r5` blocks of the round-6 verdicts are those of the r5 image (`confirm-r5-b0`/`-b1` in the r5 directory). `r7img` ran on two boots: the `gr` verdict compares against the blocks of the first boot (20261206T175220Z), kept in [`r7img-20261206T175220Z/`](results/20261206T085640Z-qwen4-screens/r7img-20261206T175220Z) with that boot's prefill probe; the `r7img-b0` to `-b2` files beside the verdicts are the second boot's (20261206T192409Z), which the `r8img` verdict compares against. The arms `r9w`, `midw`, `r9s` and `sdr` each drew their own all-reduce tactics at boot; r10 pins one table, and the r10-based arms load it. The `measure` receipts behind each block (`<arm>-b0.json`, `-b1.json`) are not included: they record the cards' hardware serial identifiers. Their printed tables are the `.txt` files, and the verdicts were computed from the receipts before archiving.
 
@@ -391,6 +472,16 @@ Checks that a second turn served from the prefix cache equals the same turn serv
 | `two-turn-gs-*` | r10 with the r11 state slots | 52/52 | 52/52 | 0.036 (2 of 52 streams above 0.01) |
 
 Each configuration: three runs at 16 streams and one at 4, `two_turn_probe.py <base> 16 1500` and `<base> 4 1500`, on its own fresh boot (2026-12-07, 09:49 to 10:10 UTC).
+
+### `image_cap_probe.py`
+
+Screenshot histories against the per-prompt image cap: each step sends one conversation of N user turns, each holding one PNG screenshot (WxH, one colour of six, its first pixels random so that neither the prefix cache nor the encoder cache can reuse an image) followed by an assistant `Noted.`, then asks the colour of screenshot N (`reasoning_effort` `none`, temperature 0, streamed). Each step records the status, prompt tokens, time to first token, whether the answer names the colour, the host's available memory (its drop during the step) and the cards' memory; `--repeat` sends the step again, identical, for the time to first token of a history the server has seen; per-process CPU seconds show where the time goes. Steps above the cap expect the cap's 400. `--bg K` keeps K other streams decoding; every archived run used `--bg 0`. `--selftest` checks the image encoding and the classification without a server.
+
+| File | Arguments | Result |
+| --- | --- | --- |
+| `probe-img128.jsonl`, `probe-img64.jsonl`, `probe-img128py.jsonl` (imgcap directory) | `--cap 128` or `64 --bg 0 --repeat --ladder 1280x800:1,4,16 --ladder 1920x1080:1,4` | 5/5 each ([above](#python-frontend-against-the-rust-frontend)) |
+| `images-r12py.jsonl` (frontend directory) | `--cap 16 --bg 0 --repeat --ladder 1280x800:1,4,16,17` | 4/4: 17 screenshots returned the cap's 400 |
+| `images-r13.jsonl` (r13 directory) | `--cap 64 --bg 0 --repeat --ladder 1280x800:1,16,32,64` | 4/4 |
 
 ## Gated DeltaNet replay microbenchmark
 
