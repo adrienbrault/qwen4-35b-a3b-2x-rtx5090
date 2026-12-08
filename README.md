@@ -120,7 +120,7 @@ scripts/serve.sh                               # listens on 127.0.0.1:18022 (no 
 docker logs -f qwen4-35b-a3b
 ```
 
-To rebuild the r15 checkpoint from source instead, run `scripts/fetch.sh base`, `scripts/build-experts.sh` (r14's 4/6 NVFP4 experts from BF16, about 40 min, writes 17 GiB) and `scripts/build-fp8-experts.sh` (FP8 experts on layers 15–24, about 10 s per layer, writes 7.5 GiB). Set `MODEL_DIR=$R14_MODEL_DIR` to serve `r14` (full NVFP4, `3.25M` KV pool; `scripts/fetch.sh r14` downloads it) or `MODEL_DIR=$BASE_MODEL_DIR` for `r13` (`scripts/fetch.sh base`).
+To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [docs/CHECKPOINT.md](docs/CHECKPOINT.md).
 
 **Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-txt]).
 
