@@ -162,20 +162,40 @@ Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`)
 
 ## Changes, configs, and patches applied
 
-Every optimization layered onto `vllm/vllm-openai:qwen4` ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+Every optimization layered onto `vllm/vllm-openai:qwen4`, newest first ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
-| Change | Speed / TTFT | KV pool | Quality / Notes |
-| --- | --- | ---: | --- |
-| **DFlash2 speculative decoding** (`7` drafts at c1–4, `4` at c5–16) | **+29%** c1 vs MTP | — | Lossless target verification ([Qualify][qualify-r4]) |
-| **SM120 split-K `hc` & verify GEMMs + split-KV drafter** | **+5.8–8.1%** c1–c8 | 0% | CuTe/Triton split-K + 2K window drafter ([Verdict][verdict-r5]) |
-| **NVFP4 draft `lm_head` + batch-sharded / candidate-exchange sampling** | **+6.0–6.7%** c4–c16; **+4.5%** c16 | −1.4% | Exact greedy & top-k ([r6][verdict-r6] · [r7][verdict-r7]) |
-| **Full-width split-K (24–80 rows) + skinny drafter + pinned AR table** | **+1.8–4.8%** c3–c14 | 0% | Stable PCIe IPC all-reduce tactics ([Widths][verdict-midw] · [Drafter][verdict-sdr]) |
-| **Gated DeltaNet state replay + single speculative slot** | **+4.7%** c16; −1% c1 | **+24.2%** | `2.62M → 3.25M` tokens; batch conv tiles ([r8][verdict-r8] · [Slots][verdict-gs]) |
-| **NVFP4 KV cache on 10 QSA layers** (FP8 indexer, BF16 drafter) | Flat | **+51%** | `1.73M → 2.62M` tokens; `+0.005` KL at depth ([KV][kv-summary]) |
-| **Non-stream-K Humming `w13` MoE GEMM** | Flat (±0.6%) | 0% | Single fp32→bf16 rounding, deterministic ([Verdict][verdict-nosk]) |
-| **Python frontend + 64-image cap + effort aliases** | **35–45 s → 1.5 s** 16-img TTFT | 0% | `0.08 s` warm resend; flat decode ([Verdict][verdict-r12py] · [Images][images-r13]) |
-| **Four-Over-Six NVFP4 + FP8 experts on layers 15–24** | −3.0–5.1% step | −13.2% | Sampled KL `0.0475 → 0.0376` ([Verdict][verdict-p10] · [KL][kl-r15-sampled-txt]) |
-| **Chunked prefill (`2,048` / `8,192`) + pinned host-RAM n-gram table** | **101 ms** max gap @ 33K prefill | — | `~32 GiB` shared RAM, `~7.7 GiB` free ([Gate][gate-txt]) |
+- **r15 — FP8 routed experts on layers 15–24** ([Verdict][verdict-p10] · [KL][kl-r15-sampled-txt])
+  - Quality: **−17%** sampled KL vs `r14` (`0.0455 → 0.0376`)
+  - Tradeoff: **−3.0–5.1%** decode step speed, **−13.2%** KV pool (`3.25M → 2.82M`)
+- **r14 — Data-free Four-Over-Six NVFP4 routed experts** ([KL][kl-bf16-sampled-txt] · [Qualify][qualify-r14])
+  - Quality: sampled KL `0.0475 → 0.0455` vs min-max RTN
+  - Tradeoff: flat speed and KV pool (`3.25M`)
+- **r13 — Python frontend, 64-image cap, effort aliases** ([Verdict][verdict-r12py] · [Images][images-r13])
+  - Vision TTFT: 16 screenshots (`1280×800`) **35–45 s → 1.5 s** cold, **17–19 s → 0.08 s** warm
+  - Decode speed & KV pool: flat; 64 images/prompt at zero extra KV cost
+- **r12 — Non-stream-K Humming `w13` MoE GEMM** ([Verdict][verdict-nosk])
+  - Numerics: single fp32→bf16 rounding, deterministic across runs
+  - Speed & KV pool: flat (±0.6% step)
+- **r11 — Single Gated DeltaNet speculative slot + batch conv tiles** ([Slots][verdict-gs] · [Conv][verdict-cvb])
+  - KV pool: **+24.2%** (`2.62M → 3.25M` tokens)
+  - Speed: **+2.1%** c4, **−1%** c1
+- **r10 — Full-width split-K (24–80 rows), skinny drafter, pinned all-reduce table** ([Widths][verdict-midw] · [Drafter][verdict-sdr])
+  - Speed: **+1.8–4.8%** c3–c14, **+0.6–1.5%** c1; stable PCIe IPC all-reduce tactics
+- **r9 — NVFP4 KV cache on 10 QSA layers** ([Verdict][verdict-r9] · [KV][kv-summary])
+  - KV pool: **+51%** (`1.73M → 2.62M` tokens); FP8 indexer, BF16 drafter
+  - Tradeoff: flat speed; `+0.005` KL at 16K/64K depth
+- **r8 — Gated DeltaNet state replay (5–16 streams)** ([Verdict][verdict-r8])
+  - Speed: **+4.7%** c16, **+1.0%** c8
+- **r7 — Candidate-exchange sampling + `K + 1` drafter query rows** ([Verdict][verdict-r7])
+  - Speed: **+4.5%** c16, **+2.8%** c8; exact greedy & top-k
+- **r6 — NVFP4 drafter `lm_head` + batch-sharded sampling** ([Verdict][verdict-r6])
+  - Speed: **+6.0–6.7%** c4–c16, **+2.9%** c1; KV pool **−1.4%**
+- **r5 — SM120 split-K `hc` & verify GEMMs + split-KV drafter attention** ([Verdict][verdict-r5])
+  - Speed: **+5.8–8.1%** c1–c8; 0% KV cost
+- **r4 — DFlash2 speculative decoding (`7` drafts c1–4, `4` c5–16)** ([Qualify][qualify-r4])
+  - Speed: **+29%** c1 fresh vs 3-token MTP; lossless target verification
+- **Base — Chunked prefill (`2,048` / `8,192`) + pinned host-RAM n-gram table** ([Gate][gate-txt])
+  - Contention: **101 ms** max inter-token gap across 15 streams during a 33K cold prefill; `~32 GiB` shared host RAM (`~7.7 GiB` free)
 
 ## Hardware
 
