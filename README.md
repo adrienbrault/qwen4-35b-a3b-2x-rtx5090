@@ -30,8 +30,6 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - DFlash2 speculative decoding (7 drafts at 1–4 streams, 4 at 5–16)
   - Prefix caching with `cached_tokens` in usage and chunked prefill
   - Vision up to 64 images per prompt
-  - Reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh` plus `minimal`/`medium`/`max` aliases)
-  - Automatic tool calls
 
 ## Numbers
 
