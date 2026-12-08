@@ -21,7 +21,6 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile):
     - SM120 split-K GEMM tables and non-stream-K MoE `w13` GEMMs
     - Single-slot Gated DeltaNet state replay and candidate-exchange sampling
-    - Reasoning-effort aliases (`minimal`/`medium`/`max` → `low`/`high`/`xhigh`)
   - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
 - **Window and KV pool** ([Boot log][boot-log] · [Gate report][gate-txt])
   - **262,144** tokens per request
