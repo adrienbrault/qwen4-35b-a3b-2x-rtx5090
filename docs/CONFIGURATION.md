@@ -2,7 +2,7 @@
 
 # Configuration: switches and rollback images
 
-The served configuration is release r13: image r13 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
+The served configuration is release r14: image r13 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on the checkpoint whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoint r14 introduced, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
 
 ## Run-time switches
 
@@ -31,7 +31,7 @@ The overlays read these environment variables when vLLM starts. The image's `ENV
 
 `FLAN_CAND_SAMPLE` needs batch-sharded sampling (`--enable-batch-sharded-sampling`, which the launcher passes for images labelled r6 or later) and tensor parallel 2; on any other step it leaves the batch-sharded sampler in charge. Steps with logprobs, structured output, penalties, logit bias or top-k above 256 always take the batch-sharded sampler.
 
-Each switch's "other values" give back the code path of the image before the change, but an image with one switch off was not measured as a whole: the measured configuration without r13's changes is release r12 (the r12 image with the Rust frontend and an image cap of 16, below), without r12's change release r11 (the r11 image with this launcher), without r11's changes release r10 (the r10 image with this launcher), without r10's changes release r9 (the r8 image with this launcher), without r8's replay the r7 image below, and without the r7 changes the r6 image.
+Each switch's "other values" give back the code path of the image before the change, but an image with one switch off was not measured as a whole: the measured configuration without r14's checkpoint is release r13 (the published checkpoint, above), without r13's changes release r12 (the r12 image with the Rust frontend and an image cap of 16, below), without r12's change release r11 (the r11 image with this launcher), without r11's changes release r10 (the r10 image with this launcher), without r10's changes release r9 (the r8 image with this launcher), without r8's replay the r7 image below, and without the r7 changes the r6 image.
 
 ## Launcher settings since r9
 
@@ -52,6 +52,16 @@ Release r13 changes two more launcher settings, beside its image:
 | `--limit-mm-per-prompt '{"image":64}'` | up to 64 images per prompt; vLLM profiles the encoder cache with one image of the maximum size whatever the cap, so the KV pool does not depend on it; 64 screenshots of 1280x800 answered correctly and lowered available host memory by 1.32 GiB (2026-12-08) | `16` | [image-cap boots](../bench/results/20261207T223234Z-qwen4-imgcap) (`boot-grep-*.txt`, caps 64 and 128); [`images-r13.jsonl`](../bench/results/20261208T010733Z-qwen4-r13/images-r13.jsonl) |
 
 To serve r4 to r12 as they were measured, set `-e VLLM_USE_RUST_FRONTEND=1` and `--limit-mm-per-prompt '{"image":16}'` in `scripts/serve.sh`. On the Python frontend an image before r13 returns 400 for `reasoning_effort` `minimal`, `medium` and `max`.
+
+## Checkpoint since r14
+
+Release r14 changes no image file and no launcher flag: it serves another checkpoint, named by `MODEL_DIR` in `scripts/host.env`.
+
+| Setting | r14 | r4 to r13 | Measured |
+| --- | --- | --- | --- |
+| `MODEL_DIR` | the checkpoint [`scripts/build-experts.sh`](../scripts/build-experts.sh) assembles: `primitive-ai/Qwen4-35B-A3B-NVFP4A16` with its 40 routed-expert shards quantized from `Qwen/Qwen4-35B-A3B` BF16 by [`tools/quant_nvfp4_experts.py`](../tools/quant_nvfp4_experts.py) (Four-Over-Six block scales, gate and up on one global scale) and checked against [`scripts/experts-r14.SHA256SUMS`](../scripts/experts-r14.SHA256SUMS); same tensor names, dtypes and shapes. Mean KL to BF16 0.0202 nats on the frozen corpus and 0.0455 on the BF16-sampled one, on the r12 image (2026-12-08) | `BASE_MODEL_DIR`: the published checkpoint as `scripts/fetch.sh` downloads it; 0.0205 and 0.0475 nats on the r12 image (2026-12-07) | KL [`qwen4-4o6-kl-bf16`](../bench/results/20261208T013911Z-qwen4-4o6-kl-bf16) against [`qwen4-r12-kl-bf16`](../bench/results/20261207T224349Z-qwen4-r12-kl-bf16); r14 qualify boot [`qwen4-r14`](../bench/results/20261208T071852Z-qwen4-r14) |
+
+To serve r13 as it was measured, set `MODEL_DIR=$BASE_MODEL_DIR` in `scripts/host.env`; the image and launcher stay as they are. A rollback to an earlier image below also takes the published checkpoint, which every release before r14 served.
 
 ## Rollback images
 
@@ -80,4 +90,4 @@ The launcher reads the image's `org.opencontainers.image.version` label: for r6 
 
 The IDs are those of the measured images ([bake records](../bench/results/20261208T010733Z-qwen4-r13/bake.json)); a rebuild from `docker/` gives the same files at the same paths under a different ID. A rebuild's first boot compiles its kernels into a new cache directory, since the launcher keys the cache by image ID.
 
-Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment with `--kv-cache-dtype fp8` and without `HUMMING_CACHE_DIR`; the r9 qualify boot ran this launcher without `HUMMING_CACHE_DIR`, the r10, r11 and r12 qualify boots ran it with the Rust frontend and an image cap of 16, and the r13 qualify boot ran it as it is. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label; its frontend and image cap follow the settings above, not the label.
+Each image was qualified on its own boot with a launcher of its round, which the gate reports name. The r8 one has this launcher's flags and environment with `--kv-cache-dtype fp8` and without `HUMMING_CACHE_DIR`; the r9 qualify boot ran this launcher without `HUMMING_CACHE_DIR`, the r10, r11 and r12 qualify boots ran it with the Rust frontend and an image cap of 16, the r13 qualify boot ran it as it is on the published checkpoint, and the r14 qualify boot ran it as it is on the r14 checkpoint. This launcher is the one the served recipe runs, and it starts the r4 to r7 images the way the served launcher does on a rollback, choosing the two r6 options by the image's label; its frontend and image cap follow the settings above, not the label.
