@@ -11,10 +11,10 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 **Goal.** Run many coding agents concurrently on two RTX 5090s and 64 GB RAM, balancing quality, speed, and concurrency.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`, Apache-2.0): data-free quantization directly from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 (`c93e56b8`): FP8 routed experts on layers 15–24, [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
-  - Paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (`cb9d9b21`, downloaded from source).
+  - [`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (Apache-2.0): data-free quantization directly from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 — FP8 routed experts on layers 15–24, [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
+  - Paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
-  - `vllm/vllm-openai:qwen4` (`sha256:63a160da…`, TP2) built to image `r13` (`sha256:a2a0276c…`) with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
+  - `vllm/vllm-openai:qwen4` (TP2) built to image `r13` with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
   - Served release `r15` runs that image on vLLM's Python frontend with NVFP4 KV cache and Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
 - **Window and KV pool** ([Boot log][boot-log] · [Gate report][gate-txt])
   - `262,144` tokens per request (`245,760` client window + `16,384` output margin), across `16` concurrent slots sharing `2,823,765` NVFP4 KV tokens (`10.77×` window).
