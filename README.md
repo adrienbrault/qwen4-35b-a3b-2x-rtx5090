@@ -16,7 +16,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
     - FP8 routed experts on layers 15–24
     - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) routed experts on the other 30 layers
     - FP8 n-gram table (host RAM), BF16 elsewhere
-  - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
+  - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
   - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile):
     - SM120 split-K GEMM tables and non-stream-K MoE `w13` GEMMs
