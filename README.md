@@ -18,8 +18,11 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
     - FP8 n-gram table (host RAM), BF16 elsewhere
   - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
-  - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile): SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
-  - The [launcher](scripts/serve.sh) runs that image on vLLM's Python frontend with NVFP4 KV cache and Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
+  - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile):
+    - SM120 split-K GEMM tables and non-stream-K MoE `w13` GEMMs
+    - Single-slot Gated DeltaNet state replay and candidate-exchange sampling
+    - Reasoning-effort aliases (`minimal`/`medium`/`max` → `low`/`high`/`xhigh`)
+  - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
 - **Window and KV pool** ([Boot log][boot-log] · [Gate report][gate-txt])
   - `262,144` tokens per request, across `16` concurrent slots sharing `2,823,765` NVFP4 KV tokens (`10.77×` window).
   - Per GPU: `14.6 GiB` weights, `0.77 GiB` CUDA graphs, and `14.98 GiB` available for KV cache (`1,605` blocks); minimum free VRAM during a 255K cold prefill was `1,941 MiB` (2026-12-08).
