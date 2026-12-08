@@ -17,10 +17,10 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
     - FP8 n-gram table (host RAM), BF16 elsewhere
   - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (downloaded from source).
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
-  - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended to [image r13](docker/Dockerfile) with SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
-  - Served release `r15` ([launcher](scripts/serve.sh)) runs that image on vLLM's Python frontend with NVFP4 KV cache and Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
+  - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile): SM120 split-K GEMM tables, single-slot Gated DeltaNet state replay, candidate-exchange sampling, non-stream-K MoE `w13` GEMMs, and reasoning-effort aliases.
+  - The [launcher](scripts/serve.sh) runs that image on vLLM's Python frontend with NVFP4 KV cache and Humming MoE kernels (FP8/NVFP4 weights, BF16 activations).
 - **Window and KV pool** ([Boot log][boot-log] · [Gate report][gate-txt])
-  - `262,144` tokens per request (`245,760` client window + `16,384` output margin), across `16` concurrent slots sharing `2,823,765` NVFP4 KV tokens (`10.77×` window).
+  - `262,144` tokens per request, across `16` concurrent slots sharing `2,823,765` NVFP4 KV tokens (`10.77×` window).
   - Per GPU: `14.6 GiB` weights, `0.77 GiB` CUDA graphs, and `14.98 GiB` available for KV cache (`1,605` blocks); minimum free VRAM during a 255K cold prefill was `1,941 MiB` (2026-12-08).
 - **Enabled features** ([Served configuration](#served-configuration))
   - DFlash2 speculative decoding (`7` drafts at 1–4 streams, `4` at 5–16), prefix caching with `cached_tokens` in usage, chunked prefill, vision up to 64 images per prompt, reasoning (`reasoning_content`, efforts `low`/`high`/`xhigh` plus `minimal`/`medium`/`max` aliases), and automatic tool calls.
