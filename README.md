@@ -8,7 +8,7 @@
 
 Serving configuration, vLLM image overlay, launch scripts and raw measurements for Qwen4-35B-A3B on two NVIDIA RTX 5090 cards.
 
-**Goal.** Run up to sixteen concurrent coding agents from one desktop box with 64 GB of host RAM and two RTX 5090s (32 GB each). Tensor parallelism shares one model copy across both cards to maximize the NVFP4 KV pool, prefix caching reuses growing agent histories, chunked prefill keeps decode responsive beside cold prompts, and RadixArk's DFlash2 drafter accelerates generation while the target model verifies every token.
+**Goal.** Run up to sixteen concurrent coding agents from one desktop box with 64 GB of host RAM and two RTX 5090s (32 GB each).
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
   - [`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`608c9c7f`, Apache-2.0): data-free quantization directly from [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16 (`c93e56b8`): FP8 routed experts on layers 15–24, Four-Over-Six NVFP4 on the other 30, FP8 n-gram table, BF16 elsewhere ([Hub checkpoint check](bench/results/20261208T170347Z-qwen4-r15-hub-checkpoint)).
