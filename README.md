@@ -131,7 +131,7 @@ Every optimization layered onto `vllm/vllm-openai:qwen4`, newest first ([Dockerf
 
 - **r16 — survey bundle: PLE without a draft-block reservation, small-M hyper-connections, drafter batching** ([Qualify][qualify-r16] · [Screen][screen-r16])
   - `#72629` PLE reserves no draft block (+0.68 % KV pool), `#71783` fused small-M HC up, `#72560` SM120 HC split-K plans, `#72422` one drafter K/V launch (bitwise), `#72146` drafter on TRITON_ATTN window segments
-  - Step time **+1.6 to +3.1 %** against r15 at seven shapes; quality and KV pool otherwise unchanged; gate 86/86
+  - Steps **1.6–3.1 % faster** against r15 at seven shapes (step ms down); quality and KV pool otherwise unchanged; gate 86/86
 - **r15 — FP8 routed experts on layers 15–24** ([Verdict][verdict-p10] · [KL][kl-r15-sampled-txt])
   - Quality: **−17%** sampled KL vs `r14` (`0.0455 → 0.0376`)
   - Tradeoff: **−3.0–5.1%** decode step speed, **−13.2%** KV pool (`3.25M → 2.82M`)
@@ -173,7 +173,7 @@ Newest first. The five rows below use writing/reasoning-only floor prompts; earl
 
 | Release | Floor c1 | Floor c4 | Floor c8 | Floor c16 | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **r16**<br>`26-12-09` | 510.0 (482.9) | 1,318.8 (323.8) | 2,059.2 (267.7) | 2,879.0 (174.6) | 0.10<br>0.14 | 21.5k | 2.83M | PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; step `+1.6..+3.1 %` ([Qualify][qualify-r16] · [Screen][screen-r16]) |
+| **r16**<br>`26-12-09` | 510.0 (482.9) | 1,318.8 (323.8) | 2,059.2 (267.7) | 2,879.0 (174.6) | 0.10<br>0.14 | 21.5k | 2.83M | PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; steps `1.6..3.1 % faster` ([Qualify][qualify-r16] · [Screen][screen-r16]) |
 | **r15**<br>`26-12-08` | 521.5 (511.7) | 1,258.9 (309.3) | 2,018.5 (247.8) | 2,794.9 (178.5) | 0.10<br>0.14 | 21.8k | 2.82M | FP8 experts on layers 15–24; sampled KL `0.0455 → 0.0376` ([Qualify][qualify-r15] · [Verdict][verdict-p10]) |
 | **r14**<br>`26-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10<br>0.14 | 22.3k | 3.25M | Four-Over-Six NVFP4 experts; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
 | **r13**<br>`26-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10<br>0.23 | 22.3k | 3.25M | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
