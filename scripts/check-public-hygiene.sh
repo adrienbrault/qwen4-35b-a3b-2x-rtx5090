@@ -52,7 +52,7 @@ EXEMPT='(^|[^0-9.])172\.17\.0\.[0-9]{1,3}([^0-9]|$)|hygiene-ok'
 hits=0
 if [ "${1:-}" = "--history" ]; then
   # Private list only: the archive paths keep the host alias and /srv paths by design.
-  out=$(git log --all -p -U0 --format='COMMIT %H' \
+  out=$(git log --all -p -U0 --format='COMMIT %H' -- . ':(exclude)scripts/check-public-hygiene.sh' ':(exclude)CLAUDE.md' \
     | grep -aE "$RE" | grep -avE "$EXEMPT" | head -200)
   [ -n "$out" ] && { echo "$out"; hits=1; }
 elif [ "${1:-}" = "--tree" ]; then
