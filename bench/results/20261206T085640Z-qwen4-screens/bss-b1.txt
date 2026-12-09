@@ -12,4 +12,4 @@ note: prose@c1: 4 of 4 timed request(s) left over 10 % of the prompt and more th
 note: prose@c8: 32 of 32 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
 note: code@c16-32k: 48 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
 note: prose@c16: 64 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
-receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-screen1/bss-b1.json
+receipt: infra/recipe-results/results/2026-12-05/qwen4-screen1/bss-b1.json

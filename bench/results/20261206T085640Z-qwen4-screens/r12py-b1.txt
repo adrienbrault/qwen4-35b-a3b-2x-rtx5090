@@ -14,4 +14,4 @@ note: prose@c8: short steady window: in pass 0 all 8 streams decoded together fo
 note: code@c16-32k: 5 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
 note: prose@c16: 64 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
 note: prose@c16: short steady window: in pass 3 all 16 streams decoded together for 157 of the 400 decode steps each stream had after its first 16 (39 %), under 50 %: the first streams ended soon after the last one started, so the window measured little of the shape's load; raise its answer_tokens
-receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-screen1/r12py-b1.json
+receipt: infra/recipe-results/results/2026-12-05/qwen4-screen1/r12py-b1.json

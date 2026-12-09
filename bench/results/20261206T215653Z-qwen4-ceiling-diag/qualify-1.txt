@@ -13,4 +13,4 @@ WARN [bench/determinism] N12 runtime: two identical greedy requests differ (toke
 by category: correctness 1 warn
 WARN: 0 pass, 0 fail, 1 warn, 0 skip (175.803s)
 not publishable: no gate report attached
-receipt: flan/serve-kit-targets/results/2026-12-06/qwen4-ceiling-diag/qualify-1.json
+receipt: infra/recipe-results/results/2026-12-06/qwen4-ceiling-diag/qualify-1.json

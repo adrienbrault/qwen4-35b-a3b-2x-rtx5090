@@ -13,4 +13,4 @@ FAIL [bench/determinism] N12 runtime: two identical greedy requests differ (toke
 by category: correctness 1 fail
 FAIL: 0 pass, 1 fail, 0 warn, 0 skip (205.615s)
 not publishable: the gate report is WARN; greedy output not deterministic or not matching its reference
-receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-candidate-r3/qualify.json
+receipt: infra/recipe-results/results/2026-12-05/qwen4-candidate-r3/qualify.json

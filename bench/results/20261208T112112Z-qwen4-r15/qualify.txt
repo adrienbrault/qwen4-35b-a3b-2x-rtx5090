@@ -18,4 +18,4 @@ PASS [bench/determinism] N12 runtime: two greedy runs gave identical output toke
 by category: correctness 1 pass
 PASS: 1 pass, 0 fail, 0 warn, 0 skip (204.678s)
 not publishable: the gate report is FAIL
-receipt: flan/serve-kit-targets/results/2026-12-08/qwen4-p10/qualify/qualify.json
+receipt: infra/recipe-results/results/2026-12-08/qwen4-p10/qualify/qualify.json

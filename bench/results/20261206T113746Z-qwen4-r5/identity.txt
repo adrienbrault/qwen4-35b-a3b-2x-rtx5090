@@ -4,4 +4,4 @@ code       token_ids   128 token_ids:sha256:687c46f95fb2e4905a9d7f3d6c8ddeba5a5c
 json       token_ids   128 token_ids:sha256:64b804826ddd62f19a7f189424e2a9f653eb4a0ec53547454a97a9a06964442f
 translate  token_ids   128 token_ids:sha256:1e04fe665750b35fc582a609253b5c8ffd6b69472ee5c792a1bdc2fce03ce411
 reason     token_ids   128 token_ids:sha256:9af220a795a524a60d7927478a1c06df27891ae245085e92e71263ab84113910
-record: flan/serve-kit-targets/results/2026-12-06/qwen4-r5/identity.json
+record: infra/recipe-results/results/2026-12-06/qwen4-r5/identity.json

@@ -65,7 +65,7 @@
       "id": "vision-served",
       "need": "N01",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "vision served=true, expected=true",
       "fix": "Remove --language-model-only to serve the checkpoint's vision; a deliberate text-only recipe sets profile vision:false and text_only_reason."
     },
@@ -74,7 +74,7 @@
       "id": "image-history-cap",
       "need": "N02",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "image cap=16; must exceed min_images=5",
       "fix": "Set --limit-mm-per-prompt '{\"image\":6}' or higher; without the flag, state the verified engine/processor limit as profile unflagged_image_limit."
     },
@@ -83,7 +83,7 @@
       "id": "prefix-caching",
       "need": "N04",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "Explicit prefix caching required",
       "fix": "Pass --enable-prefix-caching and remove --no-enable-prefix-caching."
     },
@@ -92,7 +92,7 @@
       "id": "cached-token-usage",
       "need": "N03",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "cached_tokens must reach the client",
       "fix": "Pass --enable-prompt-tokens-details."
     },
@@ -101,7 +101,7 @@
       "id": "tool-call-parser",
       "need": "N08",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--tool-call-parser=qwen4; expected=qwen4",
       "fix": "Declare the template-matching --tool-call-parser."
     },
@@ -110,7 +110,7 @@
       "id": "reasoning-parser",
       "need": "N07",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--reasoning-parser=qwen4; expected=qwen4",
       "fix": "Declare the template-matching --reasoning-parser."
     },
@@ -119,7 +119,7 @@
       "id": "auto-tools",
       "need": "N08",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "Automatic tool selection must be enabled",
       "fix": "Pass --enable-auto-tool-choice."
     },
@@ -128,7 +128,7 @@
       "id": "day0-kv-dtype",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--kv-cache-dtype=fp8 (8 bits or fewer)",
       "fix": "Pass --kv-cache-dtype fp8 (or a narrower type the model supports)."
     },
@@ -137,7 +137,7 @@
       "id": "day0-async-scheduling",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--async-scheduling=true",
       "fix": "Pass --async-scheduling: explicit, a conflicting option fails the boot instead of silently slowing it."
     },
@@ -146,7 +146,7 @@
       "id": "day0-chunked-prefill",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--enable-chunked-prefill=true",
       "fix": "Remove --no-enable-chunked-prefill (vLLM chunks prefills by default)."
     },
@@ -155,7 +155,7 @@
       "id": "day0-allreduce",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "accepted by the profile: serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On flan's Inkling day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL (Spec-Bench c1/c4/c8 351/205/140 vs 319/184/115 tok/s); whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption. (without it WARN: --disable-custom-all-reduce with tensor parallel 2 over PCIe: all-reduce falls back to NCCL)",
       "fix": "Remove --disable-custom-all-reduce; where its kernel cannot run on these GPUs, state why in day0_accept."
     },
@@ -164,7 +164,7 @@
       "id": "day0-cuda-graphs",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs",
       "fix": "Remove --enforce-eager and cudagraph_mode NONE; drop the capture cap, or raise it to --max-num-seqs x (1 + num_speculative_tokens)."
     },
@@ -173,7 +173,7 @@
       "id": "day0-compile-cache",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "cache root /root/.cache/vllm is in mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad:/root/.cache, keyed by the image digest 32686201a92f",
       "fix": "Bind-mount the cache root from a host directory named after the image digest, e.g. -v \"$CACHE_ROOT/vllm-${IMAGE_DIGEST#sha256:}\":/root/.cache."
     },
@@ -182,7 +182,7 @@
       "id": "day0-triton-cache",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "TRITON_CACHE_DIR=/root/.cache/triton is inside mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-32686201a92f7f71bcb0e4d51c634d12fd6840194711f4ebeb0995010ef9e7ad:/root/.cache",
       "fix": "Pass -e TRITON_CACHE_DIR=/root/.cache/triton (a directory inside the mounted cache)."
     },
@@ -191,7 +191,7 @@
       "id": "day0-reasoning-history",
       "need": "N17",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "--reasoning-parser qwen4; profile reasoning_history=all",
       "fix": "Declare the template's reasoning_history in the profile so check's reasoning-history row (N13) enforces it."
     },
@@ -200,7 +200,7 @@
       "id": "context-margin",
       "need": "N09",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "client window 245760 + margin 16384 <= server 262144",
       "fix": "Lower the client contextWindow or raise the qualified max model length; keep the prompt-estimate margin."
     },
@@ -209,7 +209,7 @@
       "id": "agent-capacity",
       "need": "N11",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "configured slots=16; need=16",
       "fix": "Set enough slots for the recipe's concurrent agents and qualify with check --replay."
     },
@@ -218,7 +218,7 @@
       "id": "serving-port",
       "need": "N10",
       "status": "PASS",
-      "location": "flan/day0/qwen4-35b-r7/serve.sh:122",
+      "location": "infra/day0/qwen4-35b-r7/serve.sh:122",
       "detail": "listener 18022; expected port 18022",
       "fix": "Align the listener with the profile's server_port."
     },

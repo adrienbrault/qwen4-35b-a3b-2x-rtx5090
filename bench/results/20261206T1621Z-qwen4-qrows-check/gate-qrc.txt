@@ -1,21 +1,21 @@
-PASS [preflight/vision-served] N01 flan/day0/qwen4-35b-r6/serve.sh:112: vision served=true, expected=true
-PASS [preflight/image-history-cap] N02 flan/day0/qwen4-35b-r6/serve.sh:112: image cap=16; must exceed min_images=5
-PASS [preflight/prefix-caching] N04 flan/day0/qwen4-35b-r6/serve.sh:112: Explicit prefix caching required
-PASS [preflight/cached-token-usage] N03 flan/day0/qwen4-35b-r6/serve.sh:112: cached_tokens must reach the client
-PASS [preflight/tool-call-parser] N08 flan/day0/qwen4-35b-r6/serve.sh:112: --tool-call-parser=qwen4; expected=qwen4
-PASS [preflight/reasoning-parser] N07 flan/day0/qwen4-35b-r6/serve.sh:112: --reasoning-parser=qwen4; expected=qwen4
-PASS [preflight/auto-tools] N08 flan/day0/qwen4-35b-r6/serve.sh:112: Automatic tool selection must be enabled
-PASS [preflight/day0-kv-dtype] N17 flan/day0/qwen4-35b-r6/serve.sh:112: --kv-cache-dtype=fp8 (8 bits or fewer)
-PASS [preflight/day0-async-scheduling] N17 flan/day0/qwen4-35b-r6/serve.sh:112: --async-scheduling=true
-PASS [preflight/day0-chunked-prefill] N17 flan/day0/qwen4-35b-r6/serve.sh:112: --enable-chunked-prefill=true
-PASS [preflight/day0-allreduce] N17 flan/day0/qwen4-35b-r6/serve.sh:112: accepted by the profile: serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On flan's Inkling day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL (Spec-Bench c1/c4/c8 351/205/140 vs 319/184/115 tok/s); whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption. (without it WARN: --disable-custom-all-reduce with tensor parallel 2 over PCIe: all-reduce falls back to NCCL)
-PASS [preflight/day0-cuda-graphs] N17 flan/day0/qwen4-35b-r6/serve.sh:112: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
-PASS [preflight/day0-compile-cache] N17 flan/day0/qwen4-35b-r6/serve.sh:112: cache root /root/.cache/vllm is in mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache, keyed by the image digest f61542722ca9
-PASS [preflight/day0-triton-cache] N17 flan/day0/qwen4-35b-r6/serve.sh:112: TRITON_CACHE_DIR=/root/.cache/triton is inside mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache
-PASS [preflight/day0-reasoning-history] N17 flan/day0/qwen4-35b-r6/serve.sh:112: --reasoning-parser qwen4; profile reasoning_history=all
-PASS [preflight/context-margin] N09 flan/day0/qwen4-35b-r6/serve.sh:112: client window 245760 + margin 16384 <= server 262144
-PASS [preflight/agent-capacity] N11 flan/day0/qwen4-35b-r6/serve.sh:112: configured slots=16; need=16
-PASS [preflight/serving-port] N10 flan/day0/qwen4-35b-r6/serve.sh:112: listener 18022; expected port 18022
+PASS [preflight/vision-served] N01 infra/day0/qwen4-35b-r6/serve.sh:112: vision served=true, expected=true
+PASS [preflight/image-history-cap] N02 infra/day0/qwen4-35b-r6/serve.sh:112: image cap=16; must exceed min_images=5
+PASS [preflight/prefix-caching] N04 infra/day0/qwen4-35b-r6/serve.sh:112: Explicit prefix caching required
+PASS [preflight/cached-token-usage] N03 infra/day0/qwen4-35b-r6/serve.sh:112: cached_tokens must reach the client
+PASS [preflight/tool-call-parser] N08 infra/day0/qwen4-35b-r6/serve.sh:112: --tool-call-parser=qwen4; expected=qwen4
+PASS [preflight/reasoning-parser] N07 infra/day0/qwen4-35b-r6/serve.sh:112: --reasoning-parser=qwen4; expected=qwen4
+PASS [preflight/auto-tools] N08 infra/day0/qwen4-35b-r6/serve.sh:112: Automatic tool selection must be enabled
+PASS [preflight/day0-kv-dtype] N17 infra/day0/qwen4-35b-r6/serve.sh:112: --kv-cache-dtype=fp8 (8 bits or fewer)
+PASS [preflight/day0-async-scheduling] N17 infra/day0/qwen4-35b-r6/serve.sh:112: --async-scheduling=true
+PASS [preflight/day0-chunked-prefill] N17 infra/day0/qwen4-35b-r6/serve.sh:112: --enable-chunked-prefill=true
+PASS [preflight/day0-allreduce] N17 infra/day0/qwen4-35b-r6/serve.sh:112: accepted by the profile: serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On flan's Inkling day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL (Spec-Bench c1/c4/c8 351/205/140 vs 319/184/115 tok/s); whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption. (without it WARN: --disable-custom-all-reduce with tensor parallel 2 over PCIe: all-reduce falls back to NCCL)
+PASS [preflight/day0-cuda-graphs] N17 infra/day0/qwen4-35b-r6/serve.sh:112: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+PASS [preflight/day0-compile-cache] N17 infra/day0/qwen4-35b-r6/serve.sh:112: cache root /root/.cache/vllm is in mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache, keyed by the image digest f61542722ca9
+PASS [preflight/day0-triton-cache] N17 infra/day0/qwen4-35b-r6/serve.sh:112: TRITON_CACHE_DIR=/root/.cache/triton is inside mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-f61542722ca981abed7a79a705e5ef81bbc45507c1afd52addbe8d813e5f0348:/root/.cache
+PASS [preflight/day0-reasoning-history] N17 infra/day0/qwen4-35b-r6/serve.sh:112: --reasoning-parser qwen4; profile reasoning_history=all
+PASS [preflight/context-margin] N09 infra/day0/qwen4-35b-r6/serve.sh:112: client window 245760 + margin 16384 <= server 262144
+PASS [preflight/agent-capacity] N11 infra/day0/qwen4-35b-r6/serve.sh:112: configured slots=16; need=16
+PASS [preflight/serving-port] N10 infra/day0/qwen4-35b-r6/serve.sh:112: listener 18022; expected port 18022
 PASS [discovery/models] N10 runtime: model qwen4-35b-a3b listed; max_model_len Some(262144)
      {"model":"qwen4-35b-a3b","max_model_len":262144,"models_listed":1,"mode":"profile"}
 PASS [live/raw-paris] N12 runtime: Known answer and nondegenerate decode

@@ -17,4 +17,4 @@ note: code@c16-32k: 33 of 64 timed request(s) left over 10 % of the prompt and m
 note: code@c16-32k: the streams' frames fell on up to 3 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
 note: prose@c16: 64 of 64 timed request(s) left over 10 % of the prompt and more than 256 tokens (a cache page) uncached: their prompts were evicted after the prefill, so their TTFT includes one (every prompt set of a shape must fit the KV cache together: fewer passes or a shorter context)
 note: prose@c16: the streams' frames fell on up to 2 separate step clocks (interleaved batches, or several replicas), so a frame a stream skipped is counted only against streams on its own clock
-receipt: flan/serve-kit-targets/results/2026-12-05/qwen4-screen1/p10-b0.json
+receipt: infra/recipe-results/results/2026-12-05/qwen4-screen1/p10-b0.json
