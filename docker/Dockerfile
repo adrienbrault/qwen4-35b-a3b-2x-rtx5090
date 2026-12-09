@@ -265,3 +265,30 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r13" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+FROM r13 AS r16
+ARG V=/usr/local/lib/python3.14/dist-packages/vllm
+# The 2026-12-08 survey bundle, measured together on r15 (four paired blocks per arm, `bench/results/20261205/` screen):
+# vllm#72629 the PLE short convolution reserves no draft block (ple-nospec, +0.36 % KV pool), #71783 the fused small-M
+# hyper-connection up at <= 32 rows, #72560 SM120 split-K plans for the hyper-connection down + SiLU at 5-48 rows,
+# #72422 one launch for the DFlash2 drafter's five layers' context K/V (bitwise identical), and #72146 the drafter on
+# TRITON_ATTN window segments (launcher: the speculative config's attention_backend). Every file is generated from this
+# image's own file by docker/generators/make_*_overlay.py and keeps its default-off flag, so an image with these ENV
+# cleared serves r13. Step time +1.6 to +3.1 % against r15 at every measured shape (docs/CONFIGURATION.md).
+COPY overlay/r16/ /usr/local/share/flan-qwen4/r16/
+RUN cd "${V}" && S=/usr/local/share/flan-qwen4/r16 \
+    && while read -r h p; do install -m 0644 "$S/$p" "$p"; done < "$S/SHA256SUMS" \
+    && sha256sum -c "$S/SHA256SUMS" \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
+    && for g in make_ple_nospec_overlay.py make_gdn_slots_overlay.py make_hc_smallm_overlay.py make_hc_plans_overlay.py \
+                make_dflash_upstream_overlay.py; do grep -rq "$g" /usr/local/share/flan-qwen4/r16/; done \
+    && python3 -c "import vllm; print('vllm', vllm.__version__)"
+ENV FLAN_PLE_NOSPEC=1 \
+    FLAN_HC_UP_SMALLM=1 \
+    FLAN_HC_SM120_PLANS=5-16:2,5,8;17-48:2,4,16 \
+    FLAN_DFLASH_BATCH_KV=1 \
+    FLAN_TRITON_WINDOW_SEG=1
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
+      org.opencontainers.image.version="r16" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
+      org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"

@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-08](docs/img/recipe-card-b33ff9be.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-09](docs/img/recipe-card-5367a3a1.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -21,11 +21,12 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile):
     - SM120 split-K GEMM tables and non-stream-K MoE `w13` GEMMs
     - Single-slot Gated DeltaNet state replay and candidate-exchange sampling
+    - Small-M hyper-connection kernels, PLE without a draft-block reservation, a batched drafter K/V launch and the drafter on Triton window segments (r16)
   - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations)
-- **Window and KV pool** ([Boot log][boot-log] · [Gate report][gate-txt])
+- **Window and KV pool** ([Boot log][boot-log-r16] · [Gate report][gate-r16])
   - **262,144** tokens per request
   - **16** concurrent slots
-  - **2,823,765** NVFP4 KV tokens (10.77× window)
+  - **2,833,989** NVFP4 KV tokens (10.81× window)
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DFlash2 speculative decoding (7 drafts at 1–4 streams, 4 at 5–16)
   - Prefix caching with `cached_tokens` in usage and chunked prefill
@@ -33,7 +34,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 ## Numbers
 
-Measured on 2026-12-08 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt]
+Measured on 2026-12-09 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-r16] · [Full table][qualify-txt-r16] · [Gate report][gate-r16]
 
 Benchmarks bracket real coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (65K cached-code prompts, where speculative acceptance peaks).
 
@@ -43,40 +44,40 @@ Benchmarks bracket real coding-agent throughput between a **floor** (uncached wr
 </p>
 
 <details>
-<summary>Fresh prompts and cached code full tables (2026-12-08 UTC)</summary>
+<summary>Fresh prompts and cached code full tables (2026-12-09 UTC)</summary>
 
 **Fresh prompts (floor cells):** ~2,100-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~65K cached code prompts per stream, 2,048 forced output tokens. [Full table][qualify-txt]
 
 | Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) | Step (ms) | Tokens per step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 511.7 | 521.5 | 486.1 | 0.10 / 0.11 | 5.26 | 2.74 |
-| Fresh prompts | 4 | 40 | 309.3 | 1,258.9 | 1,155.2 | 0.13 / 0.45 | 7.50 | 2.56 |
-| Fresh prompts | 8 | 40 | 247.8 | 2,018.5 | 1,800.2 | 0.14 / 0.77 | 8.45 | 2.44 |
-| Fresh prompts | 16 | 40 | 178.5 | 2,794.9 | 2,371.7 | 0.14 / 1.46 | 11.46 | 2.42 |
-| Fresh + 1 long stream | 16 | 46 | 183.0 | 2,972.1 | 2,517.3 | 0.15 / 1.42 | 11.80 | 2.65 |
-| Cached code (`65K`) | 1 | 1 | 856.4 | 856.4 | 843.3 | 0.04 / 0.04 | 5.44 | 4.68 |
-| Cached code (`65K`) | 16 | 16 | 289.5 | 4,626.7 | 3,995.3 | 0.83 / 0.85 | 11.73 | 3.43 |
+| Fresh prompts | 1 | 12 | 482.9 | 510.0 | 484.8 | 0.10 / 0.10 | 5.1 | 2.58 |
+| Fresh prompts | 4 | 40 | 323.8 | 1,318.8 | 1,202.2 | 0.13 / 0.42 | 7.3 | 2.59 |
+| Fresh prompts | 8 | 40 | 267.7 | 2,059.2 | 1,829.4 | 0.14 / 0.74 | 8.3 | 2.48 |
+| Fresh prompts | 16 | 40 | 174.6 | 2,879.0 | 2,401.2 | 0.14 / 1.45 | 11.3 | 2.44 |
+| Fresh + 1 long stream | 16 | 46 | 186.3 | 2,934.0 | 2,494.8 | 0.20 / 1.52 | 11.6 | 2.64 |
+| Cached code (`65K`) | 1 | 1 | 868.3 | 868.3 | 827.4 | 0.12 / 0.12 | 5.2 | 4.54 |
+| Cached code (`65K`) | 16 | 16 | 305.8 | 4,857.5 | 3,980.7 | 0.43 / 0.71 | 11.6 | 3.51 |
 
-Step is the engine's median decode step; tokens per step is the mean number of output tokens per step.
+Step is the engine's median decode step; tokens per step is the mean number of output tokens per step. Evidence: `receipt=bench/results/20261209T033123Z-qwen4-r16/qualify.json`, `kl=kl-r16-vs-bf16.json,kl-sampled-r16-vs-bf16.json`.
 
 </details>
 
 <details>
-<summary>Prefill and decode at depth full table (2026-12-08 UTC)</summary>
+<summary>Prefill and decode at depth full table (2026-12-09 UTC)</summary>
 
 One prompt grown in doubling steps, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens of prose analysis at one stream ([method](bench/README.md#what-qualify-measures)). [Full table][qualify-txt]
 
 | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4,193 | 0 | 4,193 | 0.19 | 21,992 | 497.7 | 5.30 | 2.59 |
-| 8,318 | 2,240 | 6,078 | 0.27 | 22,266 | 506.7 | 5.24 | 2.64 |
-| 16,551 | 6,720 | 9,831 | 0.47 | 20,715 | 575.3 | 5.17 | 2.81 |
-| 32,968 | 15,680 | 17,288 | 0.79 | 22,022 | 532.8 | 5.18 | 2.69 |
-| 65,858 | 31,360 | 34,498 | 1.52 | 22,740 | 577.7 | 5.29 | 3.05 |
-| 131,519 | 64,960 | 66,559 | 3.04 | 21,906 | 504.3 | 5.01 | 2.51 |
-| 256,826 | 129,920 | 126,906 | 6.07 | 20,922 | 616.8 | 5.38 | 3.24 |
+| 4,144 | 0 | 4,144 | 0.19 | 21,885 | 570.4 | 5.1 | 2.84 |
+| 8,233 | 2,240 | 5,993 | 0.27 | 22,327 | 509.9 | 5.1 | 2.56 |
+| 16,385 | 6,720 | 9,665 | 0.51 | 18,904 | 667.6 | 5.0 | 2.75 |
+| 32,795 | 15,680 | 17,115 | 0.76 | 22,512 | 587.0 | 5.0 | 2.94 |
+| 65,593 | 31,360 | 34,233 | 1.52 | 22,557 | 545.9 | 5.1 | 2.72 |
+| 131,122 | 64,960 | 66,162 | 3.00 | 22,028 | 639.0 | 5.2 | 3.12 |
+| 255,791 | 129,920 | 125,871 | 6.01 | 20,926 | 480.3 | 5.2 | 2.48 |
 
-Appended prefill holds `20,715–22,740 tok/s` from 4K to 256K context with decode steps at `5.01–5.38 ms`. A cold `254,612`-token prompt reached first token in `11.6 s` (`21,856 tok/s`, [Gate report][gate-txt]).
+Appended prefill holds `18,904–22,557 tok/s` from 4K to 256K context with decode steps at `5.0–5.2 ms`. A cold `254,612`-token prompt reached first token in `11.6 s` (`21,856 tok/s`, [Gate report][gate-txt]).
 
 </details>
 
@@ -86,26 +87,26 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
 
 | Checkpoint | Frozen (1,718) | BF16-sampled (23,482) | KV pool | Receipts |
 | --- | ---: | ---: | ---: | --- |
-| **Served (FP8 15–24 + 4/6 NVFP4)** | **0.0178 (94.8%)** | **0.0376 (95.0%)** | 2.82M | [Frozen][kl-r15-txt] · [Sampled][kl-r15-sampled-txt] |
+| **Served (FP8 15–24 + 4/6 NVFP4)** | **0.0178 (94.8%)** | **0.0376 (95.0%)** | 2.83M | [Frozen][kl-r16-txt] · [Sampled][kl-r16-sampled-txt] |
 | All-NVFP4 (4/6) | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
 | Min-max RTN (primitive-ai) | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
 
 - **Tradeoff vs all-NVFP4** ([Verdict][verdict-p10] · [Probes](bench/README.md#release-r15))
   - **−17%** sampled KL (`0.0455 → 0.0376`), largest on chat (`0.0912 → 0.0779`) and chat-think (`0.1054 → 0.0819`)
-  - Costs **+3.0–5.1%** decode step time and **−13.2%** KV pool (`3.25M → 2.82M`)
-  - Counting to 2,500 passes **12/12** and **16/16** churning streams; two-turn cache equality passes **16/16**; 16-stream decode agreement holds **94.4%**
+  - Costs **+3.0–5.1%** decode step time and **−13.2%** KV pool (`3.25M → 2.83M`)
+  - Counting to 2,500 passes **12/12** and **16/16** churning streams; on r16's qualify boot the 15 follow-up streams that hit the prefix cache were token-equal (max logprob gap `0.22`) and the one that did not re-prefilled under 16-way load and flipped its first token (the same stream flips on r15 across boots); 16-stream decode agreement holds **94.1%**
 
 ### Serving checks and probes
 
-- **Long context and prefill contention** ([Gate report][gate-txt])
-  - **11.6 s** cold 255K prefill (`21.9k tok/s`), **0.16 s** resent (`253K` cached tokens), 255K needle recalled at 10% depth
-  - **101 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,397 tok/s** aggregate across 16 streams with one at 255K
-- **Vision** ([Image probe][images-r15] · [Frontend verdict][verdict-r12py])
+- **Long context and prefill contention** ([Gate report][gate-r16])
+  - **11.8 s** cold 255K prefill (`21.0k tok/s`), **0.16 s** resent (`255K` of `257K` prompt tokens cached), 255K needle recalled at 10% depth
+  - **101 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **5,392 tok/s** aggregate across 16 streams with one at 255K (`99%` of the short-only rate)
+- **Vision** ([Image probe][images-r16] · [Frontend verdict][verdict-r12py])
   - Switching to vLLM's Python frontend cut 16-screenshot (`1280×800`) TTFT from **35–45 s → 1.5 s** cold and **17–19 s → 0.08 s** warm, with flat decode speed
-  - **1, 16, 32, and 64** screenshots answered correctly (`0.13–5.98 s` cold, `0.06–0.11 s` warm, `<= 1.1 GiB` host RAM delta)
-- **Verification gate** ([Gate report][gate-txt] · [Near-tie](bench/README.md#the-chat-canberra-near-tie))
-  - **85 / 86** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health
-  - Sole miss: `chat-canberra` at 1 stream outputs bold `**Canberra**` instead of plain `Canberra` (a `0.125`-nat near-tie in BF16; [served][margin-r15] · [BF16][margin-bf16]; passes **12/12** plain at 4 streams)
+  - **1, 16, 32, and 64** screenshots answered correctly (`0.13 / 1.48 / 2.96 / 6.00 s` cold, `0.06–0.12 s` warm resends, `<= 1.05 GiB` host RAM delta)
+- **Verification gate** ([Gate report][gate-r16] · [Near-tie](bench/README.md#the-chat-canberra-near-tie))
+  - **86 / 86** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health
+  - The `chat-canberra` near-tie passed this boot (plain `Canberra`); at one stream it outputs bold `**Canberra**` on some boots (a `0.125`-nat near-tie in BF16; [served][margin-r15] · [BF16][margin-bf16]; passes **12/12** plain at 4 streams)
 
 ## Quick start
 
@@ -115,7 +116,7 @@ Requires x86-64 Linux, two RTX 5090s (32 GB each), 64 GB host RAM, CUDA 13 drive
 cp scripts/host.env.example scripts/host.env   # set BASE_MODEL_DIR, R14_MODEL_DIR, MODEL_DIR, DRAFT_DIR, CACHE_ROOT
 . scripts/host.env
 scripts/fetch.sh && scripts/fetch-dflash2.sh   # r15 checkpoint and drafter at pinned revisions (SHA-256 verified)
-docker build --target r13 -t qwen4-35b-a3b-dflash2:r13 docker/
+docker build --target r16 -t qwen4-35b-a3b-dflash2:r16 docker/
 scripts/serve.sh                               # listens on 127.0.0.1:18022 (no API key)
 docker logs -f qwen4-35b-a3b
 ```
@@ -128,6 +129,9 @@ To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [doc
 
 Every optimization layered onto `vllm/vllm-openai:qwen4`, newest first ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
+- **r16 — survey bundle: PLE without a draft-block reservation, small-M hyper-connections, drafter batching** ([Qualify][qualify-r16] · [Screen][screen-r16])
+  - `#72629` PLE reserves no draft block (+0.68 % KV pool), `#71783` fused small-M HC up, `#72560` SM120 HC split-K plans, `#72422` one drafter K/V launch (bitwise), `#72146` drafter on TRITON_ATTN window segments
+  - Step time **+1.6 to +3.1 %** against r15 at seven shapes; quality and KV pool otherwise unchanged; gate 86/86
 - **r15 — FP8 routed experts on layers 15–24** ([Verdict][verdict-p10] · [KL][kl-r15-sampled-txt])
   - Quality: **−17%** sampled KL vs `r14` (`0.0455 → 0.0376`)
   - Tradeoff: **−3.0–5.1%** decode step speed, **−13.2%** KV pool (`3.25M → 2.82M`)
@@ -169,6 +173,7 @@ Newest first. The five rows below use writing/reasoning-only floor prompts; earl
 
 | Release | Floor c1 | Floor c4 | Floor c8 | Floor c16 | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **r16**<br>`26-12-09` | 510.0 (482.9) | 1,318.8 (323.8) | 2,059.2 (267.7) | 2,879.0 (174.6) | 0.10<br>0.14 | 21.5k | 2.83M | PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; step `+1.6..+3.1 %` ([Qualify][qualify-r16] · [Screen][screen-r16]) |
 | **r15**<br>`26-12-08` | 521.5 (511.7) | 1,258.9 (309.3) | 2,018.5 (247.8) | 2,794.9 (178.5) | 0.10<br>0.14 | 21.8k | 2.82M | FP8 experts on layers 15–24; sampled KL `0.0455 → 0.0376` ([Qualify][qualify-r15] · [Verdict][verdict-p10]) |
 | **r14**<br>`26-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10<br>0.14 | 22.3k | 3.25M | Four-Over-Six NVFP4 experts; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
 | **r13**<br>`26-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10<br>0.23 | 22.3k | 3.25M | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
@@ -229,6 +234,15 @@ Original work in this repository uses the [MIT licence](LICENSE). Third-party co
 [qualify-r11]: bench/results/20261207T101115Z-qwen4-r11
 [qualify-r10]: bench/results/20261207T041141Z-qwen4-r10
 [qualify-json]: bench/results/20261208T112112Z-qwen4-r15/qualify.json
+[qualify-txt-r16]: bench/results/20261209T033123Z-qwen4-r16/qualify.txt
+[gate-r16]: bench/results/20261209T033123Z-qwen4-r16/gate-r16.txt
+[gate-json-r16]: bench/results/20261209T033123Z-qwen4-r16/gate-r16.json
+[images-r16]: bench/results/20261209T033123Z-qwen4-r16/images-r16.jsonl
+[boot-log-r16]: bench/results/20261209T033123Z-qwen4-r16/boot-qualify.log.gz
+[kl-r16-txt]: bench/results/20261209T033123Z-qwen4-r16/kl-r16-vs-bf16.txt
+[kl-r16-sampled-txt]: bench/results/20261209T033123Z-qwen4-r16/kl-sampled-r16-vs-bf16.txt
+[qualify-r16]: bench/results/20261209T033123Z-qwen4-r16/qualify.json
+[screen-r16]: bench/results/20261209T020004Z-qwen4-bundle/verdict-svb-vs-r15e.md
 [qualify-txt]: bench/results/20261208T112112Z-qwen4-r15/qualify.txt
 [gate-txt]: bench/results/20261208T112112Z-qwen4-r15/gate-p10.txt
 [images-r15]: bench/results/20261208T112112Z-qwen4-r15/images-p10.jsonl

@@ -41,6 +41,11 @@ if [[ $VERSION =~ ^r([6-9]|[1-9][0-9])$ ]]; then
   DFLASH_SPEC='{"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]],"draft_lm_head_quantization":"nvfp4"}'
   R6_FLAGS=(--enable-batch-sharded-sampling)
 fi
+# r16 and later run the drafter on TRITON_ATTN window segments (FLAN_TRITON_WINDOW_SEG, vllm#72146): the draft spec must
+# name that backend; r15 and older keep the image's FA2 window split.
+if [[ $VERSION =~ ^r([1-9][0-9])$ ]] && (( BASH_REMATCH[1] >= 16 )); then
+  DFLASH_SPEC=${DFLASH_SPEC%\}}',"attention_backend":"TRITON_ATTN"}'
+fi
 
 DOCKER=(
   -d

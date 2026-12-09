@@ -73,6 +73,20 @@ Release r15 changes no image file and no launcher flag either: its checkpoint is
 
 To serve r14 as it was measured, download it with `scripts/fetch.sh r14` ([`AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6`](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6), `ba017800`) or build it, and set `MODEL_DIR=$R14_MODEL_DIR` in `scripts/host.env`; the image and launcher stay as they are. r15's strict gate fails the `chat-canberra` check, which r14's passes ([the near-tie](../bench/README.md#the-chat-canberra-near-tie)).
 
+## Survey bundle since r16
+
+Release r16 adds five overlay files groups to the image and one launcher setting: the winners of the 2026-12-08 upstream survey, measured together on r15 before the bake (four paired blocks per arm on one boot each, `bench/results/` screens; step time **+1.6 to +3.1 %** against r15 at seven shapes, `bench/results/20261209T033123Z-qwen4-r16/`).
+
+| Variable | r16 | r15 | Measured |
+| --- | --- | --- | --- |
+| `FLAN_PLE_NOSPEC` | `1`: the PLE short convolution's layer group reserves no speculative-decode block, so each request holds one block fewer in the KV pool | unset: the group reserves a draft block per request | KV pool `2,823,765 → 2,842,845` tokens (`+0.68 %`), step unchanged |
+| `FLAN_HC_UP_SMALLM` | `1`: the hyper-connection up + gate + mix on a fused small-M kernel at 32 rows or fewer (`#71783`) | unset: one kernel per operation | step **+3.0 %** at single-stream code and **+2.3 %** at single-stream prose |
+| `FLAN_HC_SM120_PLANS` | `5-16:2,5,8;17-48:2,4,16`: split-K plans for the hyper-connection down + SiLU at 5 to 16 and 17 to 48 rows (`#72560`) | unset: the image's SM120 table without those rows | step **+0.6 to +1.1 %** at every shape from one to sixteen streams |
+| `FLAN_DFLASH_BATCH_KV` | `1`: one launch for the DFlash2 drafter's five layers' context K/V (`#72422`) | unset: one launch per layer | bitwise identical output, `5.6 µs` per step less |
+| `FLAN_TRITON_WINDOW_SEG` | `1`: the drafter's sliding-window attention on TRITON_ATTN window segments (`#72146`); `scripts/serve.sh` adds `"attention_backend":"TRITON_ATTN"` to the speculative config | unset: the image's FA2 window split | step **+2.0 %** at 16 streams (`+1.9 %` predicted from the kernel bench), unclear at one stream |
+
+The five changes are independent files and flags; the bundle screen measured them stacked, one boot per arm, against r15 (`bench/results/20261209T033123Z-qwen4-r16/` and the screen receipts beside it). Clear the five variables and remove `attention_backend` from the speculative config to serve r13's code paths with the same files installed.
+
 ## Rollback images
 
 Each stage of [`docker/Dockerfile`](../docker/Dockerfile) is the complete image of one release. Build an earlier one with its target and serve it by image ID. Started this way with r12's two launcher settings (above), the r12 image is release r12, the rollback for r13; the r11 image is release r11, the r10 image is release r10, and the r8 image is release r9:

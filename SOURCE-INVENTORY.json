@@ -6,6 +6,10 @@
       "spdx": "MIT"
     },
     {
+      "path": "docker/overlay/r16/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
       "path": "docker/overlay/r5/SHA256SUMS",
       "spdx": "MIT"
     },

@@ -1,0 +1,21 @@
+=== sva vs r15e: 4 pairs
+shape            decision   all pairs       d %    ±h %  pairs  statistic           step % tok/step %   lag1 stalls b/c  flags
+code@c1          undecided  undecided     +3.65   17.58   4/12  decode tok/s         +3.16     +0.73  -0.52        0/3  -
+prose@c1         undecided  undecided     -2.52   25.81   4/12  decode tok/s         +3.22     -5.88  -0.72        3/0  base:merged_outputs,candidate:
+code@c4-32k      flat       flat          +3.11    6.19   3/12  decode tok/s         +1.56     +0.12  +0.13        0/1  candidate:merged_outputs
+code@c8-32k      flat       flat          +1.71    5.08   4/12  decode tok/s         +0.78     +0.73  -0.59        2/2  candidate:merged_outputs
+prose@c8         undecided  undecided     +1.62    9.15   4/12  decode tok/s         +1.34     +0.62  +0.11        0/0  base:merged_outputs,base:skipp
+code@c16-32k     undecided  undecided     -0.12    5.12   4/12  decode tok/s         -0.05     -0.26  -0.40        0/0  -
+prose@c16        undecided  undecided     -0.57    6.63   4/12  decode tok/s         +0.05     +0.19  -0.26        0/0  base:merged_outputs,candidate:
+outcome: MORE
+=== svb vs r15e: 4 pairs
+shape            decision   all pairs       d %    ±h %  pairs  statistic           step % tok/step %   lag1 stalls b/c  flags
+code@c1          undecided  undecided     +3.88   18.19   4/12  decode tok/s         +3.07     +0.83  -0.44        0/0  -
+prose@c1         undecided  undecided     +0.97   12.87   4/12  decode tok/s         +3.00     -1.88  -0.43        3/3  base:merged_outputs,candidate:
+code@c4-32k      undecided  undecided     +0.35   14.01   4/12  decode tok/s         +1.88     -1.28  -0.36        0/0  -
+code@c8-32k      flat       undecided     +3.54    7.14   3/12  decode tok/s         +1.65     +1.60  -0.47        2/0  -
+prose@c8         undecided  undecided     +0.97    7.07   4/12  decode tok/s         +2.26     -1.27  -0.28        0/0  base:merged_outputs,base:skipp
+code@c16-32k     undecided  undecided     +1.16    5.36   4/12  decode tok/s         +2.01     -1.09  -0.62        0/0  -
+prose@c16        undecided  undecided     +1.94    8.02   4/12  decode tok/s         +1.62     -0.08  +0.14        0/0  base:merged_outputs,candidate:
+outcome: MORE
+winner: svb (qualify arm: the winner, + the hot-vocabulary winner if keep-hv-night.sh found one)
