@@ -21,7 +21,7 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - [vllm/vllm-openai:qwen4](https://hub.docker.com/r/vllm/vllm-openai/tags?name=qwen4) (TP2) extended with [our overlay Dockerfile](docker/Dockerfile):
     - SM120 split-K GEMM tables and non-stream-K MoE `w13` GEMMs
     - Single-slot Gated DeltaNet state replay and candidate-exchange sampling
-    - Small-M hyper-connection kernels, PLE without a draft-block reservation, a batched drafter K/V launch and the drafter on Triton window segments (r16)
+    - Small-M hyper-connection kernels, PLE without a draft-block reservation, a batched drafter K/V launch and the drafter on Triton window segments
   - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations)
 - **Window and KV pool** ([Boot log][boot-log-r16] · [Gate report][gate-r16])
   - **262,144** tokens per request
@@ -91,18 +91,18 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
 | All-NVFP4 (4/6) | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
 | Min-max RTN (primitive-ai) | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
 
-- **Tradeoff vs all-NVFP4** ([Verdict][verdict-p10] · [Probes](bench/README.md#release-r15))
+- **Tradeoff vs all-NVFP4** ([Probes](bench/README.md#release-r15))
   - **−17%** sampled KL (`0.0455 → 0.0376`), largest on chat (`0.0912 → 0.0779`) and chat-think (`0.1054 → 0.0819`)
-  - Costs **+3.0–5.1%** decode step time and **−13.2%** KV pool (`3.25M → 2.83M`)
-  - Counting to 2,500 passes **12/12** and **16/16** churning streams; on r16's qualify boot the 15 follow-up streams that hit the prefix cache were token-equal (max logprob gap `0.22`) and the one that did not re-prefilled under 16-way load and flipped its first token (the same stream flips on r15 across boots); 16-stream decode agreement holds **94.1%**
+  - **−13.2%** KV pool (`3.25M → 2.83M`)
+  - Counting to 2,500 passes **12/12** and **16/16** churning streams; on the qualify boot the 15 follow-up streams that hit the prefix cache were token-equal (max logprob gap `0.22`) and the one that did not re-prefilled under 16-way load and flipped its first token (a first-token near-tie at batch shape); 16-stream decode agreement holds **94.1%**
 
 ### Serving checks and probes
 
 - **Long context and prefill contention** ([Gate report][gate-r16])
   - **11.8 s** cold 255K prefill (`21.0k tok/s`), **0.16 s** resent (`255K` of `257K` prompt tokens cached), 255K needle recalled at 10% depth
   - **101 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **5,392 tok/s** aggregate across 16 streams with one at 255K (`99%` of the short-only rate)
-- **Vision** ([Image probe][images-r16] · [Frontend verdict][verdict-r12py])
-  - Switching to vLLM's Python frontend cut 16-screenshot (`1280×800`) TTFT from **35–45 s → 1.5 s** cold and **17–19 s → 0.08 s** warm, with flat decode speed
+- **Vision** ([Image probe][images-r16])
+  - 16-screenshot (`1280×800`) TTFT **1.5 s** cold and **0.08 s** warm, with flat decode speed
   - **1, 16, 32, and 64** screenshots answered correctly (`0.13 / 1.48 / 2.96 / 6.00 s` cold, `0.06–0.12 s` warm resends, `<= 1.05 GiB` host RAM delta)
 - **Verification gate** ([Gate report][gate-r16] · [Near-tie](bench/README.md#the-chat-canberra-near-tie))
   - **86 / 86** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health
@@ -115,7 +115,7 @@ Requires x86-64 Linux, two RTX 5090s (32 GB each), 64 GB host RAM, CUDA 13 drive
 ```sh
 cp scripts/host.env.example scripts/host.env   # set BASE_MODEL_DIR, R14_MODEL_DIR, MODEL_DIR, DRAFT_DIR, CACHE_ROOT
 . scripts/host.env
-scripts/fetch.sh && scripts/fetch-dflash2.sh   # r15 checkpoint and drafter at pinned revisions (SHA-256 verified)
+scripts/fetch.sh && scripts/fetch-dflash2.sh   # checkpoint and drafter at pinned revisions (SHA-256 verified)
 docker build --target r16 -t qwen4-35b-a3b-dflash2:r16 docker/
 scripts/serve.sh                               # listens on 127.0.0.1:18022 (no API key)
 docker logs -f qwen4-35b-a3b
