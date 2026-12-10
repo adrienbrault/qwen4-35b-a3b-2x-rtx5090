@@ -2,7 +2,7 @@
 
 # Configuration: switches and rollback images
 
-The served configuration is release r15: image r13 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on the checkpoint [`scripts/build-fp8-experts.sh`](../scripts/build-fp8-experts.sh) assembles: r14's, whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16, with the experts of layers 15-24 in FP8. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoints r14 and r15 introduced, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
+The served configuration is release r17: image r17 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on release r15's checkpoint, the one [`scripts/build-fp8-experts.sh`](../scripts/build-fp8-experts.sh) assembles: r14's, whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16, with the experts of layers 15-24 in FP8. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoints r14 and r15 introduced, the vLLM main image and sampled drafts of r17, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
 
 ## Run-time switches
 
@@ -86,6 +86,25 @@ Release r16 adds five overlay files groups to the image and one launcher setting
 | `FLAN_TRITON_WINDOW_SEG` | `1`: the drafter's sliding-window attention on TRITON_ATTN window segments (`#72146`); `scripts/serve.sh` adds `"attention_backend":"TRITON_ATTN"` to the speculative config | unset: the image's FA2 window split | step **+2.0 %** at 16 streams (`+1.9 %` predicted from the kernel bench), unclear at one stream |
 
 The five changes are independent files and flags; the bundle screen measured them stacked, one boot per arm, against r15 (`bench/results/20261209T033123Z-qwen4-r16/` and the screen receipts beside it). Clear the five variables and remove `attention_backend` from the speculative config to serve r13's code paths with the same files installed.
+
+## vLLM main and sampled drafts since r17
+
+Release r17 runs vLLM main at `168833ef85` (the wheel over the nightly image of `f07ca06331`, [`docker/Dockerfile`](../docker/Dockerfile) target `r17`) with r4 to r16's changes carried to that tree, on release r15's checkpoint and drafter. Each switch below is off when unset. The image `ENV` keeps seven earlier switches at their values in the table above: `FLAN_HC_SM120_TABLE=1`, `FLAN_CAND_SAMPLE=1`, `FLAN_DFLASH_QROWS=1`, `FLAN_SKINNY_DRAFTER=1`, `FLAN_CONV1D_BLOCK_N=1-2:32,4-4:64,16-16:128`, `FLAN_HUMMING_W13_NO_STREAM_K=1` and `FLAN_QWEN4_EFFORT_ALIASES=1`. [`scripts/serve.sh`](../scripts/serve.sh) passes the rest for images labelled r17 or later, with the same docker arguments as the measurement host's launcher ([argv comparison](../bench/results/20261210T133731Z-qwen4-r17-argv/compare.txt)).
+
+| Setting | r17 | Unset |
+| --- | --- | --- |
+| `FLAN_GDN_SLOTS`, `FLAN_GDN_REPLAY`, `FLAN_GDN_REPLAY_TILES` | `1`, `5-16` and r8's tile table: one speculative Gated DeltaNet state block per Mamba layer group, every speculative row replayed from the log (r11's mechanism on main's allocator) | main's allocation, one state block per drafted token |
+| `FLAN_PLE_NOSPEC` | `1`: the PLE short convolution's group reserves no speculative block (#72629) | the group reserves them |
+| `FLAN_MAMBA_WAIT_INFLIGHT` | `1`: a running request whose in-flight step holds the Mamba state block it needs waits one step instead of preempting itself (#72171) | main's scheduler |
+| `FLAN_MAIN_VERIFY_GEMM` | `1`: after main's own lookup, the measured skinny-GEMM rows and the CuTe and Triton split-K verify tables of r4 to r10 on TP2 SM120 BF16 inputs; it replaces `FLAN_LLGEMM_MIDM`, `FLAN_LLGEMM_MIDM_TRITON` and `FLAN_LLGEMM_MIDM_WIDTHS` | main's table (#71869) |
+| `FLAN_TRITON_WINDOW_SEG`, `FLAN_DFLASH_BATCH_KV` | `1`, `1`: r16's drafter levers (#72146, #72422) | off |
+| `FLAN_DFLASH_WINDOW_SPLITS` | `1-2:16,3-8:8`, r5's schedule; it applies only to drafter groups that run FlashAttention-2, and the r17 speculative config selects `TRITON_ATTN` | off |
+| `FLAN_QWEN4_PARSER_FIXES` | `1`: tool-call argument values keep CRLF around them and a literal `</parameter>` inside them (#71944, #71989) | main's parser |
+| `"draft_sample_method"`, `"draft_temperature_scale"`, `"draft_top_m"` | `"sparse"`, `0.5`, `8` in the speculative config: each draft is sampled from the top 8 of its 16 candidates at 0.5 times the request's temperature, and the rejection sampler verifies it against that distribution, so sampled output keeps the target's distribution; greedy requests keep the argmax drafts | argmax drafts |
+
+Installed and off in the served configuration: `FLAN_QSA_CAKE=1` (FlashInfer's Cake kernels for NVFP4 QSA instead of main's Triton path), `FLAN_QSA_BOUNDED_TOPK=1` or `all` (vLLM #72427's bounded top-k for the QSA indexer, from the library the build compiles; `FLAN_QSA_BOUNDED_TOPK_LIB` names another), `FLAN_DFLASH_HOTVOCAB=<map>` (DFlash2 candidates from a hot-token map), `FLAN_GDN_PREFILL_CP_MIN=<tokens>` (the prefill length at which Gated DeltaNet takes FlashInfer's chunk-parallel route; unset is main's 8,192), `FLAN_P10_AUDIT=1` (logs the Humming MoE configuration of each layer at load), `FLAN_SPARSE_Q_SHADOW=1` (reruns the dense verifier on each sparse step and counts mismatches) and `FLAN_SPARSE_Q_LOG_EVERY` (counter lines every N steps, default 1,000). `FLAN_PCIE_AR_TUNE` stays unset: FlashInfer 0.7.6.post1 rejects the r10 table's metadata, so vLLM tunes the all-reduce at boot. `FLAN_HC_UP_SMALLM` and `FLAN_HC_SM120_PLANS` are gone: main has #71783 and #72560. With sparse drafts on, the model refuses `FLAN_DFLASH_QROWS_CHECK` at load.
+
+To serve r16, build `--target r16` and serve it by image ID: the launcher's r17 block applies only to labels r17 and later. To run r17's argmax drafts on the r17 image, remove the three speculative-config fields from the r17 block of `scripts/serve.sh`.
 
 ## Rollback images
 
