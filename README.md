@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-10](docs/img/recipe-card-36ecc8d8.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-10](docs/img/recipe-card-e4db6ab9.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -86,7 +86,7 @@ Appended prefill holds `19,901–21,547 tok/s` from 4K to 256K context with deco
 Sampled requests draft from the top 8 of the drafter's 16 candidates at half the request temperature; greedy requests, as in the tables above, keep argmax drafts. Both pairs below compare that against argmax drafts on the same image, one boot per arm, with identical prompts and the server's default sampler (`T=1.0`, `top_p=0.95`, `top_k=20`).
 
 - **Thinking at 128K, steady state** (2026-12-10 12:23–12:41 UTC; [Pair][sq-steady] · [Summary][sq-steady-json])
-  - Per-stream decode **+5.5 %** at 4 streams and **+7.9 %** at 8 (median of three paired blocks; blocks `+2.6..+14.0 %` and `+6.1..+10.2 %`)
+  - Per-stream decode **+5.5 %** at 4 streams and **+7.9 %** at 8 (median of three paired blocks on one boot per arm, control booted first; blocks `+2.6..+14.0 %` and `+6.1..+10.2 %`; repetitions 2–3 alone `+1.3 %` and `+5.3 %`)
   - ~135K-token prompts already in the prefix cache, effort high, 1,024 forced thinking tokens per request; append TTFT within `±3.3 %`, KV pool equal
 - **Code at 128K** (2026-12-10 05:45–07:00 UTC; [Control first][sq-screen] · [Candidate first][sq-screen-rev])
   - Per-stream decode **+9.4 %** at 4 streams and **+9.3 %** at 8 (median of six paired blocks over both boot orders)
@@ -107,7 +107,7 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
   - **−13.2%** KV pool (`3.25M → 2.82M`)
 - **Probes on the qualify boot** ([Counting][count-r17] · [Two-turn][two-turn-r17] · [Decode agreement][agree-r17])
   - Counting to 2,500 passes **12/12** and **16/16** churning streams; 16-stream decode agreement holds **94.1%** and **94.2%**
-  - Two-turn probe: **15/16** streams decode turn 2 identically with and without turn 1 cached; the other's first token differs, picked at a `0.125`-nat margin in the uncached run (the batch-shape near-tie in the caveats)
+  - Two-turn probe: **15/16** streams decode turn 2 identically with and without turn 1 cached; the other's first token differs, picked at a `0.125`-nat margin in the uncached run (the batch-shape near-tie in the caveats). Unpadded run: the cached send read only the prompt's blocks, not the decode-written ones, so the probe's hit check fails ([two-turn probe](bench/README.md#two_turn_probepy))
 
 ### Serving checks and probes
 
@@ -183,7 +183,7 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
-Newest first. The five rows below use writing/reasoning-only floor prompts; earlier releases (`r4–r11`, mixed coding/extraction floor) are in the collapsible table.
+Newest first. The five rows below use writing/reasoning-only floor prompts; the collapsible table holds the earlier rows, with `r4–r11` on the mixed coding/extraction floor and the second r11 run and r12 on the writing/reasoning floor.
 
 <!-- sonde-llm:progression:start variant=base -->
 
@@ -232,7 +232,7 @@ Release is the release label, else the image tag, above the date measured (UTC).
 - **Checkpoint build and W8A8 activation handling**
   - `scripts/build-experts.sh` checks every shard against pinned SHA-256 sums (float32 tie-breaking in NumPy can differ across CPUs; pass `ALLOW_MISMATCH=1` only for unmeasured builds). FP8 layers declare W8A8 in `config.json` but run with BF16 activations under Humming MoE; a backend that quantizes activations will yield different numbers.
 - **Exactness and GDN non-determinism**
-  - Image overlays preserve target verification; sampled drafts are verified against the distribution they were drawn from, with 0 verifier mismatches across 26 sampler settings and a mixed phase in a shadow check ([Settings mix][sq-mix]). vLLM's Gated DeltaNet attention does not support `VLLM_BATCH_INVARIANT=1`, so identical greedy prompts can fork at near-ties across batch shapes.
+  - Image overlays preserve target verification; sampled drafts are verified against the distribution they were drawn from, with 0 verifier mismatches across 26 sampler settings and a mixed phase in a shadow check ([Settings mix][sq-mix]); in the control-first code screen's shadow run one rank's token-mismatch counter read 1 among 63,655 shadow-verified requests, inside the gate's tolerance of max(2, 10⁻⁴ × verifies), and 0 in the other order ([bench README](bench/README.md#sampled-drafts-against-argmax-drafts)). vLLM's Gated DeltaNet attention does not support `VLLM_BATCH_INVARIANT=1`, so identical greedy prompts can fork at near-ties across batch shapes.
 - **Allowed-token and logit-bias lists**
   - On this vLLM base, one request with more than 1,024 `allowed_token_ids` or `logit_bias` entries raises in the sampler and stops the engine (upstream vLLM PR #55164 is open); in the first settings-mix attempt every request after that phase failed ([Attempt 1][sq-mix-attempt1]). Keep both lists at 1,024 entries or fewer.
 - **Host RAM and prefill contention**
