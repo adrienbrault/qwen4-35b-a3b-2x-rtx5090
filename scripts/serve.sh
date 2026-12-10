@@ -6,7 +6,7 @@
 #   MODEL_DIR    checkpoint dir, mounted read-only (default: r15 mixed FP8/NVFP4)
 #   DRAFT_DIR    RadixArk DFlash2 drafter dir, mounted read-only
 #   CACHE_ROOT   per-image compile & kernel cache root
-#   QWEN4_IMAGE  image ID (sha256:...); defaults to local qwen4-35b-a3b-dflash2:r13
+#   QWEN4_IMAGE  image ID (sha256:...); defaults to local qwen4-35b-a3b-dflash2:r17
 #
 # All overlay env switches and rollbacks are documented in docs/CONFIGURATION.md.
 # Validate before booting:
@@ -18,7 +18,7 @@ NAME=qwen4-35b-a3b
 PORT=18022
 
 # Resolve image to an immutable sha256 ID so the compile cache is strictly per-image.
-IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r13)}
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r17)}
 [[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || {
   echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2
   exit 1
@@ -46,6 +46,25 @@ fi
 if [[ $VERSION =~ ^r([1-9][0-9])$ ]] && (( BASH_REMATCH[1] >= 16 )); then
   DFLASH_SPEC=${DFLASH_SPEC%\}}',"attention_backend":"TRITON_ATTN"}'
 fi
+# r17 and later (vLLM main 168833ef85): the drafts are sampled from the top 8 of their 16 candidates at half the
+# request's temperature and verified against that distribution (sparse-q); greedy requests keep the argmax drafts.
+# The switches below select the image's overlays, which are off by default on this tree (docs/CONFIGURATION.md).
+R17_ENV=()
+if [[ $VERSION =~ ^r(1[7-9]|[2-9][0-9])$ ]]; then
+  DFLASH_SPEC=${DFLASH_SPEC%\}}',"draft_sample_method":"sparse","draft_temperature_scale":0.5,"draft_top_m":8}'
+  R17_ENV=(
+    -e FLAN_GDN_SLOTS=1
+    -e FLAN_GDN_REPLAY=5-16
+    -e FLAN_GDN_REPLAY_TILES=2=8/1/1,3=8/1/1,4=8/1/1,5=8/1/1,6=8/1/1,8=8/1/1,10=8/1/1,12=8/1/1,16=8/1/3
+    -e FLAN_MAMBA_WAIT_INFLIGHT=1
+    -e FLAN_TRITON_WINDOW_SEG=1
+    -e FLAN_DFLASH_BATCH_KV=1
+    -e FLAN_DFLASH_WINDOW_SPLITS=1-2:16,3-8:8
+    -e FLAN_MAIN_VERIFY_GEMM=1
+    -e FLAN_PLE_NOSPEC=1
+    -e FLAN_QWEN4_PARSER_FIXES=1
+  )
+fi
 
 DOCKER=(
   -d
@@ -69,6 +88,7 @@ DOCKER=(
   # Model and DFlash2 drafter (path must contain "dflash" for vLLM's DFlash2 speculator)
   -v "$MODEL_DIR:/model:ro"
   -v "$DRAFT_DIR:/qwen4-dflash2:ro"
+  "${R17_ENV[@]}"
 )
 
 VLLM=(

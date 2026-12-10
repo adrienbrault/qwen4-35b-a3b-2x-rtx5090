@@ -1,0 +1,66 @@
+== (a) scripts/serve.sh @ r17 against the host launcher @ main-168833ef85, image sha256:2926befc5e73
+host launcher: 8 sparse-q mounts dropped (expected 8)
+docker options, in order: identical
+engine arguments as flag groups: identical
+engine argument order (expected difference: the two launchers list the same flags in another order):
+--- host
++++ public
+@@ -12,2 +12,3 @@
+ 2
++--disable-custom-all-reduce
+ --kv-cache-dtype
+@@ -16,5 +17,2 @@
+ fp8
+---speculative-config
+-{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
+---disable-custom-all-reduce
+ --enable-prefix-caching
+@@ -23,2 +21,6 @@
+ --enable-chunked-prefill
++--max-num-batched-tokens
++8192
++--long-prefill-token-threshold
++2048
+ --limit-mm-per-prompt
+@@ -31,8 +33,6 @@
+ --speculative-config
++{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}
++--speculative-config
+ {"method":"dflash","model":"/qwen4-dflash2","num_speculative_tokens":7,"kv_cache_dtype":"auto","num_speculative_tokens_per_batch_size":[[1,4,7],[5,16,4]],"draft_lm_head_quantization":"nvfp4","attention_backend":"TRITON_ATTN","draft_sample_method":"sparse","draft_temperature_scale":0.5,"draft_top_m":8}
+ --enable-batch-sharded-sampling
+---max-num-batched-tokens
+-8192
+---long-prefill-token-threshold
+-2048
+ --model-loader-extra-config
+expected difference in the docker options (the host launcher's sparse-q mounts):
+--- host
++++ public
+@@ -45,17 +45 @@
+ FLAN_QWEN4_PARSER_FIXES=1
+--v
+-<SPARSE_Q>/vllm/config/speculative.py:/usr/local/lib/python3.14/dist-packages/vllm/config/speculative.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/model_runner.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/dflash2/config.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash2/config.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/flan_sparse_q.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/flan_sparse_q.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py:ro
+--v
+-<SPARSE_Q>/vllm/v1/worker/gpu/spec_decode/speculator.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/speculator.py:ro
+== served engine (boot log, 2026-12-10) against scripts/serve.sh @ r17
+23 of 23 engine flags (the MTP --speculative-config, overridden, left out) equal the live non-default args; live args without a flag: none; positional model '/model'
+live speculative_config: {"method": "dflash", "model": "/qwen4-dflash2", "num_speculative_tokens": 7, "kv_cache_dtype": "auto", "num_speculative_tokens_per_batch_size": [[1, 4, 7], [5, 16, 4]], "draft_lm_head_quantization": "nvfp4", "attention_backend": "TRITON_ATTN", "draft_sample_method": "sparse", "draft_temperature_scale": 0.5, "draft_top_m": 8}
+verdict (a): PASS
+== (b) scripts/serve.sh before (1ceb119) and after, older images
+r16: identical (67 arguments)
+r13: identical (67 arguments)
+r6: identical (67 arguments)
+r5: identical (66 arguments)
+verdict (b): PASS
