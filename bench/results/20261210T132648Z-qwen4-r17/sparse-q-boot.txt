@@ -1,0 +1,2 @@
+   2 flan sparse-q: on: draft_sample_method sparse, tau 0.5 (T_q = max(tau T, 0.01), 0 for greedy), draft_top_m 8 of 16 candidates; q rows [16, 7, 16] at (req_state * 7 + step) * 16; shadow off
+   2 flan sparse-q: the rejection sampler verifies sampled drafts against the walk's q (standard rejection, fp32 Gumbel; greedy rows argmax/one-hot as before); shadow off

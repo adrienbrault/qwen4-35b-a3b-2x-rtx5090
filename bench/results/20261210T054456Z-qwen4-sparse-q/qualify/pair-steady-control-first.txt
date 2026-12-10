@@ -1,0 +1,36 @@
+== steady-state thinking, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor
+   c4-128k-b0.jsonl: rows 12/12, prompt digests equal 12/12, server prompt lengths equal 12/12, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 8/8
+   c4-128k-b0.jsonl: steady state, 3 timed repetitions of 4 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+   c4-128k-b1.jsonl: rows 12/12, prompt digests equal 12/12, server prompt lengths equal 12/12, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 8/8
+   c4-128k-b1.jsonl: steady state, 3 timed repetitions of 4 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+   c4-128k-b2.jsonl: rows 12/12, prompt digests equal 12/12, server prompt lengths equal 12/12, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 8/8
+   c4-128k-b2.jsonl: steady state, 3 timed repetitions of 4 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+   c8-128k-b0.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 16/16
+   c8-128k-b0.jsonl: steady state, 3 timed repetitions of 8 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+   c8-128k-b1.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 16/16
+   c8-128k-b1.jsonl: steady state, 3 timed repetitions of 8 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+   c8-128k-b2.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 16/16
+   c8-128k-b2.jsonl: steady state, 3 timed repetitions of 8 streams over warmed prefixes (rows 'turn' 1, 3, 5 = repetitions 1, 2, 3; 'cold' below = repetition 1, also warm); rows below 99 % cached 0, preemptions 0.0 | 0.0
+-- c4-128k: thinking turns (min_tokens = max_tokens, effort high), r17 | sq (delta)
+   block 0: decode 351.5709 | 360.6356 (2.58 %); append TTFT p50 0.1505 | 0.1522 (1.13 %), p90 0.155 | 0.1544; cold TTFT 0.1552 | 0.1664; thinking share 0.9749 | 1.0, closed early 1 | 0 of 12 | 12; KV peak 0.18598884066955979 | 0.19714817110973337, preemptions 0.0 | 0.0; accepted/step 2.568 | 2.66; aggregate 1224.0 | 1301.2; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   block 1: decode 373.4772 | 394.1518 (5.54 %); append TTFT p50 0.153 | 0.158 (3.27 %), p90 0.1563 | 0.1612; cold TTFT 0.1733 | 0.1751; thinking share 0.9367 | 0.9985, closed early 3 | 1 of 12 | 12; KV peak 0.18598884066955979 | 0.18598884066955979, preemptions 0.0 | 0.0; accepted/step 2.802 | 2.94; aggregate 1283.1 | 1420.9; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   block 2: decode 347.4898 | 396.098 (13.99 %); append TTFT p50 0.1574 | 0.1542 (-2.03 %), p90 0.164 | 0.1597; cold TTFT 0.1731 | 0.1529; thinking share 0.9518 | 1.0, closed early 1 | 0 of 12 | 12; KV peak 0.18598884066955979 | 0.18598884066955979, preemptions 0.0 | 0.0; accepted/step 2.68 | 2.902; aggregate 1252.9 | 1361.0; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   paired block deltas % (sq vs r17; steady-state thinking, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor), median (min, max): decode_tps_median 5.54 % (2.58, 13.99); decode_tps_warm_median 1.3 % (-0.21, 13.27); decode_tps_cold_median 6.98 % (1.59, 10.69); ttft_append_median 1.13 % (-2.03, 3.27); ttft_append_p90 -0.39 % (-2.62, 3.13); ttft_cold 1.04 % (-11.67, 7.22); thinking_share 5.06 % (2.57, 6.6)
+   TTFT cold p50/p95/p99 s (n): 0.165, 0.176, 0.177 (12) | 0.16, 0.176, 0.177 (12)
+   TTFT warm (all later turns) p50/p95/p99 s (n): 0.153, 0.164, 0.164 (24) | 0.154, 0.161, 0.162 (24)
+-- c8-128k: thinking turns (min_tokens = max_tokens, effort high), r17 | sq (delta)
+   block 0: decode 295.1273 | 325.3298 (10.23 %); append TTFT p50 0.2454 | 0.2423 (-1.26 %), p90 0.2484 | 0.2484; cold TTFT 0.2564 | 0.2582; thinking share 0.9874 | 1.0, closed early 2 | 0 of 24 | 24; KV peak 0.3719776813391197 | 0.3719776813391197, preemptions 0.0 | 0.0; accepted/step 2.505 | 2.721; aggregate 2102.0 | 2173.0; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   block 1: decode 291.0237 | 314.0885 (7.93 %); append TTFT p50 0.238 | 0.2436 (2.35 %), p90 0.2423 | 0.2454; cold TTFT 0.2457 | 0.2526; thinking share 1.0 | 0.996, closed early 0 | 1 of 24 | 24; KV peak 0.3719776813391197 | 0.39801611903285805, preemptions 0.0 | 0.0; accepted/step 2.439 | 2.719; aggregate 2040.8 | 2256.1; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   block 2: decode 293.7068 | 311.6079 (6.09 %); append TTFT p50 0.2366 | 0.2407 (1.73 %), p90 0.2441 | 0.2444; cold TTFT 0.2139 | 0.2122; thinking share 1.0 | 1.0, closed early 0 | 0 of 24 | 24; KV peak 0.3719776813391197 | 0.3719776813391197, preemptions 0.0 | 0.0; accepted/step 2.525 | 2.67; aggregate 2042.1 | 2182.0; min cached share of prompt 0.9968 | 0.9968
+     tool turns: decode None | None, TTFT p50 None | None, valid/emitted/turns 0/0/0 | 0/0/0, output tokens 0 | 0
+   paired block deltas % (sq vs r17; steady-state thinking, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor), median (min, max): decode_tps_median 7.93 % (6.09, 10.23); decode_tps_warm_median 5.32 % (2.19, 14.64); decode_tps_cold_median 8.58 % (6.87, 11.43); ttft_append_median 1.73 % (-1.26, 2.35); ttft_append_p90 0.12 % (0.0, 1.28); ttft_cold 0.7 % (-0.79, 2.81); thinking_share 0.0 % (-0.4, 1.28)
+   TTFT cold p50/p95/p99 s (n): 0.246, 0.259, 0.26 (24) | 0.254, 0.262, 0.263 (24)
+   TTFT warm (all later turns) p50/p95/p99 s (n): 0.24, 0.248, 0.249 (48) | 0.242, 0.248, 0.249 (48)
+PAIR OK (matched work)
+STEADY_VERDICT c4-128k: per-stream decode deltas [2.58, 5.54, 13.99] %, median +5.54 %: no hold
+STEADY_VERDICT c8-128k: per-stream decode deltas [10.23, 7.93, 6.09] %, median +7.93 %: no hold

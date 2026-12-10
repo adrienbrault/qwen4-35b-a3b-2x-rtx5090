@@ -1,0 +1,3 @@
+/srv/qwen5090/cache/day0/qwen4-35b/vllm-2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1 /root/.cache true
+/srv/qwen5090/fast/models/qwen4-35b-a3b-dflash2 /qwen4-dflash2 false
+/srv/qwen5090/fast/models/qwen4-35b-a3b-nvfp4a16-p10 /model false

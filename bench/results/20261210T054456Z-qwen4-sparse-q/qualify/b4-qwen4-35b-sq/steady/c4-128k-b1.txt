@@ -1,0 +1,1 @@
+SQM_CELL {"cell": "c4-128k", "block": 1, "errors": 0, "decode_tps_median": 394.1518, "ttft_append_median": 0.158, "ttft_cold": 0.1751, "thinking_share": 0.9985, "kv_peak": 0.18598884066955979, "preemptions": 0.0}

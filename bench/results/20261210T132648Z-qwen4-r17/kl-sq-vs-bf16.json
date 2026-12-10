@@ -1,0 +1,244 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "sq",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.35.0rc1.dev571+g168833ef8",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.017827335145686386,
+  "p95_kl": 0.08088356004503305,
+  "max_kl": 1.3821969659520719,
+  "top1_agreement": 0.9481955762514552,
+  "top5_agreement": 0.8986030267753066,
+  "mean_abs_delta_logprob": 0.09684116443494466,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.007650166446522725,
+      "top1_agreement": 0.9804270462633452
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.01896896525741281,
+      "top1_agreement": 0.9343065693430657
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.04007784260994676,
+      "top1_agreement": 0.9038461538461539
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.013920176956682233,
+      "top1_agreement": 0.9515011547344111
+    }
+  ],
+  "worst": [
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 261,
+      "kl": 1.3821969659520719,
+      "token": " other",
+      "context": "\n        let counts = word_counts(\"The cat saw the",
+      "reference_top": [
+        {
+          "token": " CAT",
+          "prob": 0.376
+        },
+        {
+          "token": " cat",
+          "prob": 0.332
+        },
+        {
+          "token": " dog",
+          "prob": 0.228
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " dog",
+          "prob": 0.805
+        },
+        {
+          "token": " Dog",
+          "prob": 0.085
+        },
+        {
+          "token": " CAT",
+          "prob": 0.035
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.5487498403675819,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " step",
+          "prob": 0.236
+        },
+        {
+          "token": " Process",
+          "prob": 0.183
+        },
+        {
+          "token": " Step",
+          "prob": 0.162
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.313
+        },
+        {
+          "token": " Process",
+          "prob": 0.277
+        },
+        {
+          "token": " process",
+          "prob": 0.066
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 10,
+      "kl": 0.475390166543176,
+      "token": " sea",
+      "context": "ides are the regular rise and fall of the",
+      "reference_top": [
+        {
+          "token": " sea",
+          "prob": 0.493
+        },
+        {
+          "token": " ocean",
+          "prob": 0.435
+        },
+        {
+          "token": " surface",
+          "prob": 0.019
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " sea",
+          "prob": 0.875
+        },
+        {
+          "token": " ocean",
+          "prob": 0.118
+        },
+        {
+          "token": " level",
+          "prob": 0.002
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 40,
+      "kl": 0.3846016787447758,
+      "token": " own",
+      "context": " to fur. Ben's pet cannot fly. Chloe does not",
+      "reference_top": [
+        {
+          "token": " own",
+          "prob": 0.484
+        },
+        {
+          "token": " have",
+          "prob": 0.377
+        },
+        {
+          "token": " like",
+          "prob": 0.084
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " have",
+          "prob": 0.445
+        },
+        {
+          "token": " like",
+          "prob": 0.306
+        },
+        {
+          "token": " own",
+          "prob": 0.144
+        }
+      ]
+    },
+    {
+      "item": "math-rates",
+      "category": "math",
+      "position": 34,
+      "kl": 0.32547658460840323,
+      "token": " it",
+      "context": " pipe B in 4 hours, while a drain empties",
+      "reference_top": [
+        {
+          "token": " the",
+          "prob": 0.539
+        },
+        {
+          "token": " it",
+          "prob": 0.288
+        },
+        {
+          "token": " a",
+          "prob": 0.106
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " it",
+          "prob": 0.653
+        },
+        {
+          "token": " the",
+          "prob": 0.308
+        },
+        {
+          "token": " a",
+          "prob": 0.022
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

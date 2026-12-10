@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (sq) against reference qwen4-35b-a3b (bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0178 nats, p95 0.0809, max 1.3822; top-1 agreement 94.82 %, top-5 89.86 %; mean |Δ logprob| 0.0968 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0077  top-1 98.04 %
+  math          411 positions  mean KL 0.0190  top-1 93.43 %
+  prose         312 positions  mean KL 0.0401  top-1 90.38 %
+  structured    433 positions  mean KL 0.0139  top-1 95.15 %
+  KL 1.3822 at code-rust token 261 " other" after "\n        let counts = word_counts(\"The cat saw the": reference " CAT" 0.376, " cat" 0.332, " dog" 0.228 | candidate " dog" 0.805, " Dog" 0.085, " CAT" 0.035
+  KL 0.5487 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " step" 0.236, " Process" 0.183, " Step" 0.162 | candidate ":" 0.313, " Process" 0.277, " process" 0.066
+  KL 0.4754 at prose-explain token 10 " sea" after "ides are the regular rise and fall of the": reference " sea" 0.493, " ocean" 0.435, " surface" 0.019 | candidate " sea" 0.875, " ocean" 0.118, " level" 0.002
+  KL 0.3846 at math-logic token 40 " own" after " to fur. Ben's pet cannot fly. Chloe does not": reference " own" 0.484, " have" 0.377, " like" 0.084 | candidate " have" 0.445, " like" 0.306, " own" 0.144
+  KL 0.3255 at math-rates token 34 " it" after " pipe B in 4 hours, while a drain empties": reference " the" 0.539, " it" 0.288, " a" 0.106 | candidate " it" 0.653, " the" 0.308, " a" 0.022
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

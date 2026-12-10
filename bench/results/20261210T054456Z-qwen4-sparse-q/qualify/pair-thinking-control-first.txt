@@ -1,0 +1,28 @@
+== thinking turns, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor
+   c4-128k-b0.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 20/20
+   c4-128k-b1.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 20/20
+   c4-128k-b2.jsonl: rows 24/24, prompt digests equal 24/24, server prompt lengths equal 24/24, thinking turns at 1024 tokens 12/12, errors 0, cached prompt tokens equal on warm turns 20/20
+   c8-128k-b0.jsonl: rows 48/48, prompt digests equal 48/48, server prompt lengths equal 48/48, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 40/40
+   c8-128k-b1.jsonl: rows 48/48, prompt digests equal 48/48, server prompt lengths equal 48/48, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 40/40
+   c8-128k-b2.jsonl: rows 48/48, prompt digests equal 48/48, server prompt lengths equal 48/48, thinking turns at 1024 tokens 24/24, errors 0, cached prompt tokens equal on warm turns 40/40
+-- c4-128k: thinking turns (min_tokens = max_tokens, effort high), r17 | sq (delta)
+   block 0: decode 227.0204 | 240.4101 (5.9 %); append TTFT p50 0.3418 | 0.3395 (-0.67 %), p90 0.465 | 0.3985; cold TTFT 23.7046 | 23.7074; thinking share 0.9067 | 0.7303, closed early 4 | 5 of 12 | 12; KV peak 0.20334779913205203 | 0.2039677619342839, preemptions 0.0 | 0.0; accepted/step 2.62 | 2.767; aggregate 376.9 | 419.5
+     tool turns: decode 262.2772 | 320.2811, TTFT p50 0.2886 | 0.2907, valid/emitted/turns 10/10/12 | 11/11/12, output tokens 2670 | 1843
+   block 1: decode 233.0527 | 260.1775 (11.64 %); append TTFT p50 0.3336 | 0.3429 (2.79 %), p90 0.3435 | 0.5181; cold TTFT 23.7605 | 23.7802; thinking share 0.7933 | 0.8195, closed early 4 | 6 of 12 | 12; KV peak 0.19900805951642897 | 0.20334779913205203, preemptions 0.0 | 0.0; accepted/step 2.481 | 2.748; aggregate 350.6 | 511.7
+     tool turns: decode 187.4974 | 151.5359, TTFT p50 0.2889 | 0.2876, valid/emitted/turns 10/10/12 | 12/12/12, output tokens 3091 | 765
+   block 2: decode 216.8159 | 245.3468 (13.16 %); append TTFT p50 0.416 | 0.337 (-18.99 %), p90 0.554 | 0.5011; cold TTFT 23.7873 | 23.7989; thinking share 0.779 | 0.8599, closed early 7 | 3 of 12 | 12; KV peak 0.19962802231866084 | 0.19900805951642897, preemptions 0.0 | 0.0; accepted/step 2.561 | 2.886; aggregate 370.6 | 362.1
+     tool turns: decode 275.4935 | 324.8412, TTFT p50 0.2988 | 0.3006, valid/emitted/turns 8/8/12 | 9/9/12, output tokens 4642 | 2606
+   paired block deltas % (sq vs r17; thinking turns, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor), median (min, max): decode_tps_median 11.64 % (5.9, 13.16); decode_tps_warm_median 3.56 % (-5.32, 11.64); decode_tps_cold_median 50.84 % (15.79, 78.73); ttft_append_median -0.67 % (-18.99, 2.79); ttft_append_p90 -9.55 % (-14.3, 50.83); ttft_cold 0.05 % (0.01, 0.08); thinking_share 3.3 % (-19.46, 10.39)
+   TTFT cold p50/p95/p99 s (n): 23.73, 23.788, 23.789 (12) | 23.744, 23.8, 23.8 (12)
+   TTFT warm (all later turns) p50/p95/p99 s (n): 0.318, 14.985, 16.993 (60) | 0.332, 19.725, 20.741 (60)
+-- c8-128k: thinking turns (min_tokens = max_tokens, effort high), r17 | sq (delta)
+   block 0: decode 139.8274 | 124.7591 (-10.78 %); append TTFT p50 0.3539 | 0.3641 (2.88 %), p90 0.7446 | 0.901; cold TTFT 41.0469 | 41.0601; thinking share 0.7809 | 0.8019, closed early 9 | 8 of 24 | 24; KV peak 0.4066955982641042 | 0.4004959702417855, preemptions 0.0 | 0.0; accepted/step 2.36 | 2.683; aggregate 347.5 | 331.5
+     tool turns: decode 153.7869 | 145.1079, TTFT p50 0.2906 | 0.319, valid/emitted/turns 20/20/24 | 23/23/24, output tokens 5499 | 2717
+   block 1: decode 136.6672 | 102.0173 (-25.35 %); append TTFT p50 0.4586 | 0.4546 (-0.87 %), p90 0.7455 | 0.6747; cold TTFT 41.1802 | 41.1867; thinking share 0.8362 | 0.7965, closed early 7 | 9 of 24 | 24; KV peak 0.4066955982641042 | 0.40359578425294484, preemptions 0.0 | 0.0; accepted/step 2.391 | 2.666; aggregate 322.2 | 325.3
+     tool turns: decode 221.5258 | 105.5186, TTFT p50 0.4484 | 0.3342, valid/emitted/turns 22/22/24 | 24/24/24, output tokens 2387 | 2128
+   block 2: decode 124.9102 | 180.8124 (44.75 %); append TTFT p50 0.5348 | 0.4662 (-12.83 %), p90 0.7916 | 0.7118; cold TTFT 41.1462 | 41.1769; thinking share 0.8064 | 0.882, closed early 7 | 6 of 24 | 24; KV peak 0.40731556106633604 | 0.402975821450713, preemptions 0.0 | 0.0; accepted/step 2.397 | 2.609; aggregate 344.5 | 339.1
+     tool turns: decode 207.3806 | 164.8779, TTFT p50 0.3018 | 0.4617, valid/emitted/turns 20/20/24 | 22/22/24, output tokens 5447 | 3636
+   paired block deltas % (sq vs r17; thinking turns, r17 vs sq, single pair (control-first: qwen4-35b-r17 booted first), no cross-boot floor), median (min, max): decode_tps_median -10.78 % (-25.35, 44.75); decode_tps_warm_median 7.76 % (-6.39, 7.98); decode_tps_cold_median -7.46 % (-11.95, 29.33); ttft_append_median -0.87 % (-12.83, 2.88); ttft_append_p90 -9.5 % (-10.08, 21.0); ttft_cold 0.03 % (0.02, 0.07); thinking_share 2.69 % (-4.75, 9.38)
+   TTFT cold p50/p95/p99 s (n): 41.104, 47.477, 47.48 (24) | 41.115, 47.477, 47.482 (24)
+   TTFT warm (all later turns) p50/p95/p99 s (n): 0.39, 30.594, 35.543 (120) | 0.371, 28.346, 31.346 (120)
+PAIR OK (matched work)

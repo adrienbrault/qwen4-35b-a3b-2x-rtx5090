@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b (r17) against reference qwen4-35b-a3b (bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0383 nats, p95 0.1813, max 4.8384; top-1 agreement 94.95 %, top-5 88.02 %; mean |Δ logprob| 0.0964 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0776  top-1 91.47 %
+  chat-think   4021 positions  mean KL 0.0872  top-1 90.80 %
+  code         4024 positions  mean KL 0.0206  top-1 96.87 %
+  code-think   4096 positions  mean KL 0.0275  top-1 94.70 %
+  math         2705 positions  mean KL 0.0102  top-1 98.23 %
+  math-think   3826 positions  mean KL 0.0130  top-1 97.28 %
+  tool          598 positions  mean KL 0.0208  top-1 98.83 %
+  tool-think   1046 positions  mean KL 0.0177  top-1 95.79 %
+  KL 4.8384 at chat-01-think token 168 " Eyes" after "x more than red.\n4. Why not violet?": reference " Our" 0.473, " Eyes" 0.418, " Human" 0.064 | candidate " Violet" 0.975, " Two" 0.010, " Eyes" 0.006
+  KL 4.3583 at chat-04-think token 273 " military" after " a third of the land, held the best bishoprics,": reference " military" 0.944, " army" 0.053, " officer" 0.001 | candidate " abb" 0.563, " ab" 0.387, " military" 0.010
+  KL 4.0879 at chat-04-think token 348 " roughly" after " from elite offices; urban artisans and wage laborers; and": reference " roughly" 0.843, " peasants" 0.069, " peasant" 0.025 | candidate " above" 0.979, " roughly" 0.014, "," 0.004
+  KL 4.0127 at tool-04-nothink token 39 "<|im_end|>" after "imperial\n</parameter>\n</function>\n</tool_call>": reference "<|im_end|>" 1.000, "<tool_call>" 0.000, "\u{301}" 0.000 | candidate "<tool_call>" 0.982, "<|im_end|>" 0.018, "${" 0.000
+  KL 3.9204 at chat-04-think token 46 " (" after ": social structure/inequality (three estates), fiscal crisis": reference " from" 0.901, " (" 0.095, "," 0.002 | candidate " (" 0.930, "," 0.059, " from" 0.009
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

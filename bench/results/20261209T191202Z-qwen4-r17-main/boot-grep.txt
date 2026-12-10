@@ -1,0 +1,8 @@
+   1 2026-12-09T19:09:15.129350280Z (Worker_TP0 pid=113) INFO 12-09 19:09:15 [qwen_gdn_linear_attn.py:1367] FLAN_GDN_SLOTS=1: one speculative GDN state block, spec rows lazy
+   1 flan humming-nosk: MoE w13 without stream-K
+   2 flan skinny plan query (1280, 2048): hit
+   2 flan skinny plan query (2048, 1024): hit
+   2 flan skinny plan query (2048, 10240): hit
+   2 flan skinny plan query (2048, 3072): hit
+   4 flan verify GEMM enabled (SM120 TP2)
+   1 GPU KV cache size: 2,858,786 tokens, Maximum concurrency for 262,144 tokens per request: 10.91x

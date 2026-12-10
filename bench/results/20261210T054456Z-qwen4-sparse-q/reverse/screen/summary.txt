@@ -1,0 +1,42 @@
+
+== block 0
+  code@c4-128k: per-stream decode 362.643 / 428.988 (+18.29 %); aggregate +18.07 %; tokens/step 2.833 / 3.24; step ms 7.537 / 7.514 (-0.31 %); warm TTFT 0.252 / 0.255 s; gen 10240 / 10240
+  code@c8-128k: per-stream decode 296.227 / 322.421 (+8.84 %); aggregate +5.04 %; tokens/step 2.701 / 2.861; step ms 8.588 / 8.506 (-0.95 %); warm TTFT 0.491 / 0.487 s; gen 10240 / 10240
+    qwen4-35b-sq0: accepted/step 2.777 acceptance 0.3248 drafts 7934.0 draft tokens 43415.0; KV peak 0.3869 preemptions 0.0 prefix hit rate 0.5739
+    qwen4-35b-sq: accepted/step 3.007 acceptance 0.3707 drafts 7334.0 draft tokens 39710.0; KV peak 0.3831 preemptions 0.0 prefix hit rate 0.5739
+
+== block 1
+  code@c4-128k: per-stream decode 410.464 / 425.141 (+3.58 %); aggregate +7.06 %; tokens/step 3.075 / 3.357; step ms 7.608 / 7.725 (+1.54 %); warm TTFT 0.286 / 0.284 s; gen 10240 / 10240
+  code@c8-128k: per-stream decode 317.553 / 331.386 (+4.36 %); aggregate +9.35 %; tokens/step 2.634 / 2.877; step ms 8.551 / 8.562 (+0.13 %); warm TTFT 0.381 / 0.385 s; gen 10240 / 10240
+    qwen4-35b-sq0: accepted/step 2.79 acceptance 0.3283 drafts 7902.0 draft tokens 43074.0; KV peak 0.3819 preemptions 0.0 prefix hit rate 0.5743
+    qwen4-35b-sq: accepted/step 3.063 acceptance 0.381 drafts 7206.0 draft tokens 39015.0; KV peak 0.3819 preemptions 0.0 prefix hit rate 0.5743
+
+== block 2
+  code@c4-128k: per-stream decode 374.133 / 382.342 (+2.19 %); aggregate +7.11 %; tokens/step 2.82 / 2.95; step ms 7.59 / 7.511 (-1.04 %); warm TTFT 0.271 / 0.281 s; gen 10240 / 10240
+  code@c8-128k: per-stream decode 295.909 / 333.887 (+12.83 %); aggregate +11.77 %; tokens/step 2.605 / 2.885; step ms 8.547 / 8.538 (-0.11 %); warm TTFT 0.326 / 0.327 s; gen 10240 / 10240
+    qwen4-35b-sq0: accepted/step 2.703 acceptance 0.3117 drafts 8153.0 draft tokens 44537.0; KV peak 0.3838 preemptions 0.0 prefix hit rate 0.575
+    qwen4-35b-sq: accepted/step 2.937 acceptance 0.3527 drafts 7510.0 draft tokens 41257.0; KV peak 0.3583 preemptions 0.0 prefix hit rate 0.575
+
+== speed pair (candidate/control - 1, medians over blocks; one boot per arm, order as run)
+  code@c4-128k: per-stream decode +3.58 % (blocks +18.29 %, +3.58 %, +2.19 %); aggregate +7.11 %; step -0.31 %; tokens/step 2.833 -> 3.24
+  code@c8-128k: per-stream decode +8.84 % (blocks +8.84 %, +4.36 %, +12.83 %); aggregate +9.35 %; step -0.11 %; tokens/step 2.634 -> 2.877
+  DFlash2 pooled over blocks, qwen4-35b-sq0: {'drafts': 23989.0, 'draft_tokens': 131026.0, 'accepted_tokens': 42126.0, 'accepted_per_step': 2.756, 'acceptance_rate': 0.3215}
+  DFlash2 pooled over blocks, qwen4-35b-sq: {'drafts': 22050.0, 'draft_tokens': 119982.0, 'accepted_tokens': 44134.0, 'accepted_per_step': 3.002, 'acceptance_rate': 0.3678}
+
+pairing checks: PASS (sonde build, image, request/shape/prompt hashes)
+
+== Gate 3 (flan/serve-kit-targets/results/2026-12-10/qwen4-sparse-q/reverse/screen/gate3/gate3.txt)
+load: 651 requests {'ok': 625, 'aborted': 26}; summary {"completion_tokens": 291163, "ok_by_T": {"0": 109, "0.3": 116, "0.7": 135, "1.0": 144, "1.5": 121}, "peak_concurrency": 16, "prompt_tokens_max": 32891, "requests": 651, "status": {"aborted": 26, "ok": 625}, "stopped_early": false}
+TP0: 414 counter lines, 28 after the boundary; last steps 20700, sparse 119192, onehot 0, qmiss 0, shadow 75502, ns_mis 0, tok_mis 0, rank_eq 139930, rank_ne 0
+TP1: 414 counter lines, 28 after the boundary; last steps 20700, sparse 104903, onehot 0, qmiss 0, shadow 64215, ns_mis 0, tok_mis 0, rank_eq 139930, rank_ne 0
+SQ_VERDICT gate3 PASS
+== counters on the screen boots
+TP0: 13 counter lines, 6 after the boundary; last steps 13000, sparse 40356, onehot 0, qmiss 0, shadow 0, ns_mis 0, tok_mis 0, rank_eq 0, rank_ne 0
+TP1: 13 counter lines, 6 after the boundary; last steps 13000, sparse 30668, onehot 0, qmiss 0, shadow 0, ns_mis 0, tok_mis 0, rank_eq 0, rank_ne 0
+SQ_VERDICT screen PASS
+SQ_VERDICT inert PASS
+== KV pool: qwen4-35b-sq0 2,858,786, qwen4-35b-sq 2,858,786
+== greedy identity qwen4-35b-sq vs qwen4-35b-sq0 (16 prompts, temperature 0, c1, 256 tokens; reported, not a gate: cross-boot greedy
+   determinism of this engine is not established, GDN has no batch-invariant mode)
+SQ_IDENTITY {"evidence": ["token_ids"], "matches": 16, "mismatches": [], "of": 16}
+== sonde verdict rc=2 (flan/serve-kit-targets/results/2026-12-10/qwen4-sparse-q/reverse/screen/verdict.txt; 2 expected: the 128K shape ids have no boot floors)

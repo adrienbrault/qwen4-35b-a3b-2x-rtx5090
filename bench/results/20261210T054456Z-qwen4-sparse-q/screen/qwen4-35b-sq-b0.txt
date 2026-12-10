@@ -1,0 +1,5 @@
+shape            conc  pass   step ms   cv %  ex-stall stalls  miss % tok/step    decode decode agg tail %  ttft s  flags
+code@c4-128k        4     4     7.655   0.94     7.655      0    0.08    3.277     414.0     1711.3  23.88   0.244  -
+code@c8-128k        8     2     8.581   0.35     8.581      0    0.04    2.826     324.9     2633.5  24.01   0.470  -
+means over passes; step ms: the steady window (all streams decoding) over its engine steps, rebuilt from every stream's frames, ex-stall without step gaps over 3x the median; miss %: stream-steps without a frame (text held back), ~ at one stream: gaps of about two steps (a skipped frame or a slow step); decode: per-stream tokens inside the window over its time, median per pass; decode agg: the sum over the concurrent streams; tail %: decode time outside the window; * from whole requests (no usage on every frame): tokens over each stream's steps, decode (n-1)/(t_last-t_first) over each stream, tail included. A flagged shape is decided on decode, never on step time.
+receipt: flan/serve-kit-targets/results/2026-12-10/qwen4-sparse-q/screen/qwen4-35b-sq-b0.json

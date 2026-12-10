@@ -1,0 +1,263 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "r17",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.038338222076024685,
+  "p95_kl": 0.18134796993592878,
+  "max_kl": 4.838415639038051,
+  "top1_agreement": 0.9494932288561452,
+  "top5_agreement": 0.8801805638359668,
+  "mean_abs_delta_logprob": 0.09635034830268187,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.07764826111952423,
+      "top1_agreement": 0.9147188881869868
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.08715433411705661,
+      "top1_agreement": 0.9079830887838846
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.02060594276333038,
+      "top1_agreement": 0.9686878727634195
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.027545555077608117,
+      "top1_agreement": 0.947021484375
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.010152140173704192,
+      "top1_agreement": 0.9822550831792976
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.013005489781010458,
+      "top1_agreement": 0.9728175640355463
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.020840118529440056,
+      "top1_agreement": 0.9882943143812709
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.01773261698849725,
+      "top1_agreement": 0.9579349904397706
+    }
+  ],
+  "worst": [
+    {
+      "item": "chat-01-think",
+      "category": "chat-think",
+      "position": 168,
+      "kl": 4.838415639038051,
+      "token": " Eyes",
+      "context": "x more than red.\n4. Why not violet?",
+      "reference_top": [
+        {
+          "token": " Our",
+          "prob": 0.473
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.418
+        },
+        {
+          "token": " Human",
+          "prob": 0.064
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " Violet",
+          "prob": 0.975
+        },
+        {
+          "token": " Two",
+          "prob": 0.01
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.006
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 273,
+      "kl": 4.358294017049052,
+      "token": " military",
+      "context": " a third of the land, held the best bishoprics,",
+      "reference_top": [
+        {
+          "token": " military",
+          "prob": 0.944
+        },
+        {
+          "token": " army",
+          "prob": 0.053
+        },
+        {
+          "token": " officer",
+          "prob": 0.001
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " abb",
+          "prob": 0.563
+        },
+        {
+          "token": " ab",
+          "prob": 0.387
+        },
+        {
+          "token": " military",
+          "prob": 0.01
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 348,
+      "kl": 4.087879210292525,
+      "token": " roughly",
+      "context": " from elite offices; urban artisans and wage laborers; and",
+      "reference_top": [
+        {
+          "token": " roughly",
+          "prob": 0.843
+        },
+        {
+          "token": " peasants",
+          "prob": 0.069
+        },
+        {
+          "token": " peasant",
+          "prob": 0.025
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " above",
+          "prob": 0.979
+        },
+        {
+          "token": " roughly",
+          "prob": 0.014
+        },
+        {
+          "token": ",",
+          "prob": 0.004
+        }
+      ]
+    },
+    {
+      "item": "tool-04-nothink",
+      "category": "tool",
+      "position": 39,
+      "kl": 4.012660148084772,
+      "token": "<|im_end|>",
+      "context": "imperial\n</parameter>\n</function>\n</tool_call>",
+      "reference_top": [
+        {
+          "token": "<|im_end|>",
+          "prob": 1.0
+        },
+        {
+          "token": "<tool_call>",
+          "prob": 0.0
+        },
+        {
+          "token": "́",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "<tool_call>",
+          "prob": 0.982
+        },
+        {
+          "token": "<|im_end|>",
+          "prob": 0.018
+        },
+        {
+          "token": "${",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 46,
+      "kl": 3.92035275248521,
+      "token": " (",
+      "context": ": social structure/inequality (three estates), fiscal crisis",
+      "reference_top": [
+        {
+          "token": " from",
+          "prob": 0.901
+        },
+        {
+          "token": " (",
+          "prob": 0.095
+        },
+        {
+          "token": ",",
+          "prob": 0.002
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " (",
+          "prob": 0.93
+        },
+        {
+          "token": ",",
+          "prob": 0.059
+        },
+        {
+          "token": " from",
+          "prob": 0.009
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

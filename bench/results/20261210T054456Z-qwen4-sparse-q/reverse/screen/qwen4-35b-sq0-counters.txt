@@ -1,0 +1,3 @@
+
+SQ_VERDICT inert PASS
+boundary none; raw counter lines (last 12):

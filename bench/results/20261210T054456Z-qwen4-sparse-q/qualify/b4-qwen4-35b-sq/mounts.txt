@@ -1,0 +1,11 @@
+/srv/qwen5090/cache/day0/qwen4-35b/vllm-2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1 /root/.cache true
+/srv/qwen5090/fast/models/qwen4-35b-a3b-dflash2 /qwen4-dflash2 false
+/srv/qwen5090/fast/models/qwen4-35b-a3b-nvfp4a16-p10 /model false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/config/speculative.py /usr/local/lib/python3.14/dist-packages/vllm/config/speculative.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/model_runner.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/dflash2/config.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash2/config.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/flan_sparse_q.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/flan_sparse_q.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py false
+/srv/qwen5090/qwen4-35b/overlay/sparse-q/vllm/v1/worker/gpu/spec_decode/speculator.py /usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/speculator.py false

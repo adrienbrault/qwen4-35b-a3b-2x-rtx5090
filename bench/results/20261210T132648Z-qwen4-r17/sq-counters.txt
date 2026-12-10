@@ -1,0 +1,3 @@
+flan sparse-q: 38000 propose steps; drafts verified with sparse q 8, one-hot at T_q 0 0, q misses 0; shadow requests 0, num_sampled mismatches 0, token mismatches 0; draft rows across TP ranks equal 0, unequal 0 (device counters at this step)
+flan sparse-q: 38000 propose steps; drafts verified with sparse q 940, one-hot at T_q 0 0, q misses 0; shadow requests 0, num_sampled mismatches 0, token mismatches 0; draft rows across TP ranks equal 0, unequal 0 (device counters at this step)
+sq counters: not two rank lines (fewer than 1,000 propose steps?)

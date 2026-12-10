@@ -1,0 +1,87 @@
+{
+ "acceptance": {
+  "qwen4-35b-sq": {
+   "acceptance_rate": 0.3678,
+   "accepted_per_step": 3.002,
+   "accepted_tokens": 44134.0,
+   "draft_tokens": 119982.0,
+   "drafts": 22050.0
+  },
+  "qwen4-35b-sq0": {
+   "acceptance_rate": 0.3215,
+   "accepted_per_step": 2.756,
+   "accepted_tokens": 42126.0,
+   "draft_tokens": 131026.0,
+   "drafts": 23989.0
+  }
+ },
+ "problems": [],
+ "speed": {
+  "code@c4-128k": {
+   "agg": 7.11,
+   "blocks": [
+    {
+     "agg": 18.07,
+     "block": 0,
+     "decode": 18.29,
+     "step": -0.31,
+     "tps_cand": 3.24,
+     "tps_ctl": 2.833
+    },
+    {
+     "agg": 7.06,
+     "block": 1,
+     "decode": 3.58,
+     "step": 1.54,
+     "tps_cand": 3.357,
+     "tps_ctl": 3.075
+    },
+    {
+     "agg": 7.11,
+     "block": 2,
+     "decode": 2.19,
+     "step": -1.04,
+     "tps_cand": 2.95,
+     "tps_ctl": 2.82
+    }
+   ],
+   "decode": 3.58,
+   "step": -0.31,
+   "tps_cand": 3.24,
+   "tps_ctl": 2.833
+  },
+  "code@c8-128k": {
+   "agg": 9.35,
+   "blocks": [
+    {
+     "agg": 5.04,
+     "block": 0,
+     "decode": 8.84,
+     "step": -0.95,
+     "tps_cand": 2.861,
+     "tps_ctl": 2.701
+    },
+    {
+     "agg": 9.35,
+     "block": 1,
+     "decode": 4.36,
+     "step": 0.13,
+     "tps_cand": 2.877,
+     "tps_ctl": 2.634
+    },
+    {
+     "agg": 11.77,
+     "block": 2,
+     "decode": 12.83,
+     "step": -0.11,
+     "tps_cand": 2.885,
+     "tps_ctl": 2.605
+    }
+   ],
+   "decode": 8.84,
+   "step": -0.11,
+   "tps_cand": 2.877,
+   "tps_ctl": 2.634
+  }
+ }
+}

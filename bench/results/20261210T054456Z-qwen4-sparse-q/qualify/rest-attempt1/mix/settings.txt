@@ -1,0 +1,44 @@
+phase                   ok/400/err  path                             sparse TP0+TP1  onehot qmiss rank_ne ns_mis tok_mis
+base                       6/0/0   sampled: verified with sparse q         660+636       0     0       0      0       0  PASS
+min_p=0.05                 6/0/0   sampled: verified with sparse q         760+226       0     0       0      0       0  PASS
+min_p=0.1                  6/0/0   sampled: verified with sparse q         788+281       0     0       0      0       0  PASS
+logit_bias                 6/0/0   sampled: verified with sparse q         513+310       0     0       0      0       0  PASS
+presence_penalty=1         6/0/0   sampled: verified with sparse q         574+314       0     0       0      0       0  PASS
+frequency_penalty=1        6/0/0   sampled: verified with sparse q         280+145       0     0       0      0       0  PASS
+repetition_penalty=1.2     6/0/0   sampled: verified with sparse q         637+426       0     0       0      0       0  PASS
+json_schema                6/0/0   sampled: verified with sparse q         264+111       0     0       0      0       0  PASS
+regex                      6/0/0   sampled: verified with sparse q           48+31       0     0       0      0       0  PASS
+choice                     6/0/0   sampled: verified with sparse q            20+9       0     0       0      0       0  PASS
+bad_words                  6/0/0   sampled: verified with sparse q         737+336       0     0       0      0       0  PASS
+allowed_token_ids          0/0/6   sampled: NO sparse verify                     ?       ?     ?       ?      ?       ?  FAIL: 6 failed request(s) {'http_5xx': 6}; unresolved: no counter line of each rank inside both bounding separators
+top_k=1                    0/0/6   sampled: NO sparse verify                     ?       ?     ?       ?      ?       ?  FAIL: 6 failed request(s) {'http_5xx': 6}; unresolved: no counter line of each rank inside both bounding separators
+top_k=20                   0/0/6   sampled: NO sparse verify                     ?       ?     ?       ?      ?       ?  FAIL: 6 failed request(s) {'http_5xx': 6}; unresolved: no counter line of each rank inside both bounding separators
+TP0 last line: steps 3900, sparse 5292, onehot 0, qmiss 0, shadow 4656, ns_mis 0, tok_mis 0, rank_eq 5682, rank_ne 0
+TP1 last line: steps 3900, sparse 2833, onehot 0, qmiss 0, shadow 926, ns_mis 0, tok_mis 0, rank_eq 5682, rank_ne 0
+engine error line: 2026-12-10T12:05:51.876235002Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291] WorkerProc hit an exception.
+engine error line: 2026-12-10T12:05:51.876248478Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291] Traceback (most recent call last):
+engine error line: 2026-12-10T12:05:51.876249921Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/executor/multiproc_executor.py", line 1279, in _execute_worker_rpc
+engine error line: 2026-12-10T12:05:51.876251073Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     output = func(*args, **kwargs)
+engine error line: 2026-12-10T12:05:51.876251844Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/worker_base.py", line 454, in execute_model
+engine error line: 2026-12-10T12:05:51.876252986Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     return self.worker.execute_model(scheduler_output)
+engine error line: 2026-12-10T12:05:51.876253718Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+engine error line: 2026-12-10T12:05:51.876254429Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+engine error line: 2026-12-10T12:05:51.876255211Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     return func(*args, **kwargs)
+engine error line: 2026-12-10T12:05:51.876269267Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/iteration_timing.py", line 156, in wrapper
+engine error line: 2026-12-10T12:05:51.876270219Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     return execute_model(self, scheduler_output, *args, **kwargs)
+engine error line: 2026-12-10T12:05:51.876270970Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu_worker.py", line 1515, in execute_model
+engine error line: 2026-12-10T12:05:51.876271822Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     output = self.model_runner.execute_model(
+engine error line: 2026-12-10T12:05:51.876272603Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]         scheduler_output, intermediate_tensors
+engine error line: 2026-12-10T12:05:51.876273325Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     )
+engine error line: 2026-12-10T12:05:51.876274497Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+engine error line: 2026-12-10T12:05:51.876275318Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     return func(*args, **kwargs)
+engine error line: 2026-12-10T12:05:51.876276050Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1905, in execute_model
+engine error line: 2026-12-10T12:05:51.876276841Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     self.add_requests(scheduler_output)
+engine error line: 2026-12-10T12:05:51.876277603Z (Worker_TP0 pid=113) ERROR 12-10 12:05:51 [multiproc_executor.py:1291]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+refused at boot (not exercised; listed from the overlay source):
+  - config/speculative.py _verify_args: method not dflash; rejection_sample_method not standard; adaptive verification; draft_top_m without draft_sample_method sparse
+  - spec_decode/speculator.py init: a speculator without supports_sparse_draft_q (only DFlash2 has it)
+  - flan_sparse_q.py link() at model load: a custom or missing rejection sampler, watermarking, block/fly/synthetic rejection, adaptive verification, use_fp64_gumbel, trace replay, prefill context parallelism, data parallelism > 1, FLAN_DFLASH_QROWS_CHECK
+per request: no setting is refused or falls back; sampled requests verify against their walk's q
+SQX_VERDICT FAIL: mix incomplete: 14 of 27 phases, SQX_END present; allowed_token_ids: 6 failed request(s) {'http_5xx': 6}; allowed_token_ids: unresolved: no counter line of each rank inside both bounding separators; top_k=1: 6 failed request(s) {'http_5xx': 6}; top_k=1: unresolved: no counter line of each rank inside both bounding separators; top_k=20: 6 failed request(s) {'http_5xx': 6}; top_k=20: unresolved: no counter line of each rank inside both bounding separators; 187 engine error line(s) after the mix started
+mix rc=1 (78: boot lost)
