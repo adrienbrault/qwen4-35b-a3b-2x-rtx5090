@@ -759,3 +759,11 @@ The r7 overlays log one line per rank at boot and counter lines while they run; 
 
 - `serverlog-candv.txt`, `serverlog-verify.txt`: candidate-exchange sampling in verify mode. Each counter line gives `[requests, mismatches]` per class: greedy, top-k, top-p (fp32 tier), top-p residual.
 - `serverlog-qrc.txt`: the K + 1-row check: per running-request count, how many drafts matched the 8-row draft, and the mismatches at draft positions 1 to K.
+
+## Release-history chart
+
+The README chart plots the qualify receipts selected and labelled in [history-chart.json](history-chart.json), each pinned by its sha256 (and its KL report or boot log where one is used). From the repository root, this command regenerates the README figure and the 1600 × 900 SVG and PNG:
+
+```sh
+sonde-llm history bench/results --chart-spec bench/history-chart.json --chart-out docs/img
+```

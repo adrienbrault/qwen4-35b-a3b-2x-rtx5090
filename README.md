@@ -183,6 +183,14 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
+The chart follows each qualify measurement from the first boot (2026-12-05) through r17 (2026-12-10). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. The point before r17 is `r17-main`, the 2026-12-09 main rebase with argmax drafts; qualify runs at temperature 0, where r17 also drafts argmax tokens, so the two differ by boot, not by configuration. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r17 measurement](bench/results/20261210T132648Z-qwen4-r17/qualify.json) · [r17-main measurement](bench/results/20261209T191202Z-qwen4-r17-main/qualify.json)
+
+<p align="center">
+  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r17 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
+</p>
+
+At r11 the prefill benchmark switched from one cold prompt to an append sequence, and the second r11 run also changed the prompt text; breaks in the prefill curve mark both changes. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json) · [How to regenerate](bench/README.md#release-history-chart)
+
 Newest first. The five rows below use writing/reasoning-only floor prompts; the collapsible table holds the earlier rows, with `r4–r11` on the mixed coding/extraction floor and the second r11 run and r12 on the writing/reasoning floor.
 
 <!-- sonde-llm:progression:start variant=base -->
