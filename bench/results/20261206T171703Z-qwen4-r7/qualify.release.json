@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r7",
+  "description": "Candidate-exchange sampling + `K + 1` drafter query rows (`c16 +4.5 %`) ([Verdict][verdict-r7] · [Qualify][qualify-r7])"
+}

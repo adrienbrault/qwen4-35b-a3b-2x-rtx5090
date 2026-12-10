@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r10",
+  "description": "Full-width split-K (`+1.8–4.8 %`), drafter skinny GEMMs, pinned AR table ([Widths][verdict-midw] · [Qualify][qualify-r10])"
+}

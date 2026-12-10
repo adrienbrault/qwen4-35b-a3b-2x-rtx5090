@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r17-main",
+  "description": "r17 before sampled drafts: the vLLM main rebase with argmax drafts for every request; the floor cells are greedy, where r17 drafts argmax too ([Qualify][qualify-r17-main])"
+}

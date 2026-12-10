@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r13",
+  "description": "Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py])"
+}

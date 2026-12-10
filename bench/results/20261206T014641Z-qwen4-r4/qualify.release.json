@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r4",
+  "description": "First served DFlash2 image, `+29 %` c1 against the 3-token MTP baseline ([Qualify][qualify-r4] · [MTP qualify][mtp-qualify])"
+}

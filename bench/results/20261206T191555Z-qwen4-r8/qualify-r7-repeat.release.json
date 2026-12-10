@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r7",
+  "description": "The r7 image re-qualified on its own boot the evening of r8's qualify ([Qualify][qualify-r8])"
+}

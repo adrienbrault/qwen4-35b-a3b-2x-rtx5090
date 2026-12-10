@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r11",
+  "description": "Single GDN speculative slot (`+24.2 %` KV pool) + batch conv tile; mixed coding/extraction floor, as every row below ([Slots][verdict-gs] · [Conv][verdict-cvb])"
+}

@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r9",
+  "description": "NVFP4 KV on 10 QSA layers of the r8 image (`+51 %` KV pool) ([Verdict][verdict-r9] · [Qualify][qualify-dir])"
+}

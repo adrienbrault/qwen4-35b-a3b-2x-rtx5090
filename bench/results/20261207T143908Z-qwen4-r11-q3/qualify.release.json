@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r11",
+  "description": "r11 re-qualified on writing/reasoning-only floor prompts, the floor of every row above ([Qualify][qualify-r11-q3])"
+}

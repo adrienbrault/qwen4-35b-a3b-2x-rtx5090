@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r8",
+  "description": "Gated DeltaNet state replay at 5–16 streams (`c16 +4.7 %`) ([Verdict][verdict-r8] · [Qualify][qualify-r8])"
+}

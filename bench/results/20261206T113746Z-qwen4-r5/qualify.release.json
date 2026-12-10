@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r5",
+  "description": "SM120 split-K `hc` + verify GEMMs + split-KV drafter (`c1–c8 +5.8–8.1 %`) ([Verdict][verdict-r5] · [Qualify][qualify-r5])"
+}

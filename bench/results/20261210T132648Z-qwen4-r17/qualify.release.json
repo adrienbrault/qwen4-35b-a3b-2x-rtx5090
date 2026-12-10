@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r17",
+  "description": "vLLM main with the r4–r16 changes carried over; sampled DFlash2 drafts (top 8 of 16 at `0.5 × T`, exact rejection): sampled 128K thinking decode per stream `+5.5 %` c4, `+7.9 %` c8 against argmax drafts ([Qualify][qualify-r17] · [Steady pair][sq-steady])"
+}

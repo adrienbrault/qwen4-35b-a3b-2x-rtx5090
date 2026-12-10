@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r6",
+  "description": "NVFP4 drafter `lm_head` + batch-sharded sampling (`c4–c16 +6.0–6.7 %`) ([Verdict][verdict-r6] · [Qualify][qualify-r6])"
+}

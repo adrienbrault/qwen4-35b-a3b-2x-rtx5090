@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r16",
+  "description": "Survey bundle on r15 (FP8 experts on layers 15–24, not listed: its receipt fails the strict gate's `chat-canberra` check): PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; steps `1.6..3.1 % faster` ([Qualify][qualify-r16] · [Screen][screen-r16])"
+}
