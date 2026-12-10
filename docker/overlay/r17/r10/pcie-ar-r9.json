@@ -1,0 +1,992 @@
+{
+  "_metadata": {
+    "flashinfer_version": "0.7.6",
+    "cuda_version": "13.2",
+    "cublas_version": "13.4.0",
+    "cudnn_version": "92400",
+    "cudnn_frontend_version": "1.33.0",
+    "cutlass_dsl_version": "cpython-314;cpython-314-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:c629a6482e1715655fdd9957334eb97d604bb8ae4a65cd9ef61f23fb95fc48b8;nvidia-cutlass-dsl-libs-base==4.8.0:229105db5347aae790f8db3e03d6fedf3deb3c4d9ff7668f94f017164c4fb8f2;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:f7e6d4f9202254dde78c8817a67b1dfb0b1eea17e78260b27e69bcf51fd54cc9;nvidia-cutlass-dsl-libs-cu13==4.8.0:9a5157581a02be7097e463d0b6ba22ddc7060fef3585e21dcc50dd755bbf5008;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.0+cu132:250a1e9e5c06a70fb4b99f4dfba917db30cdad4f686de70eda2cfa5efbf155da",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((1, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      2,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.001905,
+      "runner_up_ms": 0.001915,
+      "margin": 0.005376,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((10, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.003379,
+      "runner_up_ms": 0.00341,
+      "margin": 0.009091,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((104, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      64,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.018299,
+      "runner_up_ms": 0.018309,
+      "margin": 0.00056,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((112, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.019927,
+      "runner_up_ms": 0.019968,
+      "margin": 0.002056,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((120, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.020828,
+      "runner_up_ms": 0.020849,
+      "margin": 0.000983,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((128, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      256
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.022098,
+      "runner_up_ms": 0.022129,
+      "margin": 0.00139,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((136, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.023347,
+      "runner_up_ms": 0.023388,
+      "margin": 0.001754,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((144, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.024617,
+      "runner_up_ms": 0.024658,
+      "margin": 0.001664,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((15, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.004055,
+      "runner_up_ms": 0.004076,
+      "margin": 0.00505,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((152, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      256
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.025917,
+      "runner_up_ms": 0.025917,
+      "margin": 0.0,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((16, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      64
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.004239,
+      "runner_up_ms": 0.004239,
+      "margin": 0.0,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((160, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      64,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.027156,
+      "runner_up_ms": 0.027188,
+      "margin": 0.001143,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((168, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.028467,
+      "runner_up_ms": 0.028477,
+      "margin": 0.00036,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((176, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.029768,
+      "runner_up_ms": 0.029788,
+      "margin": 0.000688,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((184, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      64,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.031037,
+      "runner_up_ms": 0.031048,
+      "margin": 0.00034,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((192, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.032317,
+      "runner_up_ms": 0.032348,
+      "margin": 0.000961,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((2, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      64
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.002007,
+      "runner_up_ms": 0.002079,
+      "margin": 0.035714,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((20, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.004874,
+      "runner_up_ms": 0.004905,
+      "margin": 0.006303,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((200, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.033567,
+      "runner_up_ms": 0.033638,
+      "margin": 0.002135,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((208, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.034806,
+      "runner_up_ms": 0.034846,
+      "margin": 0.001168,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((216, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.036106,
+      "runner_up_ms": 0.036127,
+      "margin": 0.000567,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((224, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.037386,
+      "runner_up_ms": 0.037386,
+      "margin": 9e-06,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((232, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.038656,
+      "runner_up_ms": 0.038676,
+      "margin": 0.000522,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((24, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.00552,
+      "runner_up_ms": 0.00553,
+      "margin": 0.001797,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((240, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.039947,
+      "runner_up_ms": 0.040069,
+      "margin": 0.00306,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((248, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.041185,
+      "runner_up_ms": 0.041206,
+      "margin": 0.000497,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((25, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.005673,
+      "runner_up_ms": 0.005683,
+      "margin": 0.001805,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((256, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.042476,
+      "runner_up_ms": 0.042496,
+      "margin": 0.000482,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((30, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.006441,
+      "runner_up_ms": 0.006451,
+      "margin": 0.00159,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((32, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.006769,
+      "runner_up_ms": 0.006779,
+      "margin": 0.001466,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((35, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.00726,
+      "runner_up_ms": 0.007291,
+      "margin": 0.004231,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((4, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      64
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.002355,
+      "runner_up_ms": 0.002375,
+      "margin": 0.00856,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((40, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.008069,
+      "runner_up_ms": 0.008079,
+      "margin": 0.001269,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((45, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      128,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.008888,
+      "runner_up_ms": 0.008889,
+      "margin": 3.6e-05,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((48, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.009339,
+      "runner_up_ms": 0.009339,
+      "margin": 3.4e-05,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((5, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      64
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.002488,
+      "runner_up_ms": 0.002509,
+      "margin": 0.00823,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((50, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.009667,
+      "runner_up_ms": 0.009687,
+      "margin": 0.002119,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((55, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.010455,
+      "runner_up_ms": 0.010476,
+      "margin": 0.001959,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((56, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      256
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.01065,
+      "runner_up_ms": 0.01066,
+      "margin": 0.000931,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((60, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      256
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.011264,
+      "runner_up_ms": 0.011284,
+      "margin": 0.00179,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((64, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.011899,
+      "runner_up_ms": 0.011909,
+      "margin": 0.000861,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((65, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.012053,
+      "runner_up_ms": 0.012093,
+      "margin": 0.003372,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((70, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      1024
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.012862,
+      "runner_up_ms": 0.012872,
+      "margin": 0.000771,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((72, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      64,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.01321,
+      "runner_up_ms": 0.01321,
+      "margin": 2.4e-05,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((75, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      1,
+      96,
+      256
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.01366,
+      "runner_up_ms": 0.01366,
+      "margin": 2.3e-05,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((8, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      96,
+      128
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.002949,
+      "runner_up_ms": 0.00296,
+      "margin": 0.003472,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((80, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.014418,
+      "runner_up_ms": 0.014438,
+      "margin": 0.00142,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((88, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.015718,
+      "runner_up_ms": 0.01578,
+      "margin": 0.003909,
+      "candidates": 49
+    }
+  ],
+  "('flashinfer::pcie_ipc_all_reduce', 'PcieIpcAllReduceRunner', ((96, 2048),), (3, 2, 'rootcplx-noswitch', 128, 524288, 'torch.bfloat16'))": [
+    "PcieIpcAllReduceRunner",
+    [
+      0,
+      128,
+      512
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "hot"
+    ],
+    {
+      "time_ms": 0.016998,
+      "runner_up_ms": 0.017039,
+      "margin": 0.00241,
+      "candidates": 49
+    }
+  ],
+  "_generation": "003db34284868f4c14fa45178e7638fcc81fcab92d5fda35e2e1e554c726a80d"
+}

@@ -44,6 +44,78 @@
     {
       "path": "docker/overlay/r13/SHA256SUMS",
       "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/SHA256SUMS-main",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/target-inputs.sha256",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/r10/pcie-ar-r9.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/SOURCES.sha256",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/build.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/compile_topk.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/csrc/flan_bounded_topk_kernels.cu",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/csrc/flan_bounded_topk_op.cpp",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/csrc/core/cuda_compat.h",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "aa7f0df21fa50e2a8397e0a9b5ba9800fc7fe535",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/csrc/topk_histogram_4096.cuh",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "aa7f0df21fa50e2a8397e0a9b5ba9800fc7fe535",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17/bounded-topk-src/csrc/topk_histogram_4096_overflow.cuh",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "aa7f0df21fa50e2a8397e0a9b5ba9800fc7fe535",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17/cake-csrc/",
+      "upstream": "https://github.com/flashinfer-ai/flashinfer",
+      "commit": "ebf047a43bf84a2d0a635d25c697b51f4addded9",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/overlay/r17-sparse-q/SHA256SUMS",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17-sparse-q/IMAGE.sha256",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r17-sparse-q/README.md",
+      "spdx": "MIT"
     }
   ]
 }

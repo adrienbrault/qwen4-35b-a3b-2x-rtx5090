@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+"""Qwen4 parser: the Qwen3 grammar with Qwen4's protocol rules.
+
+- Qwen4's native encoder also disables thinking through `thinking=False` and
+  `reasoning_effort="off"`, which the Qwen3 parser (keyed on `enable_thinking`)
+  would miss and then misread the whole answer as reasoning.
+- Like the checkpoint's `parse_assistant_response_ids`, a tool call opens only
+  on the `<tool_call>` control token, so ordinary text spelling a call (e.g.
+  echoed user content) stays content.
+"""
+
+import dataclasses
+import functools
+from typing import TYPE_CHECKING
+
+from vllm.parser.engine.parser_engine_config import ParserEngineConfig, ParserState
+from vllm.parser.qwen3 import (  # flan overlay (flan/qwen4-35b/tools/make_qwen4_tool_args_overlay.py, vllm#71944, vllm#71989)
+    _FLAN_QWEN4_PARSER_FIXES,
+    Qwen3Parser,
+    _param_value_extender,
+    _qwen3_arg_converter,
+    qwen3_config,
+)
+
+if TYPE_CHECKING:
+    from vllm.entrypoints.openai.chat_completion.protocol import (
+        ChatCompletionRequest,
+    )
+    from vllm.entrypoints.openai.responses.protocol import ResponsesRequest
+    from vllm.tokenizers import TokenizerLike
+    from vllm.tool_parsers.abstract_tool_parser import Tool
+
+
+@functools.cache
+def qwen4_config(thinking: bool) -> ParserEngineConfig:
+    config = qwen3_config(
+        thinking,
+        name=Qwen4Parser.CONFIG_NAME,
+        turn_boundary_tokens=Qwen4Parser.TURN_BOUNDARIES,
+    )
+    # Drop Qwen3's bare `<function=` fallback outside a `<tool_call>` block.
+    transitions = dict(config.transitions)
+    del transitions[(ParserState.CONTENT, "FUNC_PREFIX")]
+    if not _FLAN_QWEN4_PARSER_FIXES:
+        return dataclasses.replace(config, transitions=transitions)
+    # flan overlay (flan/qwen4-35b/tools/make_qwen4_tool_args_overlay.py, vllm#71944, vllm#71989): Qwen4's converters
+    # accept LF or CRLF around each value and keep the line breaks inside it (vllm#71944).
+    converter, extender = Qwen4Parser._xml_arg_converters
+    return dataclasses.replace(
+        config,
+        transitions=transitions,
+        arg_converter=converter,
+        arg_value_extender=extender,
+    )
+
+
+class Qwen4Parser(Qwen3Parser):
+    CONFIG_NAME = "qwen4"
+    if _FLAN_QWEN4_PARSER_FIXES:  # flan overlay (flan/qwen4-35b/tools/make_qwen4_tool_args_overlay.py, vllm#71944, vllm#71989)
+        _xml_arg_converters = (
+            functools.partial(_qwen3_arg_converter, allow_crlf=True),
+            functools.partial(
+                _param_value_extender, trim_newlines=True, allow_crlf=True
+            ),
+        )
+
+    def __init__(
+        self,
+        tokenizer: "TokenizerLike",
+        tools: "list[Tool] | None" = None,
+        **kwargs,
+    ) -> None:
+        chat_kwargs = dict(kwargs.get("chat_template_kwargs") or {})
+        # Same precedence as `Qwen4Renderer`: `thinking` overrides `enable_thinking`.
+        toggle = chat_kwargs.get("thinking", chat_kwargs.get("enable_thinking"))
+        effort = chat_kwargs.get("reasoning_effort")
+        thinking = toggle is not False and effort not in ("off", "none")
+        chat_kwargs["enable_thinking"] = thinking
+        kwargs["chat_template_kwargs"] = chat_kwargs
+        kwargs.setdefault("parser_engine_config", qwen4_config(thinking))
+        super().__init__(tokenizer, tools, **kwargs)
+
+    def adjust_request(
+        self, request: "ChatCompletionRequest | ResponsesRequest"
+    ) -> "ChatCompletionRequest | ResponsesRequest":
+        request = super().adjust_request(request)
+        # Qwen4's tokenizer is a slow (tiktoken) one, whose detokenizer by default
+        # joins special tokens to their neighbors with a space: `</think>391`
+        # would surface as content " 391". Keep an explicit caller choice.
+        if "spaces_between_special_tokens" not in request.model_fields_set:
+            request.spaces_between_special_tokens = False
+        return request

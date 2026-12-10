@@ -1,7 +1,8 @@
+# syntax=docker/dockerfile:1.7
 # SPDX-License-Identifier: MIT
-# Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): the qwen4 vLLM image plus generated file overlays.
+# Qwen4-35B-A3B on vLLM for two RTX 5090s (TP2): vLLM images plus generated file overlays, linux/amd64.
 # Build the served release from the repository root with this directory as the context, so the COPY sources resolve
-# to docker/overlay/:  docker build --target r13 -t qwen4-35b-a3b-dflash2:r13 docker/
+# to docker/overlay/:  docker build --target r17 -t qwen4-35b-a3b-dflash2:r17 docker/
 # Stages:
 #   r4  2026-12-06  DFlash2 speculative decoding (model.py, config.py, qsa_indexer.py from generators/make_dflash_overlay.py)
 #                   and the SM120 decode-GEMM tables (low_latency_gemm.py, skinny_gemm_plans.py). The drafter weights,
@@ -42,10 +43,15 @@
 #                   on through ENV.
 #   r13 2026-12-08  reasoning_effort aliases for vLLM's Python frontend: the Qwen4 renderer maps minimal, medium and
 #                   max onto low, high and xhigh (renderers/qwen4.py from generators/make_effort_alias_overlay.py), on
-#                   through ENV. The Python frontend and the image cap are launcher settings (scripts/serve.sh). The
-#                   last stage is the served release.
-# Every overlay was generated from this base image's own copy of the file (hashes checked against the image), so the
-# base digest below is the only image they fit.
+#                   through ENV. The Python frontend and the image cap are launcher settings (scripts/serve.sh).
+#   r16 2026-12-09  the 2026-12-08 upstream survey bundle (overlay/r16/, five generators), behind flags in the image ENV.
+#   r17 2026-12-10  vLLM main 168833ef85 on the nightly f07ca06331 image: r4 to r16's changes carried to that tree
+#                   (overlay/r17/, 21 groups installed in order) and sampled DFlash2 drafts verified against their sparse
+#                   proposal distribution (overlay/r17-sparse-q/, generators/make_sparse_q_overlay.py). The served
+#                   release, last.
+# r4 to r16 were generated from the qwen4 base image's own copy of each file (hashes checked against the image), so its
+# digest is the only image they fit; r17's files were generated from the pinned wheel's files
+# (overlay/r17/target-inputs.sha256).
 
 # vllm/vllm-openai:qwen4, pulled 2026-12-04 (index digest).
 FROM vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286 AS r4
@@ -292,3 +298,158 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2" \
       org.opencontainers.image.version="r16" \
       org.opencontainers.image.base.name="vllm/vllm-openai:qwen4" \
       org.opencontainers.image.base.digest="sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286"
+
+# r17: vLLM main at 168833ef85 (wheel 0.35.0rc1.dev571+g168833ef8, added by checksum) over the published nightly image
+# of f07ca06331, linux/amd64 manifest (vLLM's base for that wheel). r4 to r16's changes are carried to that tree as the
+# 21 overlay groups in overlay/r17/ (each payload with its full hash in overlay/r17/SHA256SUMS; the per-group upstream
+# pull requests are in THIRD_PARTY.md). The image is the measured main-168833ef85 image with the sparse-q files that the
+# measurement host mounted over it baked in (overlay/r17-sparse-q/).
+FROM scratch AS r17-wheel
+ARG WHEEL=vllm-0.35.0rc1.dev571+g168833ef8-cp38-abi3-manylinux_2_28_x86_64.whl
+ADD --checksum=sha256:b855fb468bc3e24cb7dde5ff01a956d72e3f8829dbf02bcba585966c15d85f59 https://wheels.vllm.ai/168833ef852b30f3538f66f1fe6db8e7be633713/vllm-0.35.0rc1.dev571%2Bg168833ef8-cp38-abi3-manylinux_2_28_x86_64.whl /${WHEEL}
+
+FROM scratch AS r17-inputs
+COPY overlay/r17/ /staged/
+
+# vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee, linux/amd64 manifest (index digest 7678c1f0).
+FROM vllm/vllm-openai@sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca AS r17-engine
+RUN --mount=from=r17-wheel,target=/wheel,ro uv pip install --system --no-cache --reinstall --no-deps /wheel/*.whl
+ENV VLLM_BUILD_COMMIT=168833ef852b30f3538f66f1fe6db8e7be633713
+# The wheel and the runtime are the pinned ones, every active vLLM requirement is met, and the 45 wheel files the
+# overlays were generated from have the hashes the generators read (overlay/r17/target-inputs.sha256).
+RUN --mount=from=r17-inputs,target=/inputs,ro python3 -I - <<'PY'
+import hashlib, os, sys
+from pathlib import Path
+from importlib.metadata import distribution, version
+from packaging.requirements import Requirement
+assert version("vllm") == '0.35.0rc1.dev571+g168833ef8'
+assert sys.version_info[:2] == (3, 14) and os.environ['CUDA_VERSION'] == '13.2.1'
+for name, expected in [('torch','2.14.0'), ('triton','3.8.0'), ('flashinfer-python','0.7.6.post1'), ('humming-kernels','0.1.20')]:
+    assert version(name).split('+')[0] == expected, (name, version(name))
+for raw in distribution('vllm').requires or ():
+    req = Requirement(raw)
+    if req.marker is None or req.marker.evaluate():
+        assert req.specifier.contains(version(req.name), prereleases=True), raw
+v = Path(distribution("vllm").locate_file("vllm"))
+for entry in Path('/inputs/staged/target-inputs.sha256').read_text().splitlines():
+    digest, rel = entry.split()
+    if digest == 'absent':
+        assert not (v / rel).exists(), rel
+    else:
+        assert hashlib.sha256((v / rel).read_bytes()).hexdigest() == digest, rel
+PY
+
+FROM r17-engine AS r17
+# The installer of the measured image, with its six optional groups fixed: each group's files go to their paths in
+# the order below (a later group replaces an earlier group's file), checked by sha256 and compiled; FlashInfer's Cake
+# QSA sources (v0.7.6, ebf047a4) go into the installed flashinfer package after its manifest's hash is checked; vLLM
+# pull request #72427's bounded top-k is compiled for sm_120a with this image's torch and CUDA
+# (overlay/r17/bounded-topk-src/compile_topk.py). The installed files must equal the measured image's record
+# (overlay/r17/SHA256SUMS-main), the compiled library excepted: its hash is printed, a build output.
+RUN --mount=from=r17-inputs,target=/inputs,ro <<'SH'
+set -eu
+cd /inputs/staged
+sha256sum --quiet -c SHA256SUMS
+python3 -I - <<'PY'
+import hashlib, os, shutil
+from importlib.metadata import distribution
+from pathlib import Path
+v = Path(distribution("vllm").locate_file("vllm"))
+share = Path('/usr/local/share/flan-qwen4')
+share.mkdir(exist_ok=True, parents=True)
+base = ['r4','r5','r6','r7','r10','r11','r12','r13','qrows-check','p10-audit','gdn-slots','gdn-crossover','dflash-upstream','verify-gemm','dflash-fa2']
+optional = ['ple-nospec','qsa-cake','qsa-bounded-topk','dflash-hotvocab','mamba-wait','qwen4-tool-args']
+entries = [line.split() for line in Path('SHA256SUMS').read_text().splitlines()]
+modules = set()
+installed = {}
+for group in [*base, *optional]:
+    for digest, path in entries:
+        stage, rel = path.split('/', 1)
+        if stage != group:
+            continue
+        dest = (share if rel == 'pcie-ar-r9.json' else v) / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest)
+        assert hashlib.sha256(dest.read_bytes()).hexdigest() == digest, path
+        installed[dest] = digest
+        if rel.endswith('.py'):
+            compile(dest.read_bytes(), str(dest), 'exec')
+            modules.add('vllm.' + rel[:-3].replace('/', '.'))
+(share / 'SHA256SUMS-main').write_text(''.join(f'{h}  {p}\n' for p,h in sorted(installed.items())))
+if 'qsa-cake' in optional:
+    import json
+    package = Path(distribution('flashinfer-python').locate_file('flashinfer/experimental/cake_qsa_nvfp4'))
+    manifest = (package / 'build.json').read_bytes()
+    assert hashlib.sha256(manifest).hexdigest() == 'cadc70a26b5e796a29d71d4cd20e3132ab3a34d79312d24acf355a8e44668d2a'
+    required = {'csrc/cake_ffi_checks.h': 'd2a086d2a519b04a4593f7e7a802dc2e5e6b6bdd74c531afb8d019727eae4272'}
+    for lib in json.loads(manifest)['libraries']:
+        if lib['arch'] == 'sm_120a':
+            required.update(lib['sha256'])
+    assert len(required) == 9
+    for rel, digest in required.items():
+        dest = package / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(Path('cake-csrc') / rel, dest)
+        assert hashlib.sha256(dest.read_bytes()).hexdigest() == digest
+        with (share / 'SHA256SUMS-main').open('a') as sums:
+            sums.write(f"{digest}  {dest}\n")
+if 'qsa-bounded-topk' in optional:
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as out:
+        ext = Path(out) / "src"
+        for digest, path in entries:
+            group, rel = path.split("/", 1)
+            if group == "bounded-topk-src":
+                target = ext / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+        # -I drops the script's local build.py, so add only the verified input directory.
+        subprocess.run(["python3", "-IB", "-c",
+                        "import sys,runpy; sys.path.insert(0,sys.argv.pop(1)); "
+                        "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')",
+                        str(ext), str(ext / "compile_topk.py"), out],
+                       check=True)
+        so = v / "models/qwen4_exp/nvidia/ops/flan_bounded_topk.so"
+        shutil.copyfile(Path(out) / so.name, so)
+        shutil.copyfile(Path(out) / "build-info.json", share / "bounded-topk-build.json")
+        with (share / 'SHA256SUMS-main').open('a') as sums:
+            sums.write(f"{hashlib.sha256(so.read_bytes()).hexdigest()}  {so}\n")
+for marker, rel in [('EagleModelMixin','models/qwen4_exp/nvidia/model.py'),
+                    ('FLAN_CAND_CUT','v1/sample/ops/topk_topp_sampler.py'),
+                    ('FLAN_HC_SM120_TABLE','models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py'),
+                    ('get_block_size_alignment','models/qwen4_exp/common/qsa_indexer.py')]:
+    assert marker in (v / rel).read_text(), rel
+# The operator imports these in the running, GPU-equipped container.
+(share / 'import-modules').write_text('\n'.join(sorted(modules)) + '\n')
+lib = '/flan_bounded_topk.so'
+built = (share / 'SHA256SUMS-main').read_text().splitlines()
+measured = Path('SHA256SUMS-main').read_text().splitlines()
+assert [l for l in built if not l.endswith(lib)] == [l for l in measured if not l.endswith(lib)], 'differs from SHA256SUMS-main'
+print('r17: the installed files equal SHA256SUMS-main;', *[l.split()[0] for l in built if l.endswith(lib)],
+      'built,', *[l.split()[0] for l in measured if l.endswith(lib)], 'measured for flan_bounded_topk.so')
+PY
+SH
+ENV FLAN_HC_SM120_TABLE=1 FLAN_CAND_SAMPLE=1 FLAN_DFLASH_QROWS=1 \
+    FLAN_SKINNY_DRAFTER=1 \
+    FLAN_CONV1D_BLOCK_N=1-2:32,4-4:64,16-16:128 FLAN_HUMMING_W13_NO_STREAM_K=1 FLAN_QWEN4_EFFORT_ALIASES=1
+# Sampled DFlash2 drafts (generators/make_sparse_q_overlay.py, rendered from this stage's files: the 26 it read are
+# checked first, IMAGE.sha256): the drafter samples each draft from the top draft_top_m of its candidates at
+# draft_temperature_scale times the request's temperature, and the image's rejection sampler verifies it against that
+# same distribution, so sampled output keeps the target's distribution; greedy requests keep the argmax drafts. Off
+# unless the speculative config sets "draft_sample_method":"sparse" (scripts/serve.sh does for r17 and later).
+COPY overlay/r17-sparse-q/ /usr/local/share/flan-qwen4/r17-sparse-q/
+RUN cd /usr/local/lib/python3.14/dist-packages && S=/usr/local/share/flan-qwen4/r17-sparse-q \
+    && sha256sum --quiet -c "$S/IMAGE.sha256" \
+    && while read -r h p; do install -m 0644 "$S/$p" "$p"; done < "$S/SHA256SUMS" \
+    && sha256sum -c "$S/SHA256SUMS" \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
+    && grep -q "make_sparse_q_overlay.py" vllm/v1/worker/gpu/spec_decode/flan_sparse_q.py \
+    && grep -q '"sparse"' vllm/config/speculative.py \
+    && python3 -B -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
+      org.opencontainers.image.version="r17" \
+      org.opencontainers.image.revision="168833ef852b30f3538f66f1fe6db8e7be633713" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
+      org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
+      qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args"
