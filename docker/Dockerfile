@@ -281,7 +281,7 @@ RUN cd "${V}" && S=/usr/local/share/flan-qwen4/r16 \
     && sha256sum -c "$S/SHA256SUMS" \
     && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
     && for g in make_ple_nospec_overlay.py make_gdn_slots_overlay.py make_hc_smallm_overlay.py make_hc_plans_overlay.py \
-                make_dflash_upstream_overlay.py; do grep -rq "$g" /usr/local/share/flan-qwen4/r16/; done \
+                make_dflash_upstream_overlay.py; do grep -rq "$g" /usr/local/share/flan-qwen4/r16/ || exit 1; done \
     && python3 -c "import vllm; print('vllm', vllm.__version__)"
 ENV FLAN_PLE_NOSPEC=1 \
     FLAN_HC_UP_SMALLM=1 \
