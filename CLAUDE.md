@@ -4,7 +4,7 @@ Read this agreement before changing the repository. `AGENTS.md` is a symlink to 
 
 ## Scope
 
-This repository holds the serving recipe for Qwen4-35B-A3B with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders, checkpoint build and sonde-llm profile (`scripts/`), the expert quantizers (`tools/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r18: vLLM main `168833ef85` with the measured overlays and sampled DFlash2 drafts (`docker/Dockerfile` target `r17`), NVFP4 KV, 512K window, NVMe KV offload, and a 256-image cap on BottleCap AI's ThinkingCap fine-tune quantized with the r15 mixed recipe (`AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`, downloaded by `scripts/fetch.sh`).
+This repository holds the serving recipe for Qwen4-35B-A3B with RadixArk's DFlash2 drafter on one box with two RTX 5090s at tensor parallel 2: the image build and its overlays (`docker/`), the launcher, downloaders, checkpoint build and sonde-llm profile (`scripts/`), the expert quantizers (`tools/`), the probes (`bench/`) and the raw measurements behind every published number (`bench/results/`). The README describes the served release r19: vLLM main `168833ef85` with the measured overlays, sampled DFlash2 drafts (`docker/Dockerfile` target `r17`), `FLAN_HC_SM120_TABLE=0`, upstream vLLM `#59848` PLE host-RAM pin, NVFP4 KV, 512K window, NVMe KV offload, and a 256-image cap on `ukisai/Swift-Qwen4-35B-A3B` quantized with the r15 mixed recipe (`AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`, downloaded by `scripts/fetch.sh`).
 
 ## Visibility
 
