@@ -175,10 +175,10 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
-The chart follows each qualify measurement from the first boot (2026-12-05) through r18 (2026-12-11). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
+The chart follows each qualify measurement from the first boot (2026-12-05) through r19 (2026-12-11). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r19 measurement][qualify-r19] · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
 
 <p align="center">
-  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r18 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
+  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r19 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
 </p>
 
 At r11 the prefill benchmark switched from one cold prompt to an append sequence, and the second r11 run also changed the prompt text; breaks in the prefill curve mark both changes. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json) · [How to regenerate](bench/README.md#release-history-chart)
