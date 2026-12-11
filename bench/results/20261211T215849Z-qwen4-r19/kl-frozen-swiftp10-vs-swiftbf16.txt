@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (swift-p10) against reference qwen4-35b-a3b (swift-bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0172 nats, p95 0.0775, max 0.6834; top-1 agreement 95.58 %, top-5 90.36 %; mean |Δ logprob| 0.0983 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0065  top-1 98.58 %
+  math          411 positions  mean KL 0.0201  top-1 95.38 %
+  prose         312 positions  mean KL 0.0414  top-1 90.71 %
+  structured    433 positions  mean KL 0.0109  top-1 95.38 %
+  KL 0.6834 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " Process" 0.388, ":" 0.235, " with" 0.087 | candidate "\n\n" 0.334, " Process" 0.123, ":" 0.115
+  KL 0.6144 at math-logic token 5 " Ben" after " friends, Ana,": reference " B" 0.313, " Bia" 0.276, " Bruno" 0.190 | candidate " B" 0.606, " Bea" 0.087, " Barbara" 0.072
+  KL 0.5308 at code-rust token 261 " other" after "\n        let counts = word_counts(\"The cat saw the": reference " dog" 0.351, " CAT" 0.310, " cat" 0.242 | candidate " dog" 0.785, " cat" 0.120, " CAT" 0.057
+  KL 0.4672 at prose-story token 98 " began" after ", so she did the only thing left to her: she": reference " row" 0.289, " turned" 0.094, " kept" 0.050 | candidate " turned" 0.142, " aimed" 0.111, " kept" 0.098
+  KL 0.3409 at structured-tools token 148 "Assistant" after "8, \"wind_kmh\": 22}\n": reference "Assistant" 0.585, "User" 0.102, "Answer" 0.090 | candidate "Assistant" 0.848, "User" 0.040, "Observ" 0.018
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

@@ -1,0 +1,262 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "swift-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "swift-p10",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.03685929958297358,
+  "p95_kl": 0.16692535590538812,
+  "max_kl": 12.782621383971719,
+  "top1_agreement": 0.9502597734434887,
+  "top5_agreement": 0.8821735797630587,
+  "mean_abs_delta_logprob": 0.09122293068379268,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.0718753403583,
+      "top1_agreement": 0.9121920404295641
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.08811228188387775,
+      "top1_agreement": 0.9079830887838846
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.020090207520646424,
+      "top1_agreement": 0.9679423459244533
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.025686315583818335,
+      "top1_agreement": 0.9453125
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.008309484320135325,
+      "top1_agreement": 0.9859519408502773
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.012385188015979378,
+      "top1_agreement": 0.978044955567172
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.01916167785197992,
+      "top1_agreement": 0.9866220735785953
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.015580830107976245,
+      "top1_agreement": 0.9646271510516252
+    }
+  ],
+  "worst": [
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 107,
+      "kl": 12.782621383971719,
+      "token": "-",
+      "context": "ultural crises and bread prices, the 1788",
+      "reference_top": [
+        {
+          "token": " hail",
+          "prob": 0.888
+        },
+        {
+          "token": " harvest",
+          "prob": 0.094
+        },
+        {
+          "token": "-",
+          "prob": 0.018
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "-",
+          "prob": 0.999
+        },
+        {
+          "token": "–",
+          "prob": 0.001
+        },
+        {
+          "token": "/",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-02-think",
+      "category": "chat-think",
+      "position": 293,
+      "kl": 7.155281057270724,
+      "token": "-project",
+      "context": ": track words or scenes completed.\n\n6. End-of",
+      "reference_top": [
+        {
+          "token": "-project",
+          "prob": 0.723
+        },
+        {
+          "token": "-week",
+          "prob": 0.142
+        },
+        {
+          "token": "-two",
+          "prob": 0.111
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "-session",
+          "prob": 0.816
+        },
+        {
+          "token": "-day",
+          "prob": 0.182
+        },
+        {
+          "token": "-week",
+          "prob": 0.001
+        }
+      ]
+    },
+    {
+      "item": "chat-01-think",
+      "category": "chat-think",
+      "position": 168,
+      "kl": 5.031745699588235,
+      "token": " Eyes",
+      "context": "x more than red.\n4. Why not violet?",
+      "reference_top": [
+        {
+          "token": " Our",
+          "prob": 0.418
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.369
+        },
+        {
+          "token": " Human",
+          "prob": 0.093
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " Violet",
+          "prob": 0.982
+        },
+        {
+          "token": " Two",
+          "prob": 0.005
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.002
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 498,
+      "kl": 4.444496267277349,
+      "token": " the",
+      "context": " the Third Estate, and the crown lacked effective machinery to tax",
+      "reference_top": [
+        {
+          "token": " the",
+          "prob": 0.855
+        },
+        {
+          "token": " land",
+          "prob": 0.131
+        },
+        {
+          "token": " wealth",
+          "prob": 0.004
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " land",
+          "prob": 0.963
+        },
+        {
+          "token": " property",
+          "prob": 0.014
+        },
+        {
+          "token": " wealth",
+          "prob": 0.012
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 273,
+      "kl": 4.092004624608325,
+      "token": " military",
+      "context": " a third of the land, held the best bishoprics,",
+      "reference_top": [
+        {
+          "token": " military",
+          "prob": 0.915
+        },
+        {
+          "token": " army",
+          "prob": 0.066
+        },
+        {
+          "token": " abb",
+          "prob": 0.013
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " abb",
+          "prob": 0.499
+        },
+        {
+          "token": " ab",
+          "prob": 0.441
+        },
+        {
+          "token": " army",
+          "prob": 0.032
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "swift-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "swift-p10",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "reference_producer": {
+    "engine": "vllm",
+    "engine_version": "0.1.dev26393+gf247de72b",
+    "execution": "prompt_logprobs",
+    "checkpoint": "ukisai/Swift-Qwen4-35B-A3B@b4be5d497ee6c2ac6312aa32f88fdfead364422e"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.35.0rc1.dev571+g168833ef8",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.017211654748129034,
+  "p95_kl": 0.0774542519269675,
+  "max_kl": 0.6833806194228026,
+  "top1_agreement": 0.9557625145518044,
+  "top5_agreement": 0.9036088474970765,
+  "mean_abs_delta_logprob": 0.09827445434520111,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.0065439053909637415,
+      "top1_agreement": 0.9857651245551602
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.020099008806096778,
+      "top1_agreement": 0.9537712895377128
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.041419979509638334,
+      "top1_agreement": 0.907051282051282
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.010873491457854795,
+      "top1_agreement": 0.953810623556582
+    }
+  ],
+  "worst": [
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.6833806194228026,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " Process",
+          "prob": 0.388
+        },
+        {
+          "token": ":",
+          "prob": 0.235
+        },
+        {
+          "token": " with",
+          "prob": 0.087
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "\n\n",
+          "prob": 0.334
+        },
+        {
+          "token": " Process",
+          "prob": 0.123
+        },
+        {
+          "token": ":",
+          "prob": 0.115
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 5,
+      "kl": 0.6143641580529937,
+      "token": " Ben",
+      "context": " friends, Ana,",
+      "reference_top": [
+        {
+          "token": " B",
+          "prob": 0.313
+        },
+        {
+          "token": " Bia",
+          "prob": 0.276
+        },
+        {
+          "token": " Bruno",
+          "prob": 0.19
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " B",
+          "prob": 0.606
+        },
+        {
+          "token": " Bea",
+          "prob": 0.087
+        },
+        {
+          "token": " Barbara",
+          "prob": 0.072
+        }
+      ]
+    },
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 261,
+      "kl": 0.5307942508629777,
+      "token": " other",
+      "context": "\n        let counts = word_counts(\"The cat saw the",
+      "reference_top": [
+        {
+          "token": " dog",
+          "prob": 0.351
+        },
+        {
+          "token": " CAT",
+          "prob": 0.31
+        },
+        {
+          "token": " cat",
+          "prob": 0.242
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " dog",
+          "prob": 0.785
+        },
+        {
+          "token": " cat",
+          "prob": 0.12
+        },
+        {
+          "token": " CAT",
+          "prob": 0.057
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 98,
+      "kl": 0.4671528528643837,
+      "token": " began",
+      "context": ", so she did the only thing left to her: she",
+      "reference_top": [
+        {
+          "token": " row",
+          "prob": 0.289
+        },
+        {
+          "token": " turned",
+          "prob": 0.094
+        },
+        {
+          "token": " kept",
+          "prob": 0.05
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " turned",
+          "prob": 0.142
+        },
+        {
+          "token": " aimed",
+          "prob": 0.111
+        },
+        {
+          "token": " kept",
+          "prob": 0.098
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 148,
+      "kl": 0.3408978350677398,
+      "token": "Assistant",
+      "context": "8, \"wind_kmh\": 22}\n",
+      "reference_top": [
+        {
+          "token": "Assistant",
+          "prob": 0.585
+        },
+        {
+          "token": "User",
+          "prob": 0.102
+        },
+        {
+          "token": "Answer",
+          "prob": 0.09
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "Assistant",
+          "prob": 0.848
+        },
+        {
+          "token": "User",
+          "prob": 0.04
+        },
+        {
+          "token": "Observ",
+          "prob": 0.018
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

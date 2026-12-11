@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b (swift-p10) against reference qwen4-35b-a3b (swift-bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0369 nats, p95 0.1669, max 12.7826; top-1 agreement 95.03 %, top-5 88.22 %; mean |Δ logprob| 0.0912 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0719  top-1 91.22 %
+  chat-think   4021 positions  mean KL 0.0881  top-1 90.80 %
+  code         4024 positions  mean KL 0.0201  top-1 96.79 %
+  code-think   4096 positions  mean KL 0.0257  top-1 94.53 %
+  math         2705 positions  mean KL 0.0083  top-1 98.60 %
+  math-think   3826 positions  mean KL 0.0124  top-1 97.80 %
+  tool          598 positions  mean KL 0.0192  top-1 98.66 %
+  tool-think   1046 positions  mean KL 0.0156  top-1 96.46 %
+  KL 12.7826 at chat-04-think token 107 "-" after "ultural crises and bread prices, the 1788": reference " hail" 0.888, " harvest" 0.094, "-" 0.018 | candidate "-" 0.999, "–" 0.001, "/" 0.000
+  KL 7.1553 at chat-02-think token 293 "-project" after ": track words or scenes completed.\n\n6. End-of": reference "-project" 0.723, "-week" 0.142, "-two" 0.111 | candidate "-session" 0.816, "-day" 0.182, "-week" 0.001
+  KL 5.0317 at chat-01-think token 168 " Eyes" after "x more than red.\n4. Why not violet?": reference " Our" 0.418, " Eyes" 0.369, " Human" 0.093 | candidate " Violet" 0.982, " Two" 0.005, " Eyes" 0.002
+  KL 4.4445 at chat-04-think token 498 " the" after " the Third Estate, and the crown lacked effective machinery to tax": reference " the" 0.855, " land" 0.131, " wealth" 0.004 | candidate " land" 0.963, " property" 0.014, " wealth" 0.012
+  KL 4.0920 at chat-04-think token 273 " military" after " a third of the land, held the best bishoprics,": reference " military" 0.915, " army" 0.066, " abb" 0.013 | candidate " abb" 0.499, " ab" 0.441, " army" 0.032
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)
