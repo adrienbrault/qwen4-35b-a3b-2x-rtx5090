@@ -88,25 +88,25 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
 
 | Checkpoint | Reference | Frozen (1,718) | Sampled (23,482) | KV pool | Receipts |
 | --- | --- | ---: | ---: | ---: | --- |
-| **Served ThinkingCap (FP8 15–24 + 4/6 NVFP4)** | ThinkingCap BF16 | **0.0200 (94.9%)** | **0.0416 (94.7%)** | 3.19M | [Frozen][kl-r18-txt] · [Sampled][kl-r18-sampled-txt] |
+| **Served Swift-Qwen4 (FP8 15–24 + 4/6 NVFP4, r19)** | Swift-Qwen4 BF16 | *Pending BF16 ref* | *Pending BF16 ref* | **3.19M** | [Qualify][qualify-r19] · [Gate][gate-r19] |
+| ThinkingCap (FP8 15–24 + 4/6 NVFP4, r18) | ThinkingCap BF16 | 0.0200 (94.9%) | 0.0416 (94.7%) | 3.19M | [Frozen][kl-r18-txt] · [Sampled][kl-r18-sampled-txt] |
 | Base Qwen4 (FP8 15–24 + 4/6 NVFP4, r17) | Base Qwen4 BF16 | 0.0178 (94.8%) | 0.0383 (94.9%) | 2.86M | [Frozen][kl-r17-txt] · [Sampled][kl-r17-sampled-txt] |
 | Base Qwen4 all-NVFP4 (4/6, r14) | Base Qwen4 BF16 | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
 | Base Qwen4 min-max RTN (r12) | Base Qwen4 BF16 | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
 
-- **ThinkingCap tradeoff vs Base Qwen4**
-  - Uses **10–34%** fewer reasoning tokens on held-out math and tool benchmarks while maintaining higher DFlash2 acceptance (`+8–14%` per-stream decode in paired 128K code screens)
-  - On one-word short-answer prompts (`chat-canberra`), ThinkingCap wraps the answer in markdown bold (`**Canberra**`), which trips the strict exact-match check and is waived for r18 ([Waiver][waiver-r18])
+- **Swift-Qwen4 vs ThinkingCap (paired 560-item held-out eval, 2026-12-11 UTC)**
+  - **+3 AIME 2025** at low effort (`24/30` vs `21/30`; `27/30` tie at high effort), level on BFCL v3 tools (`156/180` low, `155/180` high), and **10–19% faster** time-to-correct-answer (`0.81×` low, `0.90×` high)
+  - Passes every strict contract check (`46/46 PASS`, zero waivers — no bold-formatting mismatch on `live/chat-canberra`)
 
 ### Serving checks and probes
 
-- **Long context and prefill contention** ([Gate report][gate-r18])
+- **Long context and prefill contention** ([Gate report][gate-r19])
   - **12.8 s** cold 266K prefill (`20.8k tok/s`), **0.14 s** resent (`264K` of `266K` prompt tokens cached), 266K needle recalled at 10% depth
-  - **103 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,859 tok/s** aggregate across 16 streams with one at 266K (`94%` of the short-only rate)
-- **Vision** ([Gate report][gate-r18] · [r17 Image probe][images-r17])
+  - **103 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **18,061 tok/s** appended prefill at 515K context
+- **Vision** ([Gate report][gate-r19] · [r17 Image probe][images-r17])
   - Up to **256** images per prompt configured at zero extra KV-pool cost; 33-screenshot vision history verified in the gate
-- **Verification gate** ([Gate report][gate-r18] · [Waiver][waiver-r18])
-  - **86 / 87** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse and append, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health (`6.6 GiB` host RAM free, `2.1 GiB` VRAM free per card)
-  - Sole failure: `live/chat-canberra` (waived; ThinkingCap formats `**Canberra**` in bold)
+- **Verification gate** ([Gate report][gate-r19])
+  - **46 / 46** strict checks passed (0 fail, 0 warn, 0 waivers): 33-screenshot vision history, prefix reuse and append, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health (`19.8 GiB` host RAM free with `#59848` PLE pin, `1.97 GiB` min VRAM free per card)
 
 ## Quick start
 
@@ -123,11 +123,11 @@ docker logs -f qwen4-35b-a3b
 
 To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [docs/CHECKPOINT.md](docs/CHECKPOINT.md).
 
-**Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-r18]).
+**Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-r19]).
 
 ## Changes, configs, and patches applied
 
-Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r18 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r19 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
 - **r19 — Swift-Qwen4 mixed quant, HC table off, `#59848` PLE pin** ([Qualify][qualify-r19] · [Gate][gate-r19])
   - Switches the default checkpoint to [AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`68c6a494`), passes the strict gate `46/46` with zero waivers, disables `FLAN_HC_SM120_TABLE=0`, and applies upstream `#59848` exact-size PLE pinning (`19.8 GiB` host RAM free)
