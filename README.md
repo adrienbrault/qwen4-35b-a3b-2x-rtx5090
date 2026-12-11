@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-11](docs/img/recipe-card-a0f537b5.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-11](docs/img/recipe-card-ae1abd3b.png)
 
 <!-- sonde-llm:card:end -->
 
