@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r19",
+  "description": "Swift-Qwen4 mixed quant (FP8 15\u201324 + 4/6 NVFP4), HC table off, #59848 PLE pin ([Qualify][qualify-r19] \u00b7 [Gate][gate-r19])"
+}

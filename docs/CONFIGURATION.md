@@ -106,6 +106,10 @@ Installed and off in the served configuration: `FLAN_QSA_CAKE=1` (FlashInfer's C
 
 To serve r16, build `--target r16` and serve it by image ID: the launcher's r17 block applies only to labels r17 and later. To run r17's argmax drafts on the r17 image, remove the three speculative-config fields from the r17 block of `scripts/serve.sh`.
 
+## Swift-Qwen4 checkpoint, HC table off and PLE pin since r19
+
+Release r19 keeps the r17 image (`docker/Dockerfile` target `r17`) and switches the default checkpoint to `AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24` (`68c6a494`, default of `scripts/fetch.sh`: `ukisai/Swift-Qwen4-35B-A3B@b4be5d49` quantized with the r15 mixed recipe), disables the static SM120 hyper-connection table (`FLAN_HC_SM120_TABLE=0`, +0.33% to +0.85% step across all shapes), and applies upstream vLLM `#59848` (exact-size `cudaHostRegister` PLE pin, freeing 13.5 GiB host RAM on 60 GiB hosts: 19.8 GiB available while serving).
+
 ## ThinkingCap checkpoint, 512K window and NVMe KV offload since r18
 
 Release r18 keeps the r17 image (`docker/Dockerfile` target `r17`) and changes the default checkpoint plus three launcher settings in [`scripts/serve.sh`](../scripts/serve.sh):

@@ -1,0 +1,80 @@
+PASS [preflight/vision-served] N01 scripts/serve.sh:278: vision served=true, expected=true
+PASS [preflight/image-history-cap] N02 scripts/serve.sh:278: image cap=256; must exceed min_images=32
+PASS [preflight/prefix-caching] N04 scripts/serve.sh:278: Explicit prefix caching required
+PASS [preflight/cached-token-usage] N03 scripts/serve.sh:278: cached_tokens must reach the client
+PASS [preflight/tool-call-parser] N08 scripts/serve.sh:278: --tool-call-parser=qwen4; expected=qwen4
+PASS [preflight/reasoning-parser] N07 scripts/serve.sh:278: --reasoning-parser=qwen4; expected=qwen4
+PASS [preflight/auto-tools] N08 scripts/serve.sh:278: Automatic tool selection must be enabled
+PASS [preflight/day0-kv-dtype] N17 scripts/serve.sh:278: --kv-cache-dtype=nvfp4 (8 bits or fewer)
+PASS [preflight/day0-async-scheduling] N17 scripts/serve.sh:278: --async-scheduling=true
+PASS [preflight/day0-chunked-prefill] N17 scripts/serve.sh:278: --enable-chunked-prefill=true
+PASS [preflight/day0-allreduce] N17 scripts/serve.sh:278: accepted by the profile: serve.sh sets VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC=1: the TP group all-reduces through FlashInfer's PCIe IPC kernel, not NCCL. On flan's Inkling day-0 vLLM image the custom all-reduce had no sm_120 code and the FlashInfer PCIe IPC path beat NCCL (Spec-Bench c1/c4/c8 351/205/140 vs 319/184/115 tok/s); whether this qwen4 image's custom all-reduce runs on sm_120 is a screen, not a Day-0 assumption. (without it WARN: --disable-custom-all-reduce with tensor parallel 2 over PCIe: all-reduce falls back to NCCL)
+PASS [preflight/day0-cuda-graphs] N17 scripts/serve.sh:278: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+PASS [preflight/day0-compile-cache] N17 scripts/serve.sh:278: cache root /root/.cache/vllm is in mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1:/root/.cache, keyed by the image digest 2926befc5e73
+PASS [preflight/day0-triton-cache] N17 scripts/serve.sh:278: TRITON_CACHE_DIR=/root/.cache/triton is inside mount /srv/qwen5090/cache/day0/qwen4-35b/vllm-2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1:/root/.cache
+PASS [preflight/day0-reasoning-history] N17 scripts/serve.sh:278: --reasoning-parser qwen4; profile reasoning_history=all
+PASS [preflight/context-margin] N09 scripts/serve.sh:278: client window 507904 + margin 16384 <= server 524288
+PASS [preflight/agent-capacity] N11 scripts/serve.sh:278: configured slots=16; need=16
+PASS [preflight/serving-port] N10 scripts/serve.sh:278: listener 18022; expected port 18022
+PASS [discovery/models] N10 runtime: model qwen4-35b-a3b listed; max_model_len Some(524288)
+     {"model":"qwen4-35b-a3b","max_model_len":524288,"models_listed":3,"mode":"profile"}
+PASS [live/raw-paris] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.0,"wall_s":0.107,"ttft_s":0.107,"prompt_tokens":5,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/raw-apollo] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.109,"wall_s":0.163,"ttft_s":0.163,"prompt_tokens":11,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/raw-fib] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.273,"wall_s":0.084,"ttft_s":0.084,"prompt_tokens":15,"gen_tokens":64,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"length","cancelled":false}
+PASS [live/chat-mult] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.369,"wall_s":0.031,"ttft_s":0.031,"prompt_tokens":37,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/chat-canberra] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.4,"wall_s":0.048,"ttft_s":0.048,"prompt_tokens":31,"gen_tokens":22,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/chat-reverse] N12 runtime: Known answer and nondegenerate decode
+     {"t_submit":0.447,"wall_s":0.112,"ttft_s":0.112,"prompt_tokens":39,"gen_tokens":74,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/stop-sequence] N12 runtime: finished on stop right before STOP_HERE: " brown fox "
+     {"t_submit":0.56,"wall_s":0.028,"ttft_s":0.027,"prompt_tokens":108,"gen_tokens":4,"cached_tokens":0,"decode_tok_s":19277.108,"frames":3,"finish":"stop","cancelled":false,"text":" brown fox "}
+PASS [live/image-read] N01 runtime: Generated red PNG must be read correctly
+     {"t_submit":0.587,"wall_s":0.135,"ttft_s":0.135,"prompt_tokens":97,"gen_tokens":40,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"stop","cancelled":false}
+PASS [live/image-history] N02 runtime: Whole conversation with 33 distinct screenshots (min_images 32 + 1) accepted and read (TTFT 0.29 s)
+     {"t_submit":0.723,"wall_s":0.344,"ttft_s":0.288,"prompt_tokens":2960,"gen_tokens":36,"cached_tokens":0,"decode_tok_s":619.268,"frames":14,"finish":"stop","cancelled":false,"images":33}
+PASS [live/image-ingest] N02 runtime: 16 x 1280x800 screenshots: cold 1.56 s TTFT (98 ms/img), warm 0.10 s TTFT (6 ms/img, 15680 cached)
+     {"images":16,"width":1280,"height":800,"prompt_tokens":16423,"cached_tokens":15680,"cold_ttft_s":1.56,"cold_wall_s":1.633,"warm_ttft_s":0.096,"warm_wall_s":0.183,"cold_ms_per_image":97.5,"warm_ms_per_image":6.0}
+PASS [live/prefix-cache] N03,N04 runtime: Warm TTFT < 0.7 x cold; cached_tokens >= 0.9 x prompt_tokens; both produced output; warm output differs from cold on text: first divergence at char 50 (lengths 174 vs 180): cold "." vs warm ",", text from char 50: cold " written. Record 10: \"Re" vs warm " written, and nothing el"; prompt 23234 tokens (91 cache pages)
+     {"cold":{"t_submit":2.953,"wall_s":1.624,"ttft_s":1.237,"prompt_tokens":23234,"gen_tokens":85,"cached_tokens":0,"decode_tok_s":216.724,"frames":24,"finish":"stop","cancelled":false},"warm":{"t_submit":4.577,"wall_s":0.19,"ttft_s":0.054,"prompt_tokens":23234,"gen_tokens":84,"cached_tokens":22400,"decode_tok_s":609.295,"frames":30,"finish":"stop","cancelled":false},"warm_vs_cold":{"name":"prefix-cache","result":"diverged","evidence":"text","units":174,"divergence":{"index":50,"base":".","cand":",","base_len":174,"cand_len":180,"text":{"char_index":50,"base":" written. Record 10: \"Re","cand":" w
+PASS [live/prefix-append] N04 runtime: appended TTFT < 0.7 x cold; cached_tokens >= 0.9 x the prefix; appended turn TTFT 0.088 s against cold 1.093 s (0.080 x); cached 22400 of 23934 prefix tokens; 17 appended tokens
+     {"cold":{"t_submit":4.768,"wall_s":1.093,"ttft_s":1.093,"prompt_tokens":23934,"gen_tokens":1,"cached_tokens":0,"decode_tok_s":null,"frames":3,"finish":"length","cancelled":false},"append":{"t_submit":5.861,"wall_s":0.088,"ttft_s":0.088,"prompt_tokens":23951,"gen_tokens":1,"cached_tokens":22400,"decode_tok_s":null,"frames":3,"finish":"length","cancelled":false},"prefix_tokens":23934,"appended_tokens":17,"cache_append_ttft_ratio":0.7,"ttft_ratio":0.08046234225706442}
+PASS [live/effort-and-reasoning] N05,N07 runtime: Every declared effort changes chat prompt_token_ids (return_token_ids) (aliases rendering alike: [["low", "minimal"], ["high", "medium"], ["max", "xhigh"]])
+     {"efforts":{"minimal":{"t_submit":5.949,"wall_s":0.05,"ttft_s":0.014,"prompt_tokens":40,"gen_tokens":49,"cached_tokens":0,"decode_tok_s":1348.88,"frames":10,"finish":"stop","cancelled":false},"low":{"t_submit":5.999,"wall_s":0.052,"ttft_s":0.016,"prompt_tokens":40,"gen_tokens":49,"cached_tokens":0,"decode_tok_s":1339.178,"frames":10,"finish":"stop","cancelled":false},"medium":{"t_submit":6.051,"wall_s":0.144,"ttft_s":0.016,"prompt_tokens":40,"gen_tokens":138,"cached_tokens":0,"decode_tok_s":1067.21,"frames":28,"finish":"stop","cancelled":false},"high":{"t_submit":6.196,"wall_s":0.139,"ttft_s":
+PASS [live/tools-json] N08 runtime: Structured read_file arguments, id and tool_calls finish required
+     {"t_submit":6.782,"wall_s":0.077,"ttft_s":0.077,"prompt_tokens":183,"gen_tokens":40,"cached_tokens":0,"decode_tok_s":null,"frames":0,"finish":"tool_calls","cancelled":false}
+PASS [live/tools-stream] N08 runtime: Structured read_file arguments, id and tool_calls finish required
+     {"t_submit":6.859,"wall_s":0.076,"ttft_s":0.021,"prompt_tokens":183,"gen_tokens":40,"cached_tokens":0,"decode_tok_s":709.054,"frames":12,"finish":"tool_calls","cancelled":false}
+PASS [live/tools-literal-tags] N08 runtime: write_file content kept byte for byte: "a </think> b <tool_call> c"
+     {"t_submit":6.935,"wall_s":0.158,"ttft_s":0.024,"prompt_tokens":217,"gen_tokens":90,"cached_tokens":0,"decode_tok_s":662.561,"frames":22,"finish":"tool_calls","cancelled":false,"content_argument":"a </think> b <tool_call> c","tag_in_answer":false}
+PASS [live/reasoning-history] N13 runtime: reasoning_history=all, client field=reasoning_content, request=stream
+     tool loop (expected to render): reasoning_content=renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +127
+     plain earlier turn (expected to render): reasoning_content=renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +127
+     tool loop before new user (expected to render): reasoning_content=renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +127
+     canary token check: tokenizer parity proven
+     {"tool loop":"renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched)","plain earlier turn":"renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched)","tool loop before new user":"renders (+127 tokens, canary-dependent prompt IDs, canary tokens matched)","evidence":"prompt_token_ids"}
+PASS [live/stream-usage] N03 runtime: SSE usage block and first token required
+     {"t_submit":7.651,"wall_s":0.028,"ttft_s":0.013,"prompt_tokens":37,"gen_tokens":16,"cached_tokens":0,"decode_tok_s":974.939,"frames":6,"finish":"stop","cancelled":false}
+PASS [live/long-visible-answer] N06,N07 runtime: Visible substantive answer after reasoning; no chained repetition at temperature 0.6
+     {"t_submit":7.68,"wall_s":1.027,"ttft_s":0.017,"prompt_tokens":58,"gen_tokens":855,"cached_tokens":0,"decode_tok_s":845.945,"frames":201,"finish":"stop","cancelled":false}
+PASS [cliff/long-concurrency] N14 runtime: tokens/s while all streams decode, one 265855-token stream among 16: 4791.9 vs 4952.5 short-only (ratio 0.97, floor 0.5); the long stream itself 302.9
+     {"concurrency":16,"long_target_tokens":266240,"long_prompt_tokens":265855,"cold_prefill_s":12.9,"cold_prefill_tok_s":20635.6,"short_prompt_tokens":1061,"short_answer_tokens":128,"baseline_overlap_share":0.591,"first_baseline_overlap_share":null,"mix_overlap_share":0.568,"baseline_window_tok_s":4952.5,"loaded_window_tok_s":4791.9,"long_stream_window_tok_s":302.9,"ratio":0.968,"min_ratio":0.5,"baseline_stream_tok_s":[129.7,187.5,185.1,182.8,187.5,187.4,182.8,190.3,290.8,297.5,360.2,316.5,297.5,327.9,311.9,322.1],"loaded_short_stream_tok_s":[125.9,178.2,134.7,162.2,168.8,338.6,173.1,163.6,320.8,2
+PASS [cliff/deep-prefix-reuse] N04 runtime: N14's 265855-token prompt resent after its stream ended: warm TTFT 0.15 s vs 12.88 s cold (ratio 0.011, limit 0.5 x cold); usage: 264320 of 265855 prompt tokens cached
+     {"evidence":"TTFT","cold_s":12.883,"warm_s":0.146,"ratio":0.011,"max_ratio":0.5,"max_s":null,"prompt_tokens":265855,"cached_tokens":264320}
+PASS [cliff/deep-needle] N12 runtime: code stated at 10 % depth of 265859 prompt tokens: answer "6553"
+     {"t_submit":24.247,"wall_s":0.178,"ttft_s":0.144,"prompt_tokens":265859,"gen_tokens":20,"cached_tokens":264320,"decode_tok_s":559.866,"frames":9,"finish":"stop","cancelled":false,"answer":"6553"}
+PASS [cliff/mixed-prefill] N15 runtime: 15 decode stream(s) during a 32766-token cold prefill (2.0s): gap p99 103 ms (max 2000), longest 104 ms (stall at 10s)
+     {"decode_streams":15,"prefill_target_tokens":32768,"prefill_prompt_tokens":32766,"prefill_s":2.0,"prefill_tok_s":16455.7,"gap_p50_before_ms":9.8,"gap_p99_during_ms":103.5,"gap_max_during_ms":103.6,"streams_frozen_at_close":0,"itl_p99_max_ms":2000.0,"stall_s":10.0,"prompt_sizing":"/tokenize"}
+PASS [cliff/prefill-contention] N15 runtime: one decode stream beside a 61468-token cold prefill (3.2s): 18.8 steps/s during it vs 196.4 before (0.10x; floor 0.08)
+     {"prefill_target_tokens":61440,"prefill_prompt_tokens":61468,"prefill_s":3.2,"prefill_tok_s":18981.4,"unit":"steps/s","decode_before":196.4,"decode_during":18.8,"ratio":0.096,"floor":0.08,"advisory_floor":null,"decode_stream":{"t_submit":32.094,"wall_s":5.298,"ttft_s":0.057,"prompt_tokens":null,"gen_tokens":null,"cached_tokens":null,"decode_tok_s":null,"frames":456,"finish":null,"cancelled":true},"prompt_sizing":"/tokenize"}
+PASS [cliff/telemetry] N16,N04 runtime: preemptions during the run: 0; warm-turn prefix hit rate 0.000; KV usage after 1.4 %
+     {"preemptions":0.0,"prefix_hit_rate":0.0,"kv_usage":0.013639181649101051,"requests_counted":51.0,"metrics_url":"http://127.0.0.1:18326/metrics","metrics_model":"qwen4-35b-a3b"}
+PASS [cliff/gpu-health] N16 runtime: VRAM free >= 1024 MiB on every GPU during the deep prefill and after the run, same GPUs after, ECC not reported by GPU(s) [0, 1], no Xids, lowest VRAM free over 15 sample(s) during the deep prefill: GPU 0 1967 MiB, GPU 1 1973 MiB
+     {"gpus":[{"index":0,"name":"NVIDIA GeForce RTX 5090","total_mib":32607,"free_mib":1967,"ecc_uncorrected":null},{"index":1,"name":"NVIDIA GeForce RTX 5090","total_mib":32607,"free_mib":1973,"ecc_uncorrected":null}],"xid":[],"vram_sampled":{"samples":15,"min_free_mib":{"0":1967,"1":1973},"errors":0,"last_error":null}}
+PASS [cliff/host-memory] N16 runtime: host RAM available 19872 MiB before, 19597 MiB after; swap used 2939 MiB before, 2935 MiB after
+     {"available_mib_before":19872,"available_mib_after":19597,"swap_used_mib_before":2939,"swap_used_mib_after":2935,"min_host_available_mib":4096}
+by category: agent 19 pass | correctness 8 pass | interactivity 5 pass | speed 1 pass | hardware 3 pass | operations 10 pass
+PASS: 46 pass, 0 fail, 0 warn, 0 skip (37.809s)

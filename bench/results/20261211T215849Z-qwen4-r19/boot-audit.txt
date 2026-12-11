@@ -1,0 +1,9 @@
+boot-audit: vllm 0.35.0rc1.dev571+g168833ef8, 440 lines, timestamped
+weights_s          24.43  14.6 GiB
+autotune_s          0.62
+cuda_graphs_s       5.00  0.77 GiB
+engine_init_s      56.33
+ready_s            94.00
+kv pool        3193210 tokens (1 pool(s)), 14.99 GiB, 6.09x at 524288 tokens per request; KV groups [2240, 2240, 2240, 2240, 2240, 2240, 16, 2240, 2240]
+info allreduce-fallback [N17] x2 line 41: FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+PASS: 0 warn, 1 info flag(s)

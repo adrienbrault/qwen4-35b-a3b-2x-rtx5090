@@ -3,7 +3,7 @@
 # Launch Qwen4-35B-A3B with DFlash2 speculative decoding in vLLM (TP2 on 2x RTX 5090).
 #
 # Paths come from scripts/host.env (copy scripts/host.env.example and source it):
-#   MODEL_DIR    checkpoint dir, mounted read-only (default: r18 ThinkingCap mixed FP8/NVFP4)
+#   MODEL_DIR    checkpoint dir, mounted read-only (default: r19 Swift-Qwen4 mixed FP8/NVFP4)
 #   DRAFT_DIR    RadixArk DFlash2 drafter dir, mounted read-only
 #   CACHE_ROOT   per-image compile & kernel cache root
 #   KV_TIER_DIR  NVMe KV-cache offload directory (default: under $CACHE_ROOT/kv-tier)
@@ -28,9 +28,9 @@ IMAGE_SHA256=${IMAGE#sha256:}
 
 CACHE_ROOT=${CACHE_ROOT:-$HOME/.cache/qwen4-35b-a3b}
 CACHE_DIR=$CACHE_ROOT/vllm-$IMAGE_SHA256
-MODEL_DIR=${MODEL_DIR:-$HOME/models/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24}
+MODEL_DIR=${MODEL_DIR:-$HOME/models/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24}
 DRAFT_DIR=${DRAFT_DIR:-$HOME/models/Qwen4-35B-A3B-Dflash2}
-KV_TIER_DIR=${KV_TIER_DIR:-$CACHE_ROOT/kv-tier/r18-${IMAGE_SHA256:0:12}-e1}
+KV_TIER_DIR=${KV_TIER_DIR:-$CACHE_ROOT/kv-tier/r19-${IMAGE_SHA256:0:12}-e1}
 
 mkdir -p "$CACHE_DIR" "$KV_TIER_DIR"
 chmod 700 "$KV_TIER_DIR"
@@ -66,6 +66,7 @@ if [[ $VERSION =~ ^r(1[7-9]|[2-9][0-9])$ ]]; then
     -e FLAN_MAIN_VERIFY_GEMM=1
     -e FLAN_PLE_NOSPEC=1
     -e FLAN_QWEN4_PARSER_FIXES=1
+    -e FLAN_HC_SM120_TABLE=0
   )
 fi
 

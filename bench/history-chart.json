@@ -1,5 +1,5 @@
 {
-  "title": "Qwen4 serving history · 2 × RTX 5090",
+  "title": "Qwen4 serving history \u00b7 2 \u00d7 RTX 5090",
   "aggregate_concurrency": 8,
   "ttft_concurrency": 16,
   "releases": [
@@ -70,14 +70,14 @@
       "label": "r11",
       "source": "20261207T101115Z-qwen4-r11/qualify.json",
       "sha256": "sha256:e6b70fdd008b0a920673abeebc2e3c28c7758610fde2fc86ca94550667936b56",
-      "prefill_method": "Cold prompt → cached append ramp"
+      "prefill_method": "Cold prompt \u2192 cached append ramp"
     },
     {
       "label": "r11",
       "source": "20261207T143908Z-qwen4-r11-q3/qualify.json",
       "sha256": "sha256:f9fbd3b20215207ed022d163796a1ecca6c262cd657c9e33c69d736477c8243a",
       "floor_method": "Writing and reasoning prompts only",
-      "prefill_method": "Prose append ramp · output budget 1 → 256 tokens"
+      "prefill_method": "Prose append ramp \u00b7 output budget 1 \u2192 256 tokens"
     },
     {
       "label": "r12",
@@ -142,6 +142,11 @@
       "label": "r18",
       "source": "20261211T175230Z-qwen4-r18/qualify.json",
       "sha256": "sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb"
+    },
+    {
+      "label": "r19",
+      "source": "20261211T215849Z-qwen4-r19/qualify.json",
+      "sha256": "sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32"
     }
   ]
 }
