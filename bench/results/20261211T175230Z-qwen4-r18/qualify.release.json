@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r18",
+  "description": "ThinkingCap mixed quant (FP8 15–24 + 4/6 NVFP4), 512K window, NVMe KV offload, 256-image cap ([Qualify][qualify-r18] · [Gate][gate-r18])"
+}

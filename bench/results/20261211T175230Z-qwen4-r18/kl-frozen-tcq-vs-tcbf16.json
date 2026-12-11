@@ -1,0 +1,250 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "tc-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "tcq",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+  "reference_producer": {
+    "engine": "vllm",
+    "engine_version": "0.1.dev26393+gf247de72b",
+    "execution": "prompt_logprobs",
+    "checkpoint": "bottlecapai/ThinkingCap-Qwen4-35B-A3B@150d1874fc72137348cdafdd954295d0cc649da1"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.35.0rc1.dev571+g168833ef8",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.019975640050293033,
+  "p95_kl": 0.09071955862765721,
+  "max_kl": 0.8238485826890138,
+  "top1_agreement": 0.9493597206053551,
+  "top5_agreement": 0.9025611175785679,
+  "mean_abs_delta_logprob": 0.11237123857055212,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.006287625527673582,
+      "top1_agreement": 0.9733096085409253
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.02236535385868683,
+      "top1_agreement": 0.9416058394160584
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.04855486768613364,
+      "top1_agreement": 0.9102564102564102
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.014880427034311495,
+      "top1_agreement": 0.953810623556582
+    }
+  ],
+  "worst": [
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 119,
+      "kl": 0.8238485826890138,
+      "token": " set",
+      "context": " long and three short, over and over, until a second",
+      "reference_top": [
+        {
+          "token": " light",
+          "prob": 0.383
+        },
+        {
+          "token": " lamp",
+          "prob": 0.124
+        },
+        {
+          "token": " vessel",
+          "prob": 0.11
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " vessel",
+          "prob": 0.457
+        },
+        {
+          "token": " boat",
+          "prob": 0.245
+        },
+        {
+          "token": " light",
+          "prob": 0.062
+        }
+      ]
+    },
+    {
+      "item": "prose-explain",
+      "category": "prose",
+      "position": 10,
+      "kl": 0.6117224889355795,
+      "token": " sea",
+      "context": "ides are the regular rise and fall of the",
+      "reference_top": [
+        {
+          "token": " sea",
+          "prob": 0.494
+        },
+        {
+          "token": " ocean",
+          "prob": 0.34
+        },
+        {
+          "token": " surface",
+          "prob": 0.036
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " sea",
+          "prob": 0.883
+        },
+        {
+          "token": " ocean",
+          "prob": 0.105
+        },
+        {
+          "token": " surface",
+          "prob": 0.005
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 120,
+      "kl": 0.6005247023265695,
+      "token": " of",
+      "context": " and three short, over and over, until a second set",
+      "reference_top": [
+        {
+          "token": " of",
+          "prob": 0.684
+        },
+        {
+          "token": " answered",
+          "prob": 0.285
+        },
+        {
+          "token": " blinked",
+          "prob": 0.008
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " of",
+          "prob": 0.977
+        },
+        {
+          "token": " answered",
+          "prob": 0.02
+        },
+        {
+          "token": " appeared",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 0.5317039287165377,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": ":",
+          "prob": 0.421
+        },
+        {
+          "token": " Process",
+          "prob": 0.255
+        },
+        {
+          "token": " process",
+          "prob": 0.044
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.333
+        },
+        {
+          "token": " step",
+          "prob": 0.123
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.095
+        }
+      ]
+    },
+    {
+      "item": "math-rates",
+      "category": "math",
+      "position": 45,
+      "kl": 0.45137107478695515,
+      "token": " all",
+      "context": "ies it in 12 hours. Starting empty, with",
+      "reference_top": [
+        {
+          "token": " all",
+          "prob": 0.388
+        },
+        {
+          "token": " pipe",
+          "prob": 0.126
+        },
+        {
+          "token": " both",
+          "prob": 0.126
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " all",
+          "prob": 0.763
+        },
+        {
+          "token": " pipe",
+          "prob": 0.071
+        },
+        {
+          "token": " A",
+          "prob": 0.049
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

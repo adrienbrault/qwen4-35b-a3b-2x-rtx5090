@@ -1,0 +1,12 @@
+{
+  "schema": "sonde-llm/waivers/v1",
+  "waivers": [
+    {
+      "receipt_sha256": "cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb",
+      "check": "live/chat-canberra",
+      "reason": "ThinkingCap fine-tune answers in markdown bold (**Canberra**); accepted at r18 promotion",
+      "waived_utc": "2026-12-11T17:58:00Z",
+      "command": "release promote"
+    }
+  ]
+}

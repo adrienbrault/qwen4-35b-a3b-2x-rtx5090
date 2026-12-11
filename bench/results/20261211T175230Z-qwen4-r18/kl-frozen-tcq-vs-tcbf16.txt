@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b (tcq) against reference qwen4-35b-a3b (tc-bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0200 nats, p95 0.0907, max 0.8238; top-1 agreement 94.94 %, top-5 90.26 %; mean |Δ logprob| 0.1124 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0063  top-1 97.33 %
+  math          411 positions  mean KL 0.0224  top-1 94.16 %
+  prose         312 positions  mean KL 0.0486  top-1 91.03 %
+  structured    433 positions  mean KL 0.0149  top-1 95.38 %
+  KL 0.8238 at prose-story token 119 " set" after " long and three short, over and over, until a second": reference " light" 0.383, " lamp" 0.124, " vessel" 0.110 | candidate " vessel" 0.457, " boat" 0.245, " light" 0.062
+  KL 0.6117 at prose-explain token 10 " sea" after "ides are the regular rise and fall of the": reference " sea" 0.494, " ocean" 0.340, " surface" 0.036 | candidate " sea" 0.883, " ocean" 0.105, " surface" 0.005
+  KL 0.6005 at prose-story token 120 " of" after " and three short, over and over, until a second set": reference " of" 0.684, " answered" 0.285, " blinked" 0.008 | candidate " of" 0.977, " answered" 0.020, " appeared" 0.000
+  KL 0.5317 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference ":" 0.421, " Process" 0.255, " process" 0.044 | candidate ":" 0.333, " step" 0.123, "\n\n" 0.095
+  KL 0.4514 at math-rates token 45 " all" after "ies it in 12 hours. Starting empty, with": reference " all" 0.388, " pipe" 0.126, " both" 0.126 | candidate " all" 0.763, " pipe" 0.071, " A" 0.049
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

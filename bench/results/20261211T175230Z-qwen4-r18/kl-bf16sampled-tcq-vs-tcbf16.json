@@ -1,0 +1,263 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "tc-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "candidate_label": "tcq",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.041636818244314706,
+  "p95_kl": 0.19006761348373924,
+  "max_kl": 14.270347064244138,
+  "top1_agreement": 0.9468103228004429,
+  "top5_agreement": 0.8799761519460088,
+  "mean_abs_delta_logprob": 0.0991298069155552,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.08390514694921543,
+      "top1_agreement": 0.9052432090966519
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.09707698792480826,
+      "top1_agreement": 0.9107187266849043
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.022790516004893385,
+      "top1_agreement": 0.9666998011928429
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.030217018191952424,
+      "top1_agreement": 0.936767578125
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.010572662717692435,
+      "top1_agreement": 0.9818853974121996
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.013810448676900889,
+      "top1_agreement": 0.9767381076842655
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.01271491110462001,
+      "top1_agreement": 0.9866220735785953
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.016449534683039117,
+      "top1_agreement": 0.9512428298279159
+    }
+  ],
+  "worst": [
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 107,
+      "kl": 14.270347064244138,
+      "token": "-",
+      "context": "ultural crises and bread prices, the 1788",
+      "reference_top": [
+        {
+          "token": " hail",
+          "prob": 0.98
+        },
+        {
+          "token": " harvest",
+          "prob": 0.018
+        },
+        {
+          "token": "-",
+          "prob": 0.002
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "-",
+          "prob": 0.999
+        },
+        {
+          "token": "–",
+          "prob": 0.0
+        },
+        {
+          "token": " harvest",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 498,
+      "kl": 7.6602444233235545,
+      "token": " the",
+      "context": " the Third Estate, and the crown lacked effective machinery to tax",
+      "reference_top": [
+        {
+          "token": " the",
+          "prob": 0.779
+        },
+        {
+          "token": " land",
+          "prob": 0.174
+        },
+        {
+          "token": " wealth",
+          "prob": 0.024
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " land",
+          "prob": 1.0
+        },
+        {
+          "token": " lands",
+          "prob": 0.0
+        },
+        {
+          "token": "land",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-04-nothink",
+      "category": "chat",
+      "position": 407,
+      "kl": 7.2310886913332855,
+      "token": " not",
+      "context": " call a meeting of the **Estates-General**—an assembly",
+      "reference_top": [
+        {
+          "token": " representing",
+          "prob": 0.802
+        },
+        {
+          "token": " that",
+          "prob": 0.096
+        },
+        {
+          "token": " representative",
+          "prob": 0.051
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " not",
+          "prob": 0.5
+        },
+        {
+          "token": " that",
+          "prob": 0.5
+        },
+        {
+          "token": " representing",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 110,
+      "kl": 5.2152542885871,
+      "token": " economic",
+      "context": " bread prices, the 1788-89",
+      "reference_top": [
+        {
+          "token": " hail",
+          "prob": 0.334
+        },
+        {
+          "token": " weather",
+          "prob": 0.202
+        },
+        {
+          "token": " crises",
+          "prob": 0.123
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " economic",
+          "prob": 0.701
+        },
+        {
+          "token": " crisis",
+          "prob": 0.201
+        },
+        {
+          "token": " crises",
+          "prob": 0.095
+        }
+      ]
+    },
+    {
+      "item": "chat-03-think",
+      "category": "chat-think",
+      "position": 278,
+      "kl": 4.681908167205362,
+      "token": " field",
+      "context": " hope our paths cross again down the road, whether in this",
+      "reference_top": [
+        {
+          "token": " capacity",
+          "prob": 0.656
+        },
+        {
+          "token": " space",
+          "prob": 0.166
+        },
+        {
+          "token": " industry",
+          "prob": 0.101
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " field",
+          "prob": 0.608
+        },
+        {
+          "token": " industry",
+          "prob": 0.369
+        },
+        {
+          "token": " space",
+          "prob": 0.021
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

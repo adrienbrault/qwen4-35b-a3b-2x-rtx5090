@@ -137,6 +137,11 @@
         "path": "20261210T132648Z-qwen4-r17/kl-sampled-sq-vs-bf16.json",
         "sha256": "sha256:1701bfea4031fbe0f869d006852f387ae1363574d686d10622b09065ab3e8872"
       }
+    },
+    {
+      "label": "r18",
+      "source": "20261211T175230Z-qwen4-r18/qualify.json",
+      "sha256": "sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb"
     }
   ]
 }

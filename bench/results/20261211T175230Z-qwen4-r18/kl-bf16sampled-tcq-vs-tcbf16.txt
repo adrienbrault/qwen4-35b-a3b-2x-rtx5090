@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b (tcq) against reference qwen4-35b-a3b (tc-bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0416 nats, p95 0.1901, max 14.2703; top-1 agreement 94.68 %, top-5 88.00 %; mean |Δ logprob| 0.0991 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0839  top-1 90.52 %
+  chat-think   4021 positions  mean KL 0.0971  top-1 91.07 %
+  code         4024 positions  mean KL 0.0228  top-1 96.67 %
+  code-think   4096 positions  mean KL 0.0302  top-1 93.68 %
+  math         2705 positions  mean KL 0.0106  top-1 98.19 %
+  math-think   3826 positions  mean KL 0.0138  top-1 97.67 %
+  tool          598 positions  mean KL 0.0127  top-1 98.66 %
+  tool-think   1046 positions  mean KL 0.0164  top-1 95.12 %
+  KL 14.2703 at chat-04-think token 107 "-" after "ultural crises and bread prices, the 1788": reference " hail" 0.980, " harvest" 0.018, "-" 0.002 | candidate "-" 0.999, "–" 0.000, " harvest" 0.000
+  KL 7.6602 at chat-04-think token 498 " the" after " the Third Estate, and the crown lacked effective machinery to tax": reference " the" 0.779, " land" 0.174, " wealth" 0.024 | candidate " land" 1.000, " lands" 0.000, "land" 0.000
+  KL 7.2311 at chat-04-nothink token 407 " not" after " call a meeting of the **Estates-General**—an assembly": reference " representing" 0.802, " that" 0.096, " representative" 0.051 | candidate " not" 0.500, " that" 0.500, " representing" 0.000
+  KL 5.2153 at chat-04-think token 110 " economic" after " bread prices, the 1788-89": reference " hail" 0.334, " weather" 0.202, " crises" 0.123 | candidate " economic" 0.701, " crisis" 0.201, " crises" 0.095
+  KL 4.6819 at chat-03-think token 278 " field" after " hope our paths cross again down the road, whether in this": reference " capacity" 0.656, " space" 0.166, " industry" 0.101 | candidate " field" 0.608, " industry" 0.369, " space" 0.021
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

@@ -2,7 +2,7 @@
 
 # Configuration: switches and rollback images
 
-The served configuration is release r17: image r17 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV on vLLM's Python frontend, on release r15's checkpoint, the one [`scripts/build-fp8-experts.sh`](../scripts/build-fp8-experts.sh) assembles: r14's, whose routed experts [`scripts/build-experts.sh`](../scripts/build-experts.sh) quantizes from BF16, with the experts of layers 15-24 in FP8. This page lists the run-time switches the overlay files read, the launcher settings r9 and r13 introduced, the checkpoints r14 and r15 introduced, the vLLM main image and sampled drafts of r17, and how to go back to an earlier release. Every measurement it cites is from 2026-12-06 to 2026-12-08 (UTC) and lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
+The served configuration is release r18: image r17 started by [`scripts/serve.sh`](../scripts/serve.sh) with NVFP4 KV, a 524,288-token window, NVMe KV-cache offload (`2 GiB` pinned host staging tier), and a 256-image cap on BottleCap AI's ThinkingCap fine-tune quantized with the r15 mixed recipe ([`AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24), `c14e7cf9`). This page lists the run-time switches the overlay files read, the launcher settings r9–r18 introduced, the checkpoints r14–r18 introduced, the vLLM main image and sampled drafts of r17, and how to go back to an earlier release. Every measurement it cites lies under [`bench/results/`](../bench/results); [bench/README.md](../bench/README.md) describes the screens.
 
 ## Run-time switches
 
@@ -105,6 +105,19 @@ Release r17 runs vLLM main at `168833ef85` (the wheel over the nightly image of 
 Installed and off in the served configuration: `FLAN_QSA_CAKE=1` (FlashInfer's Cake kernels for NVFP4 QSA instead of main's Triton path), `FLAN_QSA_BOUNDED_TOPK=1` or `all` (vLLM #72427's bounded top-k for the QSA indexer, from the library the build compiles; `FLAN_QSA_BOUNDED_TOPK_LIB` names another), `FLAN_DFLASH_HOTVOCAB=<map>` (DFlash2 candidates from a hot-token map), `FLAN_GDN_PREFILL_CP_MIN=<tokens>` (the prefill length at which Gated DeltaNet takes FlashInfer's chunk-parallel route; unset is main's 8,192), `FLAN_P10_AUDIT=1` (logs the Humming MoE configuration of each layer at load), `FLAN_SPARSE_Q_SHADOW=1` (reruns the dense verifier on each sparse step and counts mismatches) and `FLAN_SPARSE_Q_LOG_EVERY` (counter lines every N steps, default 1,000). `FLAN_PCIE_AR_TUNE` stays unset: FlashInfer 0.7.6.post1 rejects the r10 table's metadata, so vLLM tunes the all-reduce at boot. `FLAN_HC_UP_SMALLM` and `FLAN_HC_SM120_PLANS` are gone: main has #71783 and #72560. With sparse drafts on, the model refuses `FLAN_DFLASH_QROWS_CHECK` at load.
 
 To serve r16, build `--target r16` and serve it by image ID: the launcher's r17 block applies only to labels r17 and later. To run r17's argmax drafts on the r17 image, remove the three speculative-config fields from the r17 block of `scripts/serve.sh`.
+
+## ThinkingCap checkpoint, 512K window and NVMe KV offload since r18
+
+Release r18 keeps the r17 image (`docker/Dockerfile` target `r17`) and changes the default checkpoint plus three launcher settings in [`scripts/serve.sh`](../scripts/serve.sh):
+
+| Setting | r18 | r17 | Measured |
+| --- | --- | --- | --- |
+| `MODEL_DIR` | [`AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24`](https://huggingface.co/AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`c14e7cf9`, default of `scripts/fetch.sh`): BottleCap AI's ThinkingCap fine-tune quantized with the r15 mixed recipe (FP8 on layers 15–24, Four-Over-Six NVFP4 on the other 30) | `R15_MODEL_DIR`: base Qwen4 mixed quant (`scripts/fetch.sh r15`) | qualify [`qwen4-r18`](../bench/results/20261211T175230Z-qwen4-r18) (KL `0.0200` frozen / `0.0416` sampled vs ThinkingCap BF16) |
+| `--max-model-len` | `524288` (512K window, inside the checkpoint's 1M limit; GPU KV pool `3,187,275` tokens, `6.08×` window) | `262144` | prefill ramp `4K→515K` in [`qualify.txt`](../bench/results/20261211T175230Z-qwen4-r18/qualify.txt) |
+| `--kv-transfer-config` | `OffloadingConnector` with `TieringOffloadingSpec`: `2 GiB` (`2147483648` bytes) pinned host staging tier + filesystem tier mounted at `/kv-tier` (`KV_TIER_DIR`), `recompute` on load failure | unset (GPU KV only) | gate [`gate-r18.txt`](../bench/results/20261211T175230Z-qwen4-r18/gate-r18.txt) (`6.6 GiB` host RAM free) |
+| `--limit-mm-per-prompt` | `'{"image":256}'` | `'{"image":64}'` | zero extra KV pool cost |
+
+To serve r17 on the base Qwen4 checkpoint, run `scripts/fetch.sh r15` and set `MODEL_DIR=$R15_MODEL_DIR` in `scripts/host.env` (and revert `--max-model-len 262144`, `--limit-mm-per-prompt '{"image":64}'`, and remove `--kv-transfer-config` to match r17's exact flags).
 
 ## Rollback images
 

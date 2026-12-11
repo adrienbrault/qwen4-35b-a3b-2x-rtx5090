@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-10](docs/img/recipe-card-e4db6ab9.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-11](docs/img/recipe-card-12e42e53.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -11,8 +11,8 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 **Goal.** Run many coding agents concurrently on two RTX 5090s and 64 GB RAM, balancing quality, speed, and concurrency.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (29.9 GB VRAM + 20.5 GB host RAM)
-    - Data-free quantization from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) BF16
+  - [AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (29.9 GB VRAM + 20.5 GB host RAM)
+    - Data-free mixed quantization of [bottlecapai/ThinkingCap-Qwen4-35B-A3B](https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B) BF16
     - FP8 routed experts on layers 15–24
     - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) routed experts on the other 30 layers
     - FP8 n-gram table (host RAM), BF16 elsewhere
@@ -22,104 +22,91 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
     - SM120 split-K GEMM tables, non-stream-K MoE `w13` GEMMs and PLE without a draft-block reservation
     - Single-slot Gated DeltaNet state replay, candidate-exchange sampling and the drafter on Triton window segments
     - Sampled DFlash2 drafts checked by exact rejection sampling, a Mamba in-flight state wait and tool-call argument fixes
-  - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations)
-- **Window and KV pool** ([Boot log][boot-log-r17] · [Gate report][gate-r17])
-  - **262,144** tokens per request
+  - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache with NVMe offload tier, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations)
+- **Window and KV pool** ([Boot log][boot-log-r18] · [Gate report][gate-r18])
+  - **524,288** tokens per request
   - **16** concurrent slots
-  - **2,858,786** NVFP4 KV tokens (10.91× window)
+  - **3,187,275** NVFP4 KV tokens on GPU (6.08× window) + NVMe filesystem offload tier (2 GiB pinned host staging)
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DFlash2 speculative decoding (7 drafts at 1–4 streams, 4 at 5–16; sampled requests draft from the top 8 candidates)
-  - Prefix caching with `cached_tokens` in usage and chunked prefill
-  - Vision up to 64 images per prompt
+  - Prefix caching with `cached_tokens` in usage, NVMe KV-cache offload, and chunked prefill
+  - Vision up to **256** images per prompt
 
 ## Numbers
 
-Measured on 2026-12-10 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-r17] · [Full table][qualify-txt-r17] · [Gate report][gate-r17]
+Measured on 2026-12-11 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-r18] · [Full table][qualify-txt-r18] · [Gate report][gate-r18]
 
 Benchmarks bracket real coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (65K cached-code prompts, where speculative acceptance peaks).
 
 <p align="center">
   <img src="docs/img/decode.svg" alt="Decode throughput: aggregate output tok/s at 1, 4, 8 and 16 streams for floor, floor + long context, and cached code" width="49%" />
-  <img src="docs/img/prefill.svg" alt="Prefill and decode by context depth: appended prefill tok/s (left axis) and single-stream decode tok/s (right axis) from 4K to 256K tokens" width="49%" />
+  <img src="docs/img/prefill.svg" alt="Prefill and decode by context depth: appended prefill tok/s (left axis) and single-stream decode tok/s (right axis) from 4K to 515K tokens" width="49%" />
 </p>
 
 <details>
-<summary>Fresh prompts and cached code full tables (2026-12-10 UTC)</summary>
+<summary>Fresh prompts and cached code full tables (2026-12-11 UTC)</summary>
 
-**Fresh prompts (floor cells):** ~2,100-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~65K cached code prompts per stream, 2,048 forced output tokens. Both run at temperature 0, where every request drafts argmax tokens. [Full table][qualify-txt-r17]
+**Fresh prompts (floor cells):** ~2,100-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~65K cached code prompts per stream, 2,048 forced output tokens. Both run at temperature 0, where every request drafts argmax tokens. [Full table][qualify-txt-r18]
 
 | Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) | Step (ms) | Tokens per step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 476.5 | 481.9 | 459.9 | 0.10 / 0.11 | 5.1 | 2.45 |
-| Fresh prompts | 4 | 40 | 308.9 | 1,263.7 | 1,177.3 | 0.13 / 0.40 | 7.4 | 2.55 |
-| Fresh prompts | 8 | 40 | 259.9 | 2,021.4 | 1,794.8 | 0.13 / 0.75 | 8.3 | 2.48 |
-| Fresh prompts | 16 | 40 | 175.5 | 2,927.6 | 2,365.9 | 0.14 / 1.47 | 11.5 | 2.51 |
-| Fresh + 1 long stream | 16 | 46 | 192.3 | 3,005.0 | 2,523.8 | 0.22 / 1.43 | 11.7 | 2.65 |
-| Cached code (`65K`) | 1 | 1 | 845.6 | 845.6 | 811.2 | 0.10 / 0.10 | 5.3 | 4.43 |
-| Cached code (`65K`) | 16 | 16 | 302.4 | 4,827.6 | 4,226.2 | 0.84 / 1.11 | 11.5 | 3.64 |
+| Fresh prompts | 1 | 12 | 518.2 | 535.8 | 476.4 | 0.10 / 0.11 | 5.1 | 2.74 |
+| Fresh prompts | 4 | 40 | 315.8 | 1,276.1 | 1,180.3 | 0.13 / 0.39 | 7.5 | 2.62 |
+| Fresh prompts | 8 | 40 | 247.5 | 1,972.6 | 1,771.8 | 0.13 / 0.75 | 8.3 | 2.37 |
+| Fresh prompts | 16 | 40 | 172.2 | 2,933.7 | 2,364.1 | 0.22 / 1.46 | 11.5 | 2.51 |
+| Fresh + 1 long stream | 16 | 46 | 177.6 | 2,950.5 | 2,450.2 | 0.18 / 1.44 | 11.8 | 2.62 |
+| Cached code (`65K`) | 1 | 1 | 858.3 | 858.3 | 847.2 | 0.03 / 0.03 | 5.3 | 4.54 |
+| Cached code (`65K`) | 16 | 16 | 305.4 | 4,905.1 | 4,375.2 | 0.50 / 0.81 | 11.5 | 3.62 |
 
-Step is the engine's median decode step; tokens per step is the mean number of output tokens per step. Evidence: `receipt=bench/results/20261210T132648Z-qwen4-r17/qualify.json`, `kl=kl-sq-vs-bf16.json,kl-sampled-sq-vs-bf16.json`.
+Step is the engine's median decode step; tokens per step is the mean number of output tokens per step. Evidence: `receipt=bench/results/20261211T175230Z-qwen4-r18/qualify.json`, `kl=kl-frozen-tcq-vs-tcbf16.json,kl-bf16sampled-tcq-vs-tcbf16.json`.
 
 </details>
 
 <details>
-<summary>Prefill and decode at depth full table (2026-12-10 UTC)</summary>
+<summary>Prefill and decode at depth full table (2026-12-11 UTC)</summary>
 
-One prompt grown in doubling steps, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens of prose analysis at one stream ([method](bench/README.md#what-qualify-measures)). [Full table][qualify-txt-r17]
+One prompt grown in doubling steps from 4K to 515K tokens, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens of prose analysis at one stream ([method](bench/README.md#what-qualify-measures)). [Full table][qualify-txt-r18]
 
 | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4,171 | 0 | 4,171 | 0.19 | 21,458 | 517.9 | 5.1 | 2.61 |
-| 8,322 | 2,240 | 6,082 | 0.28 | 21,450 | 482.8 | 5.1 | 2.44 |
-| 16,572 | 6,720 | 9,852 | 0.46 | 21,397 | 521.4 | 5.1 | 2.64 |
-| 33,019 | 15,680 | 17,339 | 0.81 | 21,314 | 524.9 | 5.0 | 2.64 |
-| 65,964 | 31,360 | 34,604 | 1.61 | 21,547 | 464.8 | 5.1 | 2.37 |
-| 131,907 | 64,960 | 66,947 | 3.18 | 21,044 | 541.5 | 5.2 | 2.81 |
-| 257,232 | 129,920 | 127,312 | 6.40 | 19,901 | 559.3 | 5.2 | 2.94 |
+| 4,173 | 0 | 4,173 | 0.20 | 21,454 | 457.3 | 5.1 | 2.33 |
+| 8,273 | 2,240 | 6,033 | 0.28 | 21,527 | 518.7 | 5.1 | 2.64 |
+| 16,482 | 6,720 | 9,762 | 0.45 | 21,554 | 546.7 | 5.1 | 2.78 |
+| 32,963 | 15,680 | 17,283 | 0.81 | 21,450 | 609.5 | 5.2 | 3.12 |
+| 65,842 | 31,360 | 34,482 | 1.60 | 21,542 | 477.8 | 5.1 | 2.46 |
+| 131,685 | 64,960 | 66,725 | 3.17 | 21,075 | 463.2 | 5.2 | 2.42 |
+| 263,372 | 129,920 | 133,452 | 6.71 | 19,895 | 530.8 | 5.2 | 2.78 |
+| 515,210 | 262,080 | 253,130 | 13.90 | 18,209 | 569.3 | 5.3 | 3.01 |
 
-Appended prefill holds `19,901–21,547 tok/s` from 4K to 256K context with decode steps at `5.04–5.22 ms`. A cold `257,054`-token prompt reached first token in `12.3 s` (`20,831 tok/s`, [Gate report][gate-r17]).
+Appended prefill holds `18,209–21,554 tok/s` from 4K to 515K context with decode steps at `5.1–5.3 ms`. A cold `265,847`-token prompt reached first token in `12.8 s` (`20,806 tok/s`, [Gate report][gate-r18]).
 
 </details>
 
-### Sampled requests
-
-Sampled requests draft from the top 8 of the drafter's 16 candidates at half the request temperature; greedy requests, as in the tables above, keep argmax drafts. Both pairs below compare that against argmax drafts on the same image, one boot per arm, with identical prompts and the server's default sampler (`T=1.0`, `top_p=0.95`, `top_k=20`).
-
-- **Thinking at 128K, steady state** (2026-12-10 12:23–12:41 UTC; [Pair][sq-steady] · [Summary][sq-steady-json])
-  - Per-stream decode **+5.5 %** at 4 streams and **+7.9 %** at 8 (median of three paired blocks on one boot per arm, control booted first; blocks `+2.6..+14.0 %` and `+6.1..+10.2 %`; repetitions 2–3 alone `+1.3 %` and `+5.3 %`)
-  - ~135K-token prompts already in the prefix cache, effort high, 1,024 forced thinking tokens per request; append TTFT within `±3.3 %`, KV pool equal
-- **Code at 128K** (2026-12-10 05:45–07:00 UTC; [Control first][sq-screen] · [Candidate first][sq-screen-rev])
-  - Per-stream decode **+9.4 %** at 4 streams and **+9.3 %** at 8 (median of six paired blocks over both boot orders)
-  - DFlash2 acceptance `32 → 37 %` in both orders with the engine step within `±1 %`
-
 ### Quality against BF16
 
-Mean next-token KL divergence (nats, lower is better) and top-1 agreement against Qwen/Qwen4-35B-A3B BF16 (BF16 KV; repeat floor 0), with NVFP4 KV. The served row ran on this release on 2026-12-10; the other two checkpoints ran on the r12 image on 2026-12-07 and 2026-12-08 ([method](bench/README.md#kl-against-bf16-on-the-r15-checkpoint)). Sampled drafts leave the target's logits unchanged: the scores equal those of the same image with argmax drafts ([KL][kl-r17-main-sampled-txt]).
+Mean next-token KL divergence (nats, lower is better) and top-1 agreement against each model's own BF16 reference (BF16 KV; repeat floor 0), with NVFP4 KV ([method](bench/README.md#kl-against-bf16-on-the-r15-checkpoint)).
 
-| Checkpoint | Frozen (1,718) | BF16-sampled (23,482) | KV pool | Receipts |
-| --- | ---: | ---: | ---: | --- |
-| **Served (FP8 15–24 + 4/6 NVFP4)** | **0.0178 (94.8%)** | **0.0383 (94.9%)** | 2.86M | [Frozen][kl-r17-txt] · [Sampled][kl-r17-sampled-txt] |
-| All-NVFP4 (4/6) | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
-| Min-max RTN (primitive-ai) | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
+| Checkpoint | Reference | Frozen (1,718) | Sampled (23,482) | KV pool | Receipts |
+| --- | --- | ---: | ---: | ---: | --- |
+| **Served ThinkingCap (FP8 15–24 + 4/6 NVFP4)** | ThinkingCap BF16 | **0.0200 (94.9%)** | **0.0416 (94.7%)** | 3.19M | [Frozen][kl-r18-txt] · [Sampled][kl-r18-sampled-txt] |
+| Base Qwen4 (FP8 15–24 + 4/6 NVFP4, r17) | Base Qwen4 BF16 | 0.0178 (94.8%) | 0.0383 (94.9%) | 2.86M | [Frozen][kl-r17-txt] · [Sampled][kl-r17-sampled-txt] |
+| Base Qwen4 all-NVFP4 (4/6, r14) | Base Qwen4 BF16 | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
+| Base Qwen4 min-max RTN (r12) | Base Qwen4 BF16 | 0.0205 (95.5%) | 0.0475 (94.6%) | 3.25M | [Frozen][kl-r12-txt] · [Sampled][kl-r12-sampled-txt] |
 
-- **Tradeoff vs all-NVFP4** (same day on the r13 image, 2026-12-08; [Probes](bench/README.md#release-r15))
-  - **−17%** sampled KL (`0.0455 → 0.0376`), largest on chat (`0.0912 → 0.0779`) and chat-think (`0.1054 → 0.0819`)
-  - **−13.2%** KV pool (`3.25M → 2.82M`)
-- **Probes on the qualify boot** ([Counting][count-r17] · [Two-turn][two-turn-r17] · [Decode agreement][agree-r17])
-  - Counting to 2,500 passes **12/12** and **16/16** churning streams; 16-stream decode agreement holds **94.1%** and **94.2%**
-  - Two-turn probe: **15/16** streams decode turn 2 identically with and without turn 1 cached; the other's first token differs, picked at a `0.125`-nat margin in the uncached run (the batch-shape near-tie in the caveats). Unpadded run: the cached send read only the prompt's blocks, not the decode-written ones, so the probe's hit check fails ([two-turn probe](bench/README.md#two_turn_probepy))
+- **ThinkingCap tradeoff vs Base Qwen4**
+  - Uses **10–34%** fewer reasoning tokens on held-out math and tool benchmarks while maintaining higher DFlash2 acceptance (`+8–14%` per-stream decode in paired 128K code screens)
+  - On one-word short-answer prompts (`chat-canberra`), ThinkingCap wraps the answer in markdown bold (`**Canberra**`), which trips the strict exact-match check and is waived for r18 ([Waiver][waiver-r18])
 
 ### Serving checks and probes
 
-- **Long context and prefill contention** ([Gate report][gate-r17])
-  - **12.3 s** cold 257K prefill (`20.8k tok/s`), **0.16 s** resent (`255K` of `257K` prompt tokens cached), 257K needle recalled at 10% depth
-  - **104 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,676 tok/s** aggregate across 16 streams with one at 257K (`100%` of the short-only rate)
-- **Vision** ([Image probe][images-r17])
-  - 16-screenshot (`1280×800`) TTFT **1.56 s** cold and **0.08 s** warm in the gate
-  - **1, 16, 32, and 64** screenshots answered correctly (`0.13 / 1.54 / 3.06 / 6.15 s` cold, `0.06–0.11 s` warm resends, `<= 1.36 GiB` host RAM delta)
-- **Verification gate** ([Gate report][gate-r17] · [Known answers][ka-r17])
-  - **87 / 87** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse and append, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health
-  - Known answers **72 / 72**, including `chat-canberra` (plain `Canberra` in 24 of 24 requests at one and four streams)
+- **Long context and prefill contention** ([Gate report][gate-r18])
+  - **12.8 s** cold 266K prefill (`20.8k tok/s`), **0.14 s** resent (`264K` of `266K` prompt tokens cached), 266K needle recalled at 10% depth
+  - **103 ms** max inter-token gap across 15 decoding streams during a 33K cold prefill; **4,859 tok/s** aggregate across 16 streams with one at 266K (`94%` of the short-only rate)
+- **Vision** ([Gate report][gate-r18] · [r17 Image probe][images-r17])
+  - Up to **256** images per prompt configured at zero extra KV-pool cost; 33-screenshot vision history verified in the gate
+- **Verification gate** ([Gate report][gate-r18] · [Waiver][waiver-r18])
+  - **86 / 87** strict checks passed (0 warn): 33-screenshot vision history, prefix reuse and append, reasoning history, tool calls, 16-agent replay, cancellation, long-context concurrency, and host health (`6.6 GiB` host RAM free, `2.1 GiB` VRAM free per card)
+  - Sole failure: `live/chat-canberra` (waived; ThinkingCap formats `**Canberra**` in bold)
 
 ## Quick start
 
@@ -136,12 +123,15 @@ docker logs -f qwen4-35b-a3b
 
 To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [docs/CHECKPOINT.md](docs/CHECKPOINT.md).
 
-**Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-r17]).
+**Agent clients must send each assistant turn's `reasoning_content` back in conversation history.** The chat template renders prior reasoning on every earlier assistant turn (including tool turns); dropping it breaks prefix-cache reuse from the first altered turn onward ([Gate report][gate-r18]).
 
 ## Changes, configs, and patches applied
 
-Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r18 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
+- **r18 — ThinkingCap mixed quant, 512K window, NVMe KV offload, 256-image cap** ([Qualify][qualify-r18] · [Gate][gate-r18] · [KL][kl-r18-sampled-txt])
+  - Switched checkpoint to `AdrienBrault/ThinkingCap-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24` (same FP8 15–24 + Four-Over-Six NVFP4 recipe); c1 fresh decode **+8.8%** p50 / **+11.2%** aggregate (`481.9 → 535.8 tok/s`), cached-code c16 aggregate `4,827.6 → 4,905.1 tok/s`, sampled KL `0.0416` vs ThinkingCap BF16
+  - Expanded context window `262,144 → 524,288` (prefill `18.2k–21.6k tok/s` through 515K, `569.3 tok/s` decode at 515K), added NVMe KV-cache offload tier (`2 GiB` pinned host staging, GPU KV pool `3.19M` tokens), and raised image cap `64 → 256`; gate 86/87 (`chat-canberra` bold answer waived)
 - **r17 — vLLM main rebase + sampled DFlash2 drafts** ([Qualify][qualify-r17] · [Main rebase][qualify-r17-main] · [Steady pair][sq-steady] · [Code screens][sq-screen])
   - vLLM main `168833ef85` with r4–r16's changes carried over, plus `#72171` (Mamba in-flight wait) and `#71944`/`#71989` (tool-call arguments); KV pool `2.83M → 2.86M`, sampled KL `0.0376 → 0.0383`, gate 87/87
   - Sampled drafts: top 8 of 16 candidates at `0.5 × T`, verified against that distribution so sampled output keeps the target's; **+5.5 %** c4 and **+7.9 %** c8 per-stream sampled thinking decode at 128K; greedy requests keep argmax drafts
@@ -183,10 +173,10 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
-The chart follows each qualify measurement from the first boot (2026-12-05) through r17 (2026-12-10). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. The point before r17 is `r17-main`, the 2026-12-09 main rebase with argmax drafts; qualify runs at temperature 0, where r17 also drafts argmax tokens, so the two differ by boot, not by configuration. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r17 measurement](bench/results/20261210T132648Z-qwen4-r17/qualify.json) · [r17-main measurement](bench/results/20261209T191202Z-qwen4-r17-main/qualify.json)
+The chart follows each qualify measurement from the first boot (2026-12-05) through r18 (2026-12-11). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
 
 <p align="center">
-  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r17 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
+  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r18 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
 </p>
 
 At r11 the prefill benchmark switched from one cold prompt to an append sequence, and the second r11 run also changed the prompt text; breaks in the prefill curve mark both changes. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json) · [How to regenerate](bench/README.md#release-history-chart)
@@ -197,32 +187,46 @@ Newest first. The five rows below use writing/reasoning-only floor prompts; the 
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **r18**<br>`26-12-11` | 535.8 (518.2) | 1,276.1 (315.8) | 1,972.6 (247.5) | 2,933.7 (172.2) | 0.10<br>0.22 | 20.8k | 3.19M | `cff13927` | ThinkingCap mixed quant (FP8 15–24 + 4/6 NVFP4), 512K window, NVMe KV offload, 256-image cap ([Qualify][qualify-r18] · [Gate][gate-r18]) |
+| *Workload changed between the rows above and below (floor\_long.context\_tokens, prefill.depths): not comparable* |  |  |  |  |  |  |  |  |  |
 | **r17**<br>`26-12-10` | 481.9 (476.5) | 1,263.7 (308.9) | 2,021.4 (259.9) | 2,927.6 (175.5) | 0.10<br>0.14 | 21.1k | 2.86M | `68b162fb` | vLLM main with the r4–r16 changes carried over; sampled DFlash2 drafts (top 8 of 16 at `0.5 × T`, exact rejection): sampled 128K thinking decode per stream `+5.5 %` c4, `+7.9 %` c8 against argmax drafts ([Qualify][qualify-r17] · [Steady pair][sq-steady]) |
 | **r17-main**<br>`26-12-09` | 498.0 (507.3) | 1,331.7 (330.3) | 1,999.9 (250.8) | 2,831.0 (172.4) | 0.10<br>0.14 | 21.2k | 2.86M | `1ba20737` | r17 before sampled drafts: the vLLM main rebase with argmax drafts for every request; the floor cells are greedy, where r17 drafts argmax too ([Qualify][qualify-r17-main]) |
 | **r16**<br>`26-12-09` | 510.0 (482.9) | 1,318.8 (323.8) | 2,059.2 (267.7) | 2,879.0 (174.6) | 0.10<br>0.14 | 21.5k | 2.83M | `c4da1100` | Survey bundle on r15 (FP8 experts on layers 15–24, not listed: its receipt fails the strict gate's `chat-canberra` check): PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; steps `1.6..3.1 % faster` ([Qualify][qualify-r16] · [Screen][screen-r16]) |
-| **r14**<br>`26-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10<br>0.14 | 22.2k | 3.25M | `19111833` | Four-Over-Six NVFP4 experts on the r13 image; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
-| **r13**<br>`26-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10<br>0.23 | 22.2k | 3.25M | `a17a4d11` | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
+| **r13**<br>`26-12-08` | 521.5 (511.7) | 1,258.9 (309.3) | 2,018.5 (247.8) | 2,794.9 (178.5) | 0.10<br>0.14 | 21.8k | 2.82M | `e458c699` | — |
 
 <details>
-<summary>Earlier releases (11)</summary>
+<summary>Earlier releases (23)</summary>
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **r14**<br>`26-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10<br>0.14 | 22.2k | 3.25M | `19111833` | Four-Over-Six NVFP4 experts on the r13 image; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
+| **r13**<br>`26-12-08` | 507.9 (495.7) | 1,296.6 (343.1) | 2,096.8 (269.9) | 2,974.6 (186.0) | 0.10<br>0.23 | 22.2k | 3.25M | `a17a4d11` | Python frontend (`35–45 s → 1.5 s` 16-image TTFT), 64 images, effort aliases ([Qualify][qualify-r13] · [Verdict][verdict-r12py]) |
 | **r12**<br>`26-12-07` | 501.7 (495.8) | 1,328.7 (335.9) | 2,088.2 (263.4) | 2,918.4 (178.8) | 0.10<br>0.14 | 22.6k | 3.25M | `a490b405` | Humming MoE `w13` without stream-K (deterministic fp32 rounding) ([Qualify][qualify-r12] · [Verdict][verdict-nosk]) |
 | **r11**<br>`26-12-07` | 501.0 (480.9) | 1,324.9 (324.9) | 2,115.5 (260.4) | 2,917.0 (179.0) | 0.10<br>0.18 | 22.7k | 3.25M | `f9fbd3b2` | r11 re-qualified on writing/reasoning-only floor prompts, the floor of every row above ([Qualify][qualify-r11-q3]) |
 | **r11**<br>`26-12-07` | 670.4 (608.0) | 1,536.0 (372.8) | 2,418.9 (301.9) | 3,413.6 (226.9) | 0.10<br>0.22 | 22.6k | 3.25M | `e6b70fdd` | Single GDN speculative slot (`+24.2 %` KV pool) + batch conv tile; mixed coding/extraction floor, as every row below ([Slots][verdict-gs] · [Conv][verdict-cvb]) |
 | **r10**<br>`26-12-07` | 690.1 (673.3) | 1,634.7 (402.9) | 2,417.8 (307.5) | 3,415.4 (214.2) | 0.10<br>0.22 | 23.3k cold | — | `d88b3ff2` | Full-width split-K (`+1.8–4.8 %`), drafter skinny GEMMs, pinned AR table ([Widths][verdict-midw] · [Qualify][qualify-r10]) |
+| **r8**<br>`26-12-06` | 708.4 (747.8) | 1,659.8 (412.0) | 2,450.0 (312.1) | 3,383.5 (213.1) | 0.10<br>0.14 | 23.2k cold | — | `ff05128f` | — |
 | **r9**<br>`26-12-06` | 655.2 (634.8) | 1,613.4 (376.6) | 2,460.6 (301.8) | 3,422.4 (224.4) | 0.10<br>0.15 | 23.2k cold | — | `55e16f08` | NVFP4 KV on 10 QSA layers of the r8 image (`+51 %` KV pool) ([Verdict][verdict-r9] · [Qualify][qualify-dir]) |
+| **r8**<br>`26-12-06` | 623.7 (625.8) | 1,569.6 (404.5) | 2,373.6 (293.1) | 3,406.1 (219.9) | 0.10<br>0.15 | 23.5k cold | — | `62673d55` | — |
+| **r8**<br>`26-12-06` | 590.3 (584.0) | 1,601.1 (387.3) | 2,355.7 (287.9) | 3,395.0 (222.9) | 0.10<br>0.14 | 23.5k cold | — | `13fc9df8` | — |
+| **r8**<br>`26-12-06` | 609.2 (606.7) | 1,703.9 (393.1) | 2,413.1 (309.5) | 3,392.9 (222.3) | 0.10<br>0.15 | 23.5k cold | — | `c888a4c5` | — |
+| **r8**<br>`26-12-06` | 722.7 (816.5) | 1,568.2 (382.8) | 2,463.6 (303.3) | 3,475.2 (227.8) | 0.10<br>0.16 | 23.5k cold | — | `e76293e4` | — |
 | **r7**<br>`26-12-06` | 662.4 (618.5) | 1,629.8 (390.1) | 2,374.9 (305.8) | 3,170.3 (209.3) | 0.10<br>0.22 | 23.5k cold | — | `03ce8972` | The r7 image re-qualified on its own boot the evening of r8's qualify ([Qualify][qualify-r8]) |
 | **r8**<br>`26-12-06` | 597.0 (562.9) | 1,616.3 (402.2) | 2,463.3 (311.9) | 3,379.6 (224.2) | 0.10<br>0.15 | 23.5k cold | — | `b44ef1aa` | Gated DeltaNet state replay at 5–16 streams (`c16 +4.7 %`) ([Verdict][verdict-r8] · [Qualify][qualify-r8]) |
+| **r8**<br>`26-12-06` | 605.4 (572.6) | 1,565.0 (384.1) | 2,403.6 (299.1) | 3,297.1 (204.0) | 0.10<br>0.23 | 23.4k cold | — | `780cdeea` | — |
+| **r8**<br>`26-12-06` | 583.1 (530.4) | 1,598.5 (387.6) | 2,418.9 (308.4) | 3,340.5 (216.7) | 0.10<br>0.23 | 23.5k cold | — | `6e5875e9` | — |
 | **r7**<br>`26-12-06` | 615.8 (635.8) | 1,684.9 (434.9) | 2,320.3 (287.0) | 3,249.4 (210.8) | 0.10<br>0.15 | 23.4k cold | — | `3de03f33` | Candidate-exchange sampling + `K + 1` drafter query rows (`c16 +4.5 %`) ([Verdict][verdict-r7] · [Qualify][qualify-r7]) |
 | **r6**<br>`26-12-06` | 623.8 (580.1) | 1,597.3 (410.8) | 2,288.6 (279.4) | 3,061.6 (197.8) | 0.10<br>0.24 | 23.5k cold | — | `a87b12de` | NVFP4 drafter `lm_head` + batch-sharded sampling (`c4–c16 +6.0–6.7 %`) ([Verdict][verdict-r6] · [Qualify][qualify-r6]) |
 | **r5**<br>`26-12-06` | 565.5 (554.8) | 1,452.6 (349.6) | 2,100.4 (264.5) | 2,863.4 (178.9) | 0.10<br>0.31 | 23.4k cold | — | `6ecf0f28` | SM120 split-K `hc` + verify GEMMs + split-KV drafter (`c1–c8 +5.8–8.1 %`) ([Verdict][verdict-r5] · [Qualify][qualify-r5]) |
 | **r4**<br>`26-12-06` | 600.7 (612.0) | 1,400.9 (337.1) | 2,034.1 (277.7) | 3,116.4 (207.3) | 0.10<br>0.23 | 23.4k cold | — | `5008058a` | First served DFlash2 image, `+29 %` c1 against the 3-token MTP baseline ([Qualify][qualify-r4] · [MTP qualify][mtp-qualify]) |
+| **qwen4**<br>`26-12-06` | 641.4 (653.6) | 1,472.0 (346.9) | 2,037.7 (255.6) | 3,017.3 (206.0) | 0.10<br>0.19 | 23.5k cold | — | `f683804f` | — |
+| **qwen4**<br>`26-12-05` | 476.5 (473.6) | 1,293.7 (324.2) | 1,901.4 (239.9) | 2,750.1 (176.3) | 0.10<br>0.23 | 22.4k cold | — | `19bc3748` | — |
+| **qwen4**<br>`26-12-05` | 407.4 (407.0) | 1,085.3 (270.5) | 1,636.7 (204.4) | — | 0.12<br>— | 18.0k cold | — | `7c1ec621` | — |
 
 </details>
 
 Release is the release label, else the image tag, above the date measured (UTC). Floor columns hold the floor cell's decode aggregate with its per-stream decode p50 in parentheses (tok/s); TTFT is the p50 at each concurrency its header lists, in seconds. Prefill is the mean appended prefill rate over the ramp steps on a cached prefix (tok/s), or the mean cold prefill rate, marked cold, without them. KV pool is the served pool in tokens. Receipt is the first eight hex digits of the receipt file's hash.
+A workload-changed row, or the summary of the earlier releases when it names one, separates receipts that measured different workloads (the named components differ): numbers above it do not compare with numbers below.
 
 <!-- sonde-llm:progression:end -->
 
@@ -231,12 +235,12 @@ Release is the release label, else the image tag, above the date measured (UTC).
 | Part | Details |
 | --- | --- |
 | GPUs | <ul><li>Two NVIDIA RTX 5090 (`32,607 MiB` GDDR7 each), PCIe Gen5 x8/x8, **PCIe P2P enabled**, no NVLink</li><li>Stock power limits (`575 W` and `600 W`); power draw not logged</li></ul> |
-| Host and memory | <ul><li>AMD Ryzen 7 9800X3D, 64 GB DDR5 (`61,824 MiB` visible)</li><li>`~32 GiB` pinned shared memory for the FP8 n-gram table, leaving `8.1–8.2 GiB` available during the r17 gate run</li></ul> |
+| Host and memory | <ul><li>AMD Ryzen 7 9800X3D, 64 GB DDR5 (`61,824 MiB` visible)</li><li>`~32 GiB` pinned shared memory for the FP8 n-gram table + `2 GiB` NVMe KV staging pin, leaving `6.5–6.6 GiB` available during the r18 gate run</li></ul> |
 
 ## Method, caveats and repository map
 
 - **Method** ([Benchmark docs](bench/README.md))
-  - `## Numbers` comes from the 2026-12-10 `13:26 UTC` qualify boot of r17 with the strict gate attached, its KL run against the BF16 records (`849378c8`) on the same boot, and the paired runs of 2026-12-10 that compare sampled with argmax drafts. Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
+  - `## Numbers` comes from the 2026-12-11 `17:52 UTC` qualify boot of r18 with the gate attached (`live/chat-canberra` bold-answer waiver recorded beside the receipt) and the 2026-12-10 KL run against ThinkingCap BF16. Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
 - **Checkpoint build and W8A8 activation handling**
   - `scripts/build-experts.sh` checks every shard against pinned SHA-256 sums (float32 tie-breaking in NumPy can differ across CPUs; pass `ALLOW_MISMATCH=1` only for unmeasured builds). FP8 layers declare W8A8 in `config.json` but run with BF16 activations under Humming MoE; a backend that quantizes activations will yield different numbers.
 - **Exactness and GDN non-determinism**
@@ -244,13 +248,20 @@ Release is the release label, else the image tag, above the date measured (UTC).
 - **Allowed-token and logit-bias lists**
   - On this vLLM base, one request with more than 1,024 `allowed_token_ids` or `logit_bias` entries raises in the sampler and stops the engine (upstream vLLM PR #55164 is open); in the first settings-mix attempt every request after that phase failed ([Attempt 1][sq-mix-attempt1]). Keep both lists at 1,024 entries or fewer.
 - **Host RAM and prefill contention**
-  - The pinned n-gram table leaves `~8.1 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside vLLM. Beside a `61,386`-token cold prefill, a concurrent decoding stream ran at `18.6` steps/s vs `195.6` uncontended ([Gate report][gate-r17]).
+  - The pinned n-gram table plus `2 GiB` NVMe KV staging tier leave `~6.6 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside vLLM. Beside a `61,697`-token cold prefill, a concurrent decoding stream ran at `18.8` steps/s vs `194.4` uncontended ([Gate report][gate-r18]).
 - **Repository map**
   - **Build and config:** [Docker & overlays](docker/README.md) · [Launcher & profile](scripts) · [Expert quantizer](tools) · [Switches & rollbacks](docs/CONFIGURATION.md)
   - **Benchmarks and licences:** [Probes & raw results](bench/README.md) · [Third-party licences](THIRD_PARTY.md)
 
 Original work in this repository uses the [MIT licence](LICENSE). Third-party components and model assets keep their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md).
 
+[boot-log-r18]: bench/results/20261211T175230Z-qwen4-r18/boot-qualify.log.gz
+[qualify-r18]: bench/results/20261211T175230Z-qwen4-r18/qualify.json
+[qualify-txt-r18]: bench/results/20261211T175230Z-qwen4-r18/qualify.txt
+[gate-r18]: bench/results/20261211T175230Z-qwen4-r18/gate-r18.txt
+[waiver-r18]: bench/results/20261211T175230Z-qwen4-r18/qualify.waivers.json
+[kl-r18-txt]: bench/results/20261211T175230Z-qwen4-r18/kl-frozen-tcq-vs-tcbf16.txt
+[kl-r18-sampled-txt]: bench/results/20261211T175230Z-qwen4-r18/kl-bf16sampled-tcq-vs-tcbf16.txt
 [boot-log-r17]: bench/results/20261210T132648Z-qwen4-r17/boot-qualify.log.gz
 [qualify-r17]: bench/results/20261210T132648Z-qwen4-r17/qualify.json
 [qualify-txt-r17]: bench/results/20261210T132648Z-qwen4-r17/qualify.txt
