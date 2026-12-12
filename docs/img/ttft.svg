@@ -1,157 +1,171 @@
-<svg data-sonde-llm-build="9cba149" data-sonde-llm-receipt="sha256:68b162fb4f118764a967e81e10b37cba80f31480650d9d7218dbd1e2212c2b63" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="578" role="img" viewBox="0 0 800 578" width="800" xmlns="http://www.w3.org/2000/svg">
+<svg data-sonde-llm-build="9a92313" data-sonde-llm-receipt="sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="608" role="img" viewBox="0 0 800 608" width="800" xmlns="http://www.w3.org/2000/svg">
 <title>Time to first token: qwen4-35b-a3b-dflash2-nvfp4kv</title>
-<rect fill="#141b26" height="577" rx="10" ry="10" stroke="#40516a" stroke-opacity="0.4" width="799" x="0.5" y="0.5"/>
+<rect fill="#141b26" height="607" rx="10" ry="10" stroke="#40516a" stroke-opacity="0.4" width="799" x="0.5" y="0.5"/>
 <text fill="#f0f3f6" font-size="16" font-weight="600" x="24" y="34">Time to first token</text>
 <text fill="#b3bfcc" font-size="12.5" x="24" y="54">Median (p50) and 99th percentile (p99) per cell, seconds on a log scale</text>
-<text fill="#b3bfcc" font-size="11" x="24" y="562">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-10</text>
+<text fill="#b3bfcc" font-size="11" x="24" y="592">qwen4-35b-a3b-dflash2-nvfp4kv · qwen4-35b-a3b · qualify mode · measured 2026-12-11</text>
 <circle cx="32" cy="80" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
 <text fill="#b3bfcc" font-size="12" x="46" y="84">p50</text>
 <circle cx="96.9" cy="80" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
 <text fill="#b3bfcc" font-size="12" x="110.9" y="84">p99</text>
-<line stroke="#2b3542" stroke-width="1" x1="297" x2="297" y1="96" y2="520"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="297" y="536">0.1 s</text>
-<line stroke="#2b3542" stroke-width="1" x1="512.9" x2="512.9" y1="96" y2="520"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="512.9" y="536">1 s</text>
-<line stroke="#2b3542" stroke-width="1" x1="728.7" x2="728.7" y1="96" y2="520"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="728.7" y="536">10 s</text>
+<line stroke="#2b3542" stroke-width="1" x1="297" x2="297" y1="96" y2="550"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="297" y="566">0.01 s</text>
+<line stroke="#2b3542" stroke-width="1" x1="405" x2="405" y1="96" y2="550"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="405" y="566">0.1 s</text>
+<line stroke="#2b3542" stroke-width="1" x1="512.9" x2="512.9" y1="96" y2="550"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="512.9" y="566">1 s</text>
+<line stroke="#2b3542" stroke-width="1" x1="620.8" x2="620.8" y1="96" y2="550"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="620.8" y="566">10 s</text>
+<line stroke="#2b3542" stroke-width="1" x1="728.7" x2="728.7" y1="96" y2="550"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="728.7" y="566">100 s</text>
 <g>
-<title>Floor · 1 stream: time to first token p50 0.10 s, p99 0.11 s</title>
+<title>Floor · 1 stream: time to first token p50 0.10 s, p99 0.10 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="100"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="119">Floor · 1 stream</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="299.8" x2="302.5" y1="115" y2="115"/>
-<circle cx="299.8" cy="115" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="289.8" y="119">0.10 s</text>
-<circle cx="302.5" cy="115" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="312.5" y="119">0.11 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="406.4" x2="406.8" y1="115" y2="115"/>
+<circle cx="406.4" cy="115" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="396.4" y="119">0.10 s</text>
+<circle cx="406.8" cy="115" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="416.8" y="119">0.10 s</text>
 </g>
 <g>
-<title>Floor · 4 streams: time to first token p50 0.13 s, p99 0.40 s</title>
+<title>Floor · 4 streams: time to first token p50 0.12 s, p99 0.39 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="130"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="149">Floor · 4 streams</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="318.7" x2="426.5" y1="145" y2="145"/>
-<circle cx="318.7" cy="145" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="308.7" y="149">0.13 s</text>
-<circle cx="426.5" cy="145" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="436.5" y="149">0.40 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="415.4" x2="469" y1="145" y2="145"/>
+<circle cx="415.4" cy="145" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="405.4" y="149">0.12 s</text>
+<circle cx="469" cy="145" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="479" y="149">0.39 s</text>
 </g>
 <g>
-<title>Floor · 8 streams: time to first token p50 0.13 s, p99 0.75 s</title>
+<title>Floor · 8 streams: time to first token p50 0.13 s, p99 0.76 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="160"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="179">Floor · 8 streams</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="321.6" x2="486.3" y1="175" y2="175"/>
-<circle cx="321.6" cy="175" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="311.6" y="179">0.13 s</text>
-<circle cx="486.3" cy="175" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="496.3" y="179">0.75 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="416.9" x2="499.8" y1="175" y2="175"/>
+<circle cx="416.9" cy="175" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="406.9" y="179">0.13 s</text>
+<circle cx="499.8" cy="175" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="509.8" y="179">0.76 s</text>
 </g>
 <g>
-<title>Floor · 16 streams: time to first token p50 0.14 s, p99 1.47 s</title>
+<title>Floor · 16 streams: time to first token p50 0.14 s, p99 1.45 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="190"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="209">Floor · 16 streams</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="330.6" x2="548.9" y1="205" y2="205"/>
-<circle cx="330.6" cy="205" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="320.6" y="209">0.14 s</text>
-<circle cx="548.9" cy="205" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="558.9" y="209">1.47 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="421.4" x2="530.4" y1="205" y2="205"/>
+<circle cx="421.4" cy="205" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="411.4" y="209">0.14 s</text>
+<circle cx="530.4" cy="205" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="540.4" y="209">1.45 s</text>
 </g>
 <g>
-<title>Floor + long context · 16 streams: time to first token p50 0.22 s, p99 1.43 s · long prompt 256,443 tokens</title>
+<title>Floor + long context · 16 streams: time to first token p50 0.14 s, p99 1.41 s · long prompt 267,199 tokens</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="220"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="239">Floor + long context · 16 streams</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="371" x2="546.7" y1="235" y2="235"/>
-<circle cx="371" cy="235" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="361" y="239">0.22 s</text>
-<circle cx="546.7" cy="235" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="556.7" y="239">1.43 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="421.7" x2="528.9" y1="235" y2="235"/>
+<circle cx="421.7" cy="235" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="411.7" y="239">0.14 s</text>
+<circle cx="528.9" cy="235" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="538.9" y="239">1.41 s</text>
 </g>
 <g>
-<title>Ceiling · 1 stream: time to first token p50 0.10 s, p99 0.10 s</title>
+<title>Ceiling · 1 stream: time to first token p50 0.09 s, p99 0.09 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="250"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="269">Ceiling · 1 stream</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="300.7" x2="300.7" y1="265" y2="265"/>
-<circle cx="300.7" cy="265" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="290.7" y="269">0.10 s</text>
-<circle cx="300.7" cy="265" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="310.7" y="269">0.10 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="401.1" x2="401.1" y1="265" y2="265"/>
+<circle cx="401.1" cy="265" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="391.1" y="269">0.09 s</text>
+<circle cx="401.1" cy="265" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="411.1" y="269">0.09 s</text>
 </g>
 <g>
-<title>Ceiling · 16 streams: time to first token p50 0.84 s, p99 1.11 s</title>
+<title>Ceiling · 16 streams: time to first token p50 0.82 s, p99 1.10 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="280"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="299">Ceiling · 16 streams</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="496.1" x2="522.9" y1="295" y2="295"/>
-<circle cx="496.1" cy="295" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="486.1" y="299">0.84 s</text>
-<circle cx="522.9" cy="295" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="532.9" y="299">1.11 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="503.4" x2="517.4" y1="295" y2="295"/>
+<circle cx="503.4" cy="295" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="493.4" y="299">0.82 s</text>
+<circle cx="517.4" cy="295" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="527.4" y="299">1.10 s</text>
 </g>
 <g>
-<title>Cold prefill · 4K: time to first token p50 0.19 s, p99 0.19 s</title>
+<title>Cold prefill · 4K: time to first token p50 0.20 s, p99 0.20 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="310"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="329">Cold prefill · 4K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="359.2" x2="359.2" y1="325" y2="325"/>
-<circle cx="359.2" cy="325" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="349.2" y="329">0.19 s</text>
-<circle cx="359.2" cy="325" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="369.2" y="329">0.19 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="436.3" x2="436.3" y1="325" y2="325"/>
+<circle cx="436.3" cy="325" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="426.3" y="329">0.20 s</text>
+<circle cx="436.3" cy="325" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="446.3" y="329">0.20 s</text>
 </g>
 <g>
 <title>Append prefill · 8K: time to first token p50 0.28 s, p99 0.28 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="340"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="359">Append prefill · 8K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="394.9" x2="394.9" y1="355" y2="355"/>
-<circle cx="394.9" cy="355" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="384.9" y="359">0.28 s</text>
-<circle cx="394.9" cy="355" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="404.9" y="359">0.28 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="453.7" x2="453.7" y1="355" y2="355"/>
+<circle cx="453.7" cy="355" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="443.7" y="359">0.28 s</text>
+<circle cx="453.7" cy="355" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="463.7" y="359">0.28 s</text>
 </g>
 <g>
 <title>Append prefill · 16K: time to first token p50 0.46 s, p99 0.46 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="370"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="389">Append prefill · 16K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="440.1" x2="440.1" y1="385" y2="385"/>
-<circle cx="440.1" cy="385" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="430.1" y="389">0.46 s</text>
-<circle cx="440.1" cy="385" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="450.1" y="389">0.46 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="476.7" x2="476.7" y1="385" y2="385"/>
+<circle cx="476.7" cy="385" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="466.7" y="389">0.46 s</text>
+<circle cx="476.7" cy="385" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="486.7" y="389">0.46 s</text>
 </g>
 <g>
 <title>Append prefill · 32K: time to first token p50 0.81 s, p99 0.81 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="400"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="419">Append prefill · 32K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="493.5" x2="493.5" y1="415" y2="415"/>
-<circle cx="493.5" cy="415" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="483.5" y="419">0.81 s</text>
-<circle cx="493.5" cy="415" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="503.5" y="419">0.81 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="502.9" x2="502.9" y1="415" y2="415"/>
+<circle cx="502.9" cy="415" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="492.9" y="419">0.81 s</text>
+<circle cx="502.9" cy="415" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="512.9" y="419">0.81 s</text>
 </g>
 <g>
-<title>Append prefill · 64K: time to first token p50 1.61 s, p99 1.61 s</title>
+<title>Append prefill · 64K: time to first token p50 1.60 s, p99 1.60 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="430"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="449">Append prefill · 64K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="557.3" x2="557.3" y1="445" y2="445"/>
-<circle cx="557.3" cy="445" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="547.3" y="449">1.61 s</text>
-<circle cx="557.3" cy="445" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="567.3" y="449">1.61 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="535" x2="535" y1="445" y2="445"/>
+<circle cx="535" cy="445" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="525" y="449">1.60 s</text>
+<circle cx="535" cy="445" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="545" y="449">1.60 s</text>
 </g>
 <g>
-<title>Append prefill · 128K: time to first token p50 3.18 s, p99 3.18 s</title>
+<title>Append prefill · 128K: time to first token p50 3.17 s, p99 3.17 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="460"/>
 <text fill="#f0f3f6" font-size="12" x="24" y="479">Append prefill · 128K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="621.4" x2="621.4" y1="475" y2="475"/>
-<circle cx="621.4" cy="475" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="611.4" y="479">3.18 s</text>
-<circle cx="621.4" cy="475" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="631.4" y="479">3.18 s</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="566.9" x2="566.9" y1="475" y2="475"/>
+<circle cx="566.9" cy="475" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="556.9" y="479">3.17 s</text>
+<circle cx="566.9" cy="475" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="576.9" y="479">3.17 s</text>
 </g>
 <g>
-<title>Append prefill · 250K: time to first token p50 6.40 s, p99 6.40 s</title>
+<title>Append prefill · 256K: time to first token p50 6.71 s, p99 6.71 s</title>
 <rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="490"/>
-<text fill="#f0f3f6" font-size="12" x="24" y="509">Append prefill · 250K</text>
-<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="686.9" x2="686.9" y1="505" y2="505"/>
-<circle cx="686.9" cy="505" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="676.9" y="509">6.40 s</text>
-<circle cx="686.9" cy="505" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="696.9" y="509">6.40 s</text>
+<text fill="#f0f3f6" font-size="12" x="24" y="509">Append prefill · 256K</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="602.1" x2="602.1" y1="505" y2="505"/>
+<circle cx="602.1" cy="505" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="592.1" y="509">6.71 s</text>
+<circle cx="602.1" cy="505" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="612.1" y="509">6.71 s</text>
+</g>
+<g>
+<title>Append prefill · 501K: time to first token p50 14.0 s, p99 14.0 s</title>
+<rect fill="#000000" fill-opacity="0" height="30" width="752" x="24" y="520"/>
+<text fill="#f0f3f6" font-size="12" x="24" y="539">Append prefill · 501K</text>
+<line stroke="#566475" stroke-linecap="round" stroke-width="2" x1="636.6" x2="636.6" y1="535" y2="535"/>
+<circle cx="636.6" cy="535" fill="#8cc4ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="626.6" y="539">14.0 s</text>
+<circle cx="636.6" cy="535" fill="#d6e9ff" r="5" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="646.6" y="539">14.0 s</text>
 </g>
 </svg>

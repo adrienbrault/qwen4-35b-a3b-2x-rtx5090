@@ -180,10 +180,10 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
-The chart follows each qualify measurement from the first boot (2026-12-05) through r19 (2026-12-11). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r19 measurement][qualify-r19] · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
+The chart follows each qualify measurement from the first boot (2026-12-05) through r19/r20 (2026-12-12; r20 keeps the exact r19 image, layout, flags and speed with calibrated NVFP4 weights). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r20 gate][gate-r20] · [r19 measurement][qualify-r19] · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
 
 <p align="center">
-  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r19 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
+  <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r19/r20 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
 </p>
 
 At r11 the prefill benchmark switched from one cold prompt to an append sequence, and the second r11 run also changed the prompt text; breaks in the prefill curve mark both changes. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json) · [How to regenerate](bench/README.md#release-history-chart)
@@ -231,12 +231,12 @@ A workload-changed row, or the summary of the earlier releases when it names one
 | Part | Details |
 | --- | --- |
 | GPUs | <ul><li>Two NVIDIA RTX 5090 (`32,607 MiB` GDDR7 each), PCIe Gen5 x8/x8, **PCIe P2P enabled**, no NVLink</li><li>Stock power limits (`575 W` and `600 W`); power draw not logged</li></ul> |
-| Host and memory | <ul><li>AMD Ryzen 7 9800X3D, 64 GB DDR5 (`61,824 MiB` visible)</li><li>`~32 GiB` pinned shared memory for the FP8 n-gram table + `2 GiB` NVMe KV staging pin, leaving `6.5–6.6 GiB` available during the r18 gate run</li></ul> |
+| Host and memory | <ul><li>AMD Ryzen 7 9800X3D, 64 GB DDR5 (`61,824 MiB` visible)</li><li>`20.5 GiB` pinned shared memory for the FP8 n-gram table (with upstream `#59848` exact-size `cudaHostRegister`) + `2 GiB` NVMe KV staging pin, leaving `19.8 GiB` available during the r19/r20 gate runs</li></ul> |
 
 ## Method, caveats and repository map
 
 - **Method** ([Benchmark docs](bench/README.md))
-  - `## Numbers` comes from the 2026-12-11 `17:52 UTC` qualify boot of r18 with the gate attached (`live/chat-canberra` bold-answer waiver recorded beside the receipt) and the 2026-12-10 KL run against ThinkingCap BF16. Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
+  - `## Numbers` comes from the 2026-12-11 `21:58 UTC` qualify boot of r19 (`46/46 PASS`, zero waivers; r20 keeps the identical vLLM image, tensor layout, flags and speed) and the 2026-12-12 KL run of r20 against Swift-Qwen4 BF16 (`46/46 PASS`). Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
 - **Checkpoint build and W8A8 activation handling**
   - `scripts/build-experts.sh` checks every shard against pinned SHA-256 sums (float32 tie-breaking in NumPy can differ across CPUs; pass `ALLOW_MISMATCH=1` only for unmeasured builds). FP8 layers declare W8A8 in `config.json` but run with BF16 activations under Humming MoE; a backend that quantizes activations will yield different numbers.
 - **Exactness and GDN non-determinism**
@@ -244,7 +244,7 @@ A workload-changed row, or the summary of the earlier releases when it names one
 - **Allowed-token and logit-bias lists**
   - On this vLLM base, one request with more than 1,024 `allowed_token_ids` or `logit_bias` entries raises in the sampler and stops the engine (upstream vLLM PR #55164 is open); in the first settings-mix attempt every request after that phase failed ([Attempt 1][sq-mix-attempt1]). Keep both lists at 1,024 entries or fewer.
 - **Host RAM and prefill contention**
-  - The pinned n-gram table plus `2 GiB` NVMe KV staging tier leave `~6.6 GiB` free on a 64 GB host; avoid running other large RAM workloads alongside vLLM. Beside a `61,697`-token cold prefill, a concurrent decoding stream ran at `18.8` steps/s vs `194.4` uncontended ([Gate report][gate-r18]).
+  - With `#59848` exact-size PLE pinning plus the `2 GiB` NVMe KV staging tier, `~19.8 GiB` stays free on a 64 GB host. Beside a `33K` cold prefill, 15 concurrent decoding streams held a `103 ms` max inter-token gap ([Gate report][gate-r19]).
 - **Repository map**
   - **Build and config:** [Docker & overlays](docker/README.md) · [Launcher & profile](scripts) · [Expert quantizer](tools) · [Switches & rollbacks](docs/CONFIGURATION.md)
   - **Benchmarks and licences:** [Probes & raw results](bench/README.md) · [Third-party licences](THIRD_PARTY.md)

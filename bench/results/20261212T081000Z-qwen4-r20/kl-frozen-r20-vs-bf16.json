@@ -1,0 +1,248 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "swift-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "reference_producer": {
+    "engine": "vllm",
+    "engine_version": "0.1.dev26393+gf247de72b",
+    "execution": "prompt_logprobs",
+    "checkpoint": "ukisai/Swift-Qwen4-35B-A3B@b4be5d497ee6c2ac6312aa32f88fdfead364422e"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.35.0rc1.dev571+g168833ef8",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1718,
+  "uncovered": 0,
+  "mean_kl": 0.016347707195412207,
+  "p95_kl": 0.075587808769534,
+  "max_kl": 1.2201674544856482,
+  "top1_agreement": 0.9534342258440046,
+  "top5_agreement": 0.9026775320139568,
+  "mean_abs_delta_logprob": 0.10006992638828165,
+  "delta_positions": 1718,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 562,
+      "mean_kl": 0.006792216006732307,
+      "top1_agreement": 0.9786476868327402
+    },
+    {
+      "category": "math",
+      "positions": 411,
+      "mean_kl": 0.02043643261718661,
+      "top1_agreement": 0.9610705596107056
+    },
+    {
+      "category": "prose",
+      "positions": 312,
+      "mean_kl": 0.033741010987526965,
+      "top1_agreement": 0.8910256410256411
+    },
+    {
+      "category": "structured",
+      "positions": 433,
+      "mean_kl": 0.012336180905687064,
+      "top1_agreement": 0.9584295612009238
+    }
+  ],
+  "worst": [
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 47,
+      "kl": 1.2201674544856482,
+      "token": ":",
+      "context": " fly. Chloe does not own the dog.\n\nReasoning",
+      "reference_top": [
+        {
+          "token": " Process",
+          "prob": 0.388
+        },
+        {
+          "token": ":",
+          "prob": 0.235
+        },
+        {
+          "token": " with",
+          "prob": 0.087
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ":",
+          "prob": 0.434
+        },
+        {
+          "token": " step",
+          "prob": 0.11
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.11
+        }
+      ]
+    },
+    {
+      "item": "structured-tools",
+      "category": "structured",
+      "position": 89,
+      "kl": 0.30918824022985725,
+      "token": "city",
+      "context": "\\\"}\"}}]}\nTool (get_forecast): {\"",
+      "reference_top": [
+        {
+          "token": "location",
+          "prob": 0.353
+        },
+        {
+          "token": "city",
+          "prob": 0.312
+        },
+        {
+          "token": "tool",
+          "prob": 0.089
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "city",
+          "prob": 0.594
+        },
+        {
+          "token": "location",
+          "prob": 0.193
+        },
+        {
+          "token": "tool",
+          "prob": 0.08
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 72,
+      "kl": 0.2587333137515372,
+      "token": " beam",
+      "context": " radio failed, a fishing boat appeared at the edge of the",
+      "reference_top": [
+        {
+          "token": " horizon",
+          "prob": 0.321
+        },
+        {
+          "token": " harbour",
+          "prob": 0.104
+        },
+        {
+          "token": " fog",
+          "prob": 0.081
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " horizon",
+          "prob": 0.33
+        },
+        {
+          "token": " fog",
+          "prob": 0.107
+        },
+        {
+          "token": " sea",
+          "prob": 0.078
+        }
+      ]
+    },
+    {
+      "item": "structured-json",
+      "category": "structured",
+      "position": 108,
+      "kl": 0.25011602366353036,
+      "token": ",",
+      "context": "\": \"FEATURE_FLAGS\", \"value\": \"checkout-v2",
+      "reference_top": [
+        {
+          "token": "=true",
+          "prob": 0.4
+        },
+        {
+          "token": "\"}",
+          "prob": 0.167
+        },
+        {
+          "token": ",",
+          "prob": 0.115
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ",",
+          "prob": 0.331
+        },
+        {
+          "token": "=true",
+          "prob": 0.228
+        },
+        {
+          "token": "\"}",
+          "prob": 0.177
+        }
+      ]
+    },
+    {
+      "item": "math-logic",
+      "category": "math",
+      "position": 5,
+      "kl": 0.24665416738155918,
+      "token": " Ben",
+      "context": " friends, Ana,",
+      "reference_top": [
+        {
+          "token": " B",
+          "prob": 0.313
+        },
+        {
+          "token": " Bia",
+          "prob": 0.276
+        },
+        {
+          "token": " Bruno",
+          "prob": 0.19
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " B",
+          "prob": 0.415
+        },
+        {
+          "token": " Bea",
+          "prob": 0.196
+        },
+        {
+          "token": " Bruno",
+          "prob": 0.099
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

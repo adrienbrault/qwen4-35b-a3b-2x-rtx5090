@@ -1,0 +1,267 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "qwen4-35b-a3b",
+  "reference_label": "swift-bf16",
+  "candidate_model": "qwen4-35b-a3b",
+  "reference_image_digest": "sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.35.0rc1.dev571+g168833ef8",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 23482,
+  "uncovered": 0,
+  "mean_kl": 0.03483070557844148,
+  "p95_kl": 0.16695502621876898,
+  "max_kl": 12.766791490972938,
+  "top1_agreement": 0.9508985605996082,
+  "top5_agreement": 0.886185163103496,
+  "mean_abs_delta_logprob": 0.08816408558472025,
+  "delta_positions": 23482,
+  "categories": [
+    {
+      "category": "chat",
+      "positions": 3166,
+      "mean_kl": 0.06870971055240424,
+      "top1_agreement": 0.9131396083385976
+    },
+    {
+      "category": "chat-think",
+      "positions": 4021,
+      "mean_kl": 0.08469338341640166,
+      "top1_agreement": 0.9109674210395424
+    },
+    {
+      "category": "code",
+      "positions": 4024,
+      "mean_kl": 0.017350708796629727,
+      "top1_agreement": 0.9714214711729622
+    },
+    {
+      "category": "code-think",
+      "positions": 4096,
+      "mean_kl": 0.025859332982709215,
+      "top1_agreement": 0.946044921875
+    },
+    {
+      "category": "math",
+      "positions": 2705,
+      "mean_kl": 0.006970497264563584,
+      "top1_agreement": 0.9829944547134936
+    },
+    {
+      "category": "math-think",
+      "positions": 3826,
+      "mean_kl": 0.01191956727223588,
+      "top1_agreement": 0.976215368531103
+    },
+    {
+      "category": "tool",
+      "positions": 598,
+      "mean_kl": 0.009468598428180604,
+      "top1_agreement": 0.9916387959866221
+    },
+    {
+      "category": "tool-think",
+      "positions": 1046,
+      "mean_kl": 0.013333488171713499,
+      "top1_agreement": 0.9598470363288719
+    }
+  ],
+  "worst": [
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 107,
+      "kl": 12.766791490972938,
+      "token": "-",
+      "context": "ultural crises and bread prices, the 1788",
+      "reference_top": [
+        {
+          "token": " hail",
+          "prob": 0.888
+        },
+        {
+          "token": " harvest",
+          "prob": 0.094
+        },
+        {
+          "token": "-",
+          "prob": 0.018
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "-",
+          "prob": 0.997
+        },
+        {
+          "token": " economic",
+          "prob": 0.002
+        },
+        {
+          "token": "\u2013",
+          "prob": 0.001
+        }
+      ]
+    },
+    {
+      "item": "chat-02-think",
+      "category": "chat-think",
+      "position": 293,
+      "kl": 7.040372880876476,
+      "token": "-project",
+      "context": ": track words or scenes completed.\n\n6. End-of",
+      "reference_top": [
+        {
+          "token": "-project",
+          "prob": 0.723
+        },
+        {
+          "token": "-week",
+          "prob": 0.142
+        },
+        {
+          "token": "-two",
+          "prob": 0.111
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "-session",
+          "prob": 0.697
+        },
+        {
+          "token": "-day",
+          "prob": 0.291
+        },
+        {
+          "token": "-week",
+          "prob": 0.009
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 110,
+      "kl": 5.6151374365663225,
+      "token": " economic",
+      "context": " bread prices, the 1788-89",
+      "reference_top": [
+        {
+          "token": " hail",
+          "prob": 0.254
+        },
+        {
+          "token": " economic",
+          "prob": 0.198
+        },
+        {
+          "token": " harvest",
+          "prob": 0.175
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " economic",
+          "prob": 0.992
+        },
+        {
+          "token": " crisis",
+          "prob": 0.006
+        },
+        {
+          "token": " crises",
+          "prob": 0.001
+        }
+      ]
+    },
+    {
+      "item": "chat-01-think",
+      "category": "chat-think",
+      "position": 168,
+      "kl": 4.564271442575431,
+      "token": " Eyes",
+      "context": "x more than red.\n4. Why not violet?",
+      "reference_top": [
+        {
+          "token": " Our",
+          "prob": 0.418
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.369
+        },
+        {
+          "token": " Human",
+          "prob": 0.093
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " Violet",
+          "prob": 0.978
+        },
+        {
+          "token": " Two",
+          "prob": 0.007
+        },
+        {
+          "token": " Eyes",
+          "prob": 0.003
+        }
+      ]
+    },
+    {
+      "item": "chat-04-think",
+      "category": "chat-think",
+      "position": 441,
+      "kl": 4.289530978521603,
+      "token": " \u2014",
+      "context": " \u2014 where Vergennes and others poured subsidy into the American cause",
+      "reference_top": [
+        {
+          "token": " partly",
+          "prob": 0.744
+        },
+        {
+          "token": " largely",
+          "prob": 0.146
+        },
+        {
+          "token": ",",
+          "prob": 0.048
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " \u2014",
+          "prob": 0.969
+        },
+        {
+          "token": ",",
+          "prob": 0.008
+        },
+        {
+          "token": " partly",
+          "prob": 0.004
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "no --max-kl or --min-top1: measured, not judged"
+  ],
+  "candidate_image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1"
+}

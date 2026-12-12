@@ -1,10 +1,10 @@
-<svg data-source-sha256="spec=sha256:ca69e149fa4fb2ab71fe8e14caa818cc2bb6b8004ec1e56c9a1beaf5101c88d3 row1=sha256:7c1ec621e1a5c6e3946699814ebe92b61bfe1e6670983ffc0a851795b4ff2490 row2=sha256:19bc37482d0396830f91ab4367e532f8d786afe8a473f36e142a7e685bd66624 row3=sha256:5008058a73485ab3c73bdb57f66e276cb0b2fb6fb5b3b4ada710a0d0f7fe77b3 row4=sha256:6ecf0f28c678ae289179f5e9d8e2fbc4062d401352af439f56f3fad73a3b61d2 row5=sha256:a87b12de75cd2938dc41b47443557367e11ccf478120e7f9833ffd8167eaed28 row6=sha256:3de03f33382cadd8d94a90c0a79ade722bd47afd4da5b669bf18b4ac928418ea row6-boot=sha256:2445485f5bbe5621fcb7ffac6364a125eb29430760e60eeaff9828adeacda68a row7=sha256:b44ef1aa14a3931d71f7835a863df712fc3634236b20f8b4fcdec3b5825141cd row7-boot=sha256:2b82d76cb403f4e263ba84c74bfc79095e536e64a107e6f246244308af6b9915 row8=sha256:55e16f08b170dc6887ffc865bbdb8dc56c5c9ac568d95d6f7bfe48f4bbb0fb78 row8-boot=sha256:f16447ecf0ce39b52077d5fb404bf38f2ab36048c7339a1db99804128c88b14d row9=sha256:d88b3ff2c168553d52a1441da3d0a84592fff0a350f268221c92d70eef9deac3 row9-boot=sha256:e5ad90544bd8c00e30384fc99008093ca9e7dc6174314e6a21851a213d6c6dea row10=sha256:e6b70fdd008b0a920673abeebc2e3c28c7758610fde2fc86ca94550667936b56 row11=sha256:f9fbd3b20215207ed022d163796a1ecca6c262cd657c9e33c69d736477c8243a row12=sha256:a490b4058814313ca44461a50c7022105d327d04f83ad2b4b5424bffb1afe97b row12-kl=sha256:bd03cd33338b9fb03e808aa2d3dec784f552dc253549853fbcb9783dff538058 row13=sha256:a17a4d11043ca6147b001b91beba366a8f7d90fbc7a45f9ff7c8593f609b0268 row14=sha256:1911183392d6f9d3f0cbac848129497d2ccf31a81cbab0399457b81bc22c6a57 row14-kl=sha256:9a1358f86999d272127c7a60321292a1626b0d7c6ffb1d973741a4539fd9060f row15=sha256:e458c6995591d39b3265df1bbc549b969d3bb0e9332b9b2ea60557f1a4fdc80f row15-kl=sha256:33e453b3327d6ec8dfbd3ad5f3352b9cc0369597d76bfc287c5a4f1bde351237 row16=sha256:c4da1100e2e76aaf9ea1ea1aee0d783c930c3325de165f76ca4239a68cb62b4a row16-kl=sha256:5517b3ea51df5038b457eea9fca975ff830359c27f090bba4fcdcb76ea258151 row17=sha256:1ba20737431f60ff5249e93346fb76fd277e72f5ea7d9cba1cd6daa6c727753a row17-kl=sha256:2d7690be75a6f75cb56133be643bebc8f022b0bd91839c17c3cfc92ee3e676fc row18=sha256:68b162fb4f118764a967e81e10b37cba80f31480650d9d7218dbd1e2212c2b63 row18-kl=sha256:1701bfea4031fbe0f869d006852f387ae1363574d686d10622b09065ab3e8872 row19=sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb row20=sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32" font-family="DejaVu Sans, Arial, sans-serif" height="928" role="img" viewBox="0 0 1000 928" width="1000" xmlns="http://www.w3.org/2000/svg">
+<svg data-source-sha256="spec=sha256:318466993c7ae35403b8cd50c540a231e46676dcb24a5a93d2577dfc79449e3e row1=sha256:7c1ec621e1a5c6e3946699814ebe92b61bfe1e6670983ffc0a851795b4ff2490 row2=sha256:19bc37482d0396830f91ab4367e532f8d786afe8a473f36e142a7e685bd66624 row3=sha256:5008058a73485ab3c73bdb57f66e276cb0b2fb6fb5b3b4ada710a0d0f7fe77b3 row4=sha256:6ecf0f28c678ae289179f5e9d8e2fbc4062d401352af439f56f3fad73a3b61d2 row5=sha256:a87b12de75cd2938dc41b47443557367e11ccf478120e7f9833ffd8167eaed28 row6=sha256:3de03f33382cadd8d94a90c0a79ade722bd47afd4da5b669bf18b4ac928418ea row6-boot=sha256:2445485f5bbe5621fcb7ffac6364a125eb29430760e60eeaff9828adeacda68a row7=sha256:b44ef1aa14a3931d71f7835a863df712fc3634236b20f8b4fcdec3b5825141cd row7-boot=sha256:2b82d76cb403f4e263ba84c74bfc79095e536e64a107e6f246244308af6b9915 row8=sha256:55e16f08b170dc6887ffc865bbdb8dc56c5c9ac568d95d6f7bfe48f4bbb0fb78 row8-boot=sha256:f16447ecf0ce39b52077d5fb404bf38f2ab36048c7339a1db99804128c88b14d row9=sha256:d88b3ff2c168553d52a1441da3d0a84592fff0a350f268221c92d70eef9deac3 row9-boot=sha256:e5ad90544bd8c00e30384fc99008093ca9e7dc6174314e6a21851a213d6c6dea row10=sha256:e6b70fdd008b0a920673abeebc2e3c28c7758610fde2fc86ca94550667936b56 row11=sha256:f9fbd3b20215207ed022d163796a1ecca6c262cd657c9e33c69d736477c8243a row12=sha256:a490b4058814313ca44461a50c7022105d327d04f83ad2b4b5424bffb1afe97b row12-kl=sha256:bd03cd33338b9fb03e808aa2d3dec784f552dc253549853fbcb9783dff538058 row13=sha256:a17a4d11043ca6147b001b91beba366a8f7d90fbc7a45f9ff7c8593f609b0268 row14=sha256:1911183392d6f9d3f0cbac848129497d2ccf31a81cbab0399457b81bc22c6a57 row14-kl=sha256:9a1358f86999d272127c7a60321292a1626b0d7c6ffb1d973741a4539fd9060f row15=sha256:e458c6995591d39b3265df1bbc549b969d3bb0e9332b9b2ea60557f1a4fdc80f row15-kl=sha256:33e453b3327d6ec8dfbd3ad5f3352b9cc0369597d76bfc287c5a4f1bde351237 row16=sha256:c4da1100e2e76aaf9ea1ea1aee0d783c930c3325de165f76ca4239a68cb62b4a row16-kl=sha256:5517b3ea51df5038b457eea9fca975ff830359c27f090bba4fcdcb76ea258151 row17=sha256:1ba20737431f60ff5249e93346fb76fd277e72f5ea7d9cba1cd6daa6c727753a row17-kl=sha256:2d7690be75a6f75cb56133be643bebc8f022b0bd91839c17c3cfc92ee3e676fc row18=sha256:68b162fb4f118764a967e81e10b37cba80f31480650d9d7218dbd1e2212c2b63 row18-kl=sha256:1701bfea4031fbe0f869d006852f387ae1363574d686d10622b09065ab3e8872 row19=sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb row20=sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32" font-family="DejaVu Sans, Arial, sans-serif" height="928" role="img" viewBox="0 0 1000 928" width="1000" xmlns="http://www.w3.org/2000/svg">
 <title>Qwen4 serving history · 2 × RTX 5090</title>
 <desc>Release measurements in chronological order. Each data point has an exact-value tooltip.</desc>
 <rect fill="#0e151f" height="100%" width="100%"/>
 <text fill="#f0f3f6" font-size="27" font-weight="700" x="18" y="37">Qwen4 serving history · 2 × RTX 5090</text>
 <text fill="#afc0d3" font-size="14" x="18" y="62">20 measurements  ·  2026-12-05 – 2026-12-11 UTC</text>
-<text fill="#f0f3f6" font-size="14" font-weight="700" text-anchor="end" x="982" y="62">Latest values · r19</text>
+<text fill="#f0f3f6" font-size="14" font-weight="700" text-anchor="end" x="982" y="62">Latest values · r19/r20</text>
 <g>
 <rect fill="#151f2c" height="244" rx="12" stroke="#293649" width="964" x="18" y="78"/>
 <text fill="#f0f3f6" font-size="24" font-weight="700" x="38" y="107">Per-stream decode</text>
@@ -28,7 +28,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="577.6" y="314">r14</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="655.2" y="314">r16</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="732.9" y="314">r17</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="810.5" y="314">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="810.5" y="314">r19/r20</text>
 <text fill="#f2c487" font-size="12" x="73" y="147">Mixed prompts</text>
 <text fill="#f2c487" font-size="12" x="449.8" y="147">Writing and reasoning prompts only</text>
 <line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="441.8" x2="441.8" y1="155" y2="296">
@@ -116,7 +116,7 @@
 </circle>
 <line stroke="#65dfc5" stroke-width="2.8" x1="771.7" x2="810.5" y1="204.7" y2="211"/>
 <circle cx="810.5" cy="211" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c1: 482.329 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Per-stream decode c1: 482.329 · Writing and reasoning prompts only</title>
 </circle>
 <circle cx="73" cy="248.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
 <title>Day 0 · 2026-12-05 UTC · Per-stream decode c4: 270.514 · Mixed prompts</title>
@@ -193,7 +193,7 @@
 </circle>
 <line stroke="#8db7ff" stroke-width="2.8" x1="771.7" x2="810.5" y1="240.3" y2="238.1"/>
 <circle cx="810.5" cy="238.1" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c4: 328.617 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Per-stream decode c4: 328.617 · Writing and reasoning prompts only</title>
 </circle>
 <circle cx="73" cy="260" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
 <title>Day 0 · 2026-12-05 UTC · Per-stream decode c8: 204.357 · Mixed prompts</title>
@@ -270,7 +270,7 @@
 </circle>
 <line stroke="#ffbd77" stroke-width="2.8" x1="771.7" x2="810.5" y1="252.4" y2="248.4"/>
 <circle cx="810.5" cy="248.4" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c8: 270.274 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Per-stream decode c8: 270.274 · Writing and reasoning prompts only</title>
 </circle>
 <circle cx="111.8" cy="264.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
 <title>MTP · 2026-12-05 UTC · Per-stream decode c16: 176.346 · Mixed prompts</title>
@@ -343,7 +343,7 @@
 </circle>
 <line stroke="#d5a5f5" stroke-width="2.8" x1="771.7" x2="810.5" y1="265.7" y2="264.2"/>
 <circle cx="810.5" cy="264.2" fill="#d5a5f5" r="4" stroke="#d5a5f5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c16: 180.699 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Per-stream decode c16: 180.699 · Writing and reasoning prompts only</title>
 </circle>
 <line stroke="#65dfc5" stroke-width="1.2" x1="814.5" x2="823.5" y1="211" y2="211"/>
 <text fill="#65dfc5" font-size="15" font-weight="700" x="827.5" y="216">1 stream · 482</text>
@@ -370,7 +370,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="179.6" y="510">r7</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="286.2" y="510">r11</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="371.4" y="510">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="510">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="510">r19/r20</text>
 <line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="275.5" x2="275.5" y1="419" y2="492">
 <title>Writing and reasoning prompts only</title>
 </line>
@@ -456,7 +456,7 @@
 </circle>
 <line stroke="#65dfc5" stroke-width="2.1" x1="456.7" x2="478" y1="457.5" y2="448"/>
 <circle cx="478" cy="448" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Aggregate decode : 2103.237 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Aggregate decode : 2103.237 · Writing and reasoning prompts only</title>
 </circle>
 </g>
 <g>
@@ -481,7 +481,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="667.6" y="510">r7</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="774.2" y="510">r11</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="859.4" y="510">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="966" y="510">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="966" y="510">r19/r20</text>
 <line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="763.5" x2="763.5" y1="419" y2="492">
 <title>Writing and reasoning prompts only</title>
 </line>
@@ -563,7 +563,7 @@
 </circle>
 <line stroke="#ffbd77" stroke-width="2.1" x1="944.7" x2="966" y1="483.8" y2="486.8"/>
 <circle cx="966" cy="486.8" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Time to first token p50: 142 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Time to first token p50: 142 · Writing and reasoning prompts only</title>
 </circle>
 <circle cx="582.3" cy="437.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>MTP · 2026-12-05 UTC · Time to first token p99: 1491 · Mixed prompts</title>
@@ -636,7 +636,7 @@
 </circle>
 <line stroke="#8db7ff" stroke-width="2.1" x1="944.7" x2="966" y1="438.7" y2="439"/>
 <circle cx="966" cy="439" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Time to first token p99: 1452 · Writing and reasoning prompts only</title>
+<title>r19/r20 · 2026-12-11 UTC · Time to first token p99: 1452 · Writing and reasoning prompts only</title>
 </circle>
 </g>
 <g>
@@ -659,7 +659,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="179.6" y="706">r7</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="286.2" y="706">r11</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="371.4" y="706">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="706">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="706">r19/r20</text>
 <line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="254.2" x2="254.2" y1="615" y2="688">
 <title>Cold prompt → cached append ramp</title>
 </line>
@@ -749,7 +749,7 @@
 </circle>
 <line stroke="#8db7ff" stroke-width="2.1" x1="456.7" x2="478" y1="644.7" y2="645.2"/>
 <circle cx="478" cy="645.2" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Prefill throughput : 20689.969714285715 · Prose append ramp · output budget 1 → 256 tokens</title>
+<title>r19/r20 · 2026-12-11 UTC · Prefill throughput : 20689.969714285715 · Prose append ramp · output budget 1 → 256 tokens</title>
 </circle>
 </g>
 <g>
@@ -770,7 +770,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="667.6" y="706">r7</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="774.2" y="706">r11</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="859.4" y="706">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="966" y="706">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="966" y="706">r19/r20</text>
 <circle cx="667.6" cy="670.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r7 · 2026-12-06 UTC · KV capacity : 1.73015</title>
 </circle>
@@ -828,7 +828,7 @@
 </circle>
 <line stroke="#8db7ff" stroke-width="2.1" x1="944.7" x2="966" y1="634.8" y2="634.6"/>
 <circle cx="966" cy="634.6" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · KV capacity : 3.19321</title>
+<title>r19/r20 · 2026-12-11 UTC · KV capacity : 3.19321</title>
 </circle>
 </g>
 <g>
@@ -849,7 +849,7 @@
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="179.6" y="902">r7</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="286.2" y="902">r11</text>
 <text fill="#afc0d3" font-size="12" text-anchor="middle" x="371.4" y="902">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="902">r19</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="478" y="902">r19/r20</text>
 <circle cx="307.5" cy="823.1" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
 <title>r12 · 2026-12-07 UTC · Divergence from reference : 0.047509498096047084</title>
 </circle>
