@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-11](docs/img/recipe-card-380babcb.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-12](docs/img/recipe-card-74dc426c.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -12,10 +12,11 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
   - [AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (29.9 GB VRAM + 20.5 GB host RAM)
-    - Data-free mixed quantization of [ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) BF16
+    - Activation-calibrated mixed quantization of [ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) BF16
     - FP8 routed experts on layers 15–24
-    - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) routed experts on the other 30 layers
-    - FP8 n-gram table (host RAM, pinned with upstream `#59848` exact-size `cudaHostRegister`), BF16 elsewhere
+    - [Four-Over-Six NVFP4](https://arxiv.org/abs/2512.02010) + 30-layer sign-SGD routed experts on the other 30 layers (eval-disjoint public calibration)
+    - FP8 n-gram table (host RAM, pinned with upstream `#59848` exact-size `cudaHostRegister`), BF16 elsewhere (all BF16 weights untouched)
+  - Smaller all-NVFP4 sibling (46.87 GB, `3.67M` KV): [AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6)
   - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
   - [vLLM main](https://github.com/vllm-project/vllm/commit/168833ef852b30f3538f66f1fe6db8e7be633713) as a wheel over the [vLLM nightly image](https://hub.docker.com/r/vllm/vllm-openai/tags?name=nightly-f07ca06331e194be6b7ef56504f38a0f258535ee) (TP2), extended with [our overlay Dockerfile](docker/Dockerfile):
@@ -88,7 +89,9 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
 
 | Checkpoint | Reference | Frozen (1,718) | Sampled (23,482) | KV pool | Receipts |
 | --- | --- | ---: | ---: | ---: | --- |
-| **Served Swift-Qwen4 (FP8 15–24 + 4/6 NVFP4, r19)** | Swift-Qwen4 BF16 | *Pending BF16 ref* | *Pending BF16 ref* | **3.19M** | [Qualify][qualify-r19] · [Gate][gate-r19] |
+| **Served Swift-Qwen4 (FP8 15–24 + 30L SGD NVFP4, r20)** | Swift-Qwen4 BF16 | **0.0163** (95.3%) | **0.0348** (95.1%) | **3.19M** | [Frozen][kl-r20-txt] · [Sampled][kl-r20-sampled-txt] · [Gate][gate-r20] |
+| Swift-Qwen4 data-free (FP8 15–24 + 4/6 NVFP4, r19) | Swift-Qwen4 BF16 | 0.0172 (95.6%) | 0.0369 (95.0%) | 3.19M | [Qualify][qualify-r19] · [Gate][gate-r19] |
+| Swift-Qwen4 all-NVFP4 (4/6 sibling) | Swift-Qwen4 BF16 | 0.0184 (95.5%) | 0.0428 (94.7%) | 3.67M | [HF card](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6) |
 | ThinkingCap (FP8 15–24 + 4/6 NVFP4, r18) | ThinkingCap BF16 | 0.0200 (94.9%) | 0.0416 (94.7%) | 3.19M | [Frozen][kl-r18-txt] · [Sampled][kl-r18-sampled-txt] |
 | Base Qwen4 (FP8 15–24 + 4/6 NVFP4, r17) | Base Qwen4 BF16 | 0.0178 (94.8%) | 0.0383 (94.9%) | 2.86M | [Frozen][kl-r17-txt] · [Sampled][kl-r17-sampled-txt] |
 | Base Qwen4 all-NVFP4 (4/6, r14) | Base Qwen4 BF16 | 0.0202 (94.1%) | 0.0455 (94.6%) | 3.25M | [Frozen][kl-bf16-txt] · [Sampled][kl-bf16-sampled-txt] |
@@ -127,8 +130,10 @@ To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [doc
 
 ## Changes, configs, and patches applied
 
-Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r19 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r20 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
+- **r20 — 30-layer sign-SGD calibrated Swift-Qwen4 NVFP4 experts** ([Gate][gate-r20] · [KL][kl-r20-sampled-txt])
+  - Refines the 30 NVFP4 routed-expert layers (`0–14`, `25–39`) with activation-aware sign-SGD (`ecb71bed`) on 779 eval-disjoint public examples while keeping every BF16 weight untouched: frozen KL `0.0172 → 0.0163`, sampled KL `0.0369 → 0.0348` (−5.7%, `tool` KL `0.0192 → 0.0095` at `99.16%` top-1), strict gate `46/46 PASS`, flat speed and KV pool (`3.19M`)
 - **r19 — Swift-Qwen4 mixed quant, HC table off, `#59848` PLE pin** ([Qualify][qualify-r19] · [Gate][gate-r19])
   - Switches the default checkpoint to [AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24) (`68c6a494`), passes the strict gate `46/46` with zero waivers, disables `FLAN_HC_SM120_TABLE=0`, and applies upstream `#59848` exact-size PLE pinning (`19.8 GiB` host RAM free)
 - **r18 — ThinkingCap mixed quant, 512K window, NVMe KV offload, 256-image cap** ([Qualify][qualify-r18] · [Gate][gate-r18] · [KL][kl-r18-sampled-txt])
@@ -246,6 +251,9 @@ A workload-changed row, or the summary of the earlier releases when it names one
 
 Original work in this repository uses the [MIT licence](LICENSE). Third-party components and model assets keep their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md).
 
+[gate-r20]: bench/results/20261212T081000Z-qwen4-r20/gate-r20.txt
+[kl-r20-txt]: bench/results/20261212T081000Z-qwen4-r20/kl-frozen-r20.txt
+[kl-r20-sampled-txt]: bench/results/20261212T081000Z-qwen4-r20/kl-sampled-r20.txt
 [boot-log-r19]: bench/results/20261211T215849Z-qwen4-r19/boot-qualify.log.gz
 [qualify-r19]: bench/results/20261211T215849Z-qwen4-r19/qualify.json
 [qualify-txt-r19]: bench/results/20261211T215849Z-qwen4-r19/qualify.txt

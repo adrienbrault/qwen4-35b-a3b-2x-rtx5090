@@ -1,0 +1,13 @@
+kl: candidate qwen4-35b-a3b against reference qwen4-35b-a3b (swift-bf16), corpus sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2, top-20 by token_id
+positions 1718: mean KL 0.0163 nats, p95 0.0756, max 1.2202; top-1 agreement 95.34 %, top-5 90.27 %; mean |Δ logprob| 0.1001 over 1718 corpus tokens
+  code          562 positions  mean KL 0.0068  top-1 97.86 %
+  math          411 positions  mean KL 0.0204  top-1 96.11 %
+  prose         312 positions  mean KL 0.0337  top-1 89.10 %
+  structured    433 positions  mean KL 0.0123  top-1 95.84 %
+  KL 1.2202 at math-logic token 47 ":" after " fly. Chloe does not own the dog.\n\nReasoning": reference " Process" 0.388, ":" 0.235, " with" 0.087 | candidate ":" 0.434, " step" 0.110, "\n\n" 0.110
+  KL 0.3092 at structured-tools token 89 "city" after "\\\"}\"}}]}\nTool (get_forecast): {\"": reference "location" 0.353, "city" 0.312, "tool" 0.089 | candidate "city" 0.594, "location" 0.193, "tool" 0.080
+  KL 0.2587 at prose-story token 72 " beam" after " radio failed, a fishing boat appeared at the edge of the": reference " horizon" 0.321, " harbour" 0.104, " fog" 0.081 | candidate " horizon" 0.330, " fog" 0.107, " sea" 0.078
+  KL 0.2501 at structured-json token 108 "," after "\": \"FEATURE_FLAGS\", \"value\": \"checkout-v2": reference "=true" 0.400, "\"}" 0.167, "," 0.115 | candidate "," 0.331, "=true" 0.228, "\"}" 0.177
+  KL 0.2467 at math-logic token 5 " Ben" after " friends, Ana,": reference " B" 0.313, " Bia" 0.276, " Bruno" 0.190 | candidate " B" 0.415, " Bea" 0.196, " Bruno" 0.099
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)

@@ -1,0 +1,17 @@
+kl: candidate qwen4-35b-a3b against reference qwen4-35b-a3b (swift-bf16), corpus sha256:2e7e9bfb12998e494b14536b5441322a9a0db071b7402bbd4cbf31b14208c8e3, top-20 by token_id
+positions 23482: mean KL 0.0348 nats, p95 0.1670, max 12.7668; top-1 agreement 95.09 %, top-5 88.62 %; mean |Δ logprob| 0.0882 over 23482 corpus tokens
+  chat         3166 positions  mean KL 0.0687  top-1 91.31 %
+  chat-think   4021 positions  mean KL 0.0847  top-1 91.10 %
+  code         4024 positions  mean KL 0.0174  top-1 97.14 %
+  code-think   4096 positions  mean KL 0.0259  top-1 94.60 %
+  math         2705 positions  mean KL 0.0070  top-1 98.30 %
+  math-think   3826 positions  mean KL 0.0119  top-1 97.62 %
+  tool          598 positions  mean KL 0.0095  top-1 99.16 %
+  tool-think   1046 positions  mean KL 0.0133  top-1 95.98 %
+  KL 12.7668 at chat-04-think token 107 "-" after "ultural crises and bread prices, the 1788": reference " hail" 0.888, " harvest" 0.094, "-" 0.018 | candidate "-" 0.997, " economic" 0.002, "–" 0.001
+  KL 7.0404 at chat-02-think token 293 "-project" after ": track words or scenes completed.\n\n6. End-of": reference "-project" 0.723, "-week" 0.142, "-two" 0.111 | candidate "-session" 0.697, "-day" 0.291, "-week" 0.009
+  KL 5.6151 at chat-04-think token 110 " economic" after " bread prices, the 1788-89": reference " hail" 0.254, " economic" 0.198, " harvest" 0.175 | candidate " economic" 0.992, " crisis" 0.006, " crises" 0.001
+  KL 4.5643 at chat-01-think token 168 " Eyes" after "x more than red.\n4. Why not violet?": reference " Our" 0.418, " Eyes" 0.369, " Human" 0.093 | candidate " Violet" 0.978, " Two" 0.007, " Eyes" 0.003
+  KL 4.2895 at chat-04-think token 441 " —" after " — where Vergennes and others poured subsidy into the American cause": reference " partly" 0.744, " largely" 0.146, "," 0.048 | candidate " —" 0.969, "," 0.008, " partly" 0.004
+note: no --max-kl or --min-top1: measured, not judged
+PASS: measured, not judged (need N12)
