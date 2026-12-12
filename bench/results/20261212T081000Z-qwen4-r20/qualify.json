@@ -1,0 +1,1090 @@
+{
+  "schema": "sonde-llm/receipt/v1",
+  "tool": "sonde-llm 0.1.0",
+  "tool_build": "9a92313",
+  "created_utc": "2026-12-12T10:46:07Z",
+  "recipe": {
+    "name": "qwen4-35b-a3b-dflash2-nvfp4kv",
+    "model": "qwen4-35b-a3b",
+    "image": "qwen4-35b-a3b-dflash2:main-168833ef85",
+    "image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+    "engine": null,
+    "max_model_len": 524288,
+    "manifest": {
+      "schema": "sonde-llm/manifest/v1",
+      "image_digest": "sha256:2926befc5e73365794ea20cd7288942fc8ba09117b001264ca2ec9b0c43d6ed1",
+      "checkpoint": {
+        "revision": "AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24@c32c0e7ada4b6a4beb989fb20f1e91ca92239a60"
+      },
+      "flags": {
+        "source": "boot-audit",
+        "args": {
+          "async_scheduling": "True",
+          "attention_config": "AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, flashinfer_paged_backend='trtllm-gen', trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='fp8', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', sparse_mla_shard_q=True, sparse_mla_shard_q_mode='default', sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None)",
+          "disable_custom_all_reduce": "True",
+          "enable_auto_tool_choice": "True",
+          "enable_batch_sharded_sampling": "True",
+          "enable_chunked_prefill": "True",
+          "enable_prefix_caching": "True",
+          "enable_prompt_tokens_details": "True",
+          "kv_cache_dtype": "nvfp4",
+          "kv_transfer_config": "KVTransferConfig(kv_connector='OffloadingConnector', engine_id='98cde773-b36f-4c89-a2a5-a2915606a2ba', kv_buffer_device='cuda', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={'spec_name': 'TieringOffloadingSpec', 'cpu_bytes_to_use': 2147483648, 'eviction_policy': 'lru', 'secondary_tiers': [{'type': 'fs', 'root_dir': '/kv-tier', 'n_read_threads': 8, 'n_write_threads': 4}]}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='recompute')",
+          "limit_mm_per_prompt": "{'image': 256}",
+          "long_prefill_token_threshold": "2048",
+          "max_model_len": "524288",
+          "max_num_batched_tokens": "8192",
+          "max_num_seqs": "16",
+          "model": "/model",
+          "model_tag": "/model",
+          "moe_backend": "humming",
+          "reasoning_parser": "qwen4",
+          "served_model_name": "['qwen4-35b-a3b', 'qwen4-35b-a3b-swift', 'qwen4-35b-a3b-thinkingcap']",
+          "speculative_config": "{'method': 'dflash', 'model': '/qwen4-dflash2', 'num_speculative_tokens': 7, 'kv_cache_dtype': 'auto', 'num_speculative_tokens_per_batch_size': [[1, 4, 7], [5, 16, 4]], 'draft_lm_head_quantization': 'nvfp4', 'attention_backend': 'TRITON_ATTN', 'draft_sample_method': 'sparse', 'draft_temperature_scale': 0.5, 'draft_top_m': 8}",
+          "tensor_parallel_size": "2",
+          "tool_call_parser": "qwen4",
+          "trust_remote_code": "True"
+        },
+        "withheld": [
+          "model_loader_extra_config"
+        ]
+      },
+      "sha256": "sha256:e5cecc7fe9e240c8a32b3cb48e8b3b0d1f0038807e282d7a81c1b518aac162c7"
+    },
+    "release": "r20",
+    "description": "30-layer sign-SGD calibrated Swift-Qwen4 NVFP4 (0.0163/0.0348 KL)"
+  },
+  "hardware": {
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5090",
+        "vram_mib": 32607,
+        "power_limit_w": 575.0
+      },
+      {
+        "name": "NVIDIA GeForce RTX 5090",
+        "vram_mib": 32607,
+        "power_limit_w": 600.0
+      }
+    ],
+    "notes": []
+  },
+  "mode": "qualify",
+  "gates": [
+    {
+      "command": "gate",
+      "status": "PASS",
+      "counts": {
+        "pass": 84,
+        "fail": 0,
+        "warn": 0,
+        "skip": 0
+      },
+      "rows": [
+        {
+          "layer": "preflight",
+          "id": "vision-served",
+          "need": "N01",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "image-history-cap",
+          "need": "N02",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "prefix-caching",
+          "need": "N04",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "cached-token-usage",
+          "need": "N03",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "tool-call-parser",
+          "need": "N08",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "reasoning-parser",
+          "need": "N07",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "auto-tools",
+          "need": "N08",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-kv-dtype",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-async-scheduling",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-chunked-prefill",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-allreduce",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-cuda-graphs",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-compile-cache",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-triton-cache",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "day0-reasoning-history",
+          "need": "N17",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "context-margin",
+          "need": "N09",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "agent-capacity",
+          "need": "N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "preflight",
+          "id": "serving-port",
+          "need": "N10",
+          "status": "PASS"
+        },
+        {
+          "layer": "discovery",
+          "id": "models",
+          "need": "N10",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "raw-paris",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "raw-apollo",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "raw-fib",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "chat-mult",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "chat-canberra",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "chat-reverse",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "stop-sequence",
+          "need": "N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "image-read",
+          "need": "N01",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "image-history",
+          "need": "N02",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "image-ingest",
+          "need": "N02",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "prefix-cache",
+          "need": "N03,N04",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "prefix-append",
+          "need": "N04",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "effort-and-reasoning",
+          "need": "N05,N07",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "tools-json",
+          "need": "N08",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "tools-stream",
+          "need": "N08",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "tools-literal-tags",
+          "need": "N08",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "reasoning-history",
+          "need": "N13",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "stream-usage",
+          "need": "N03",
+          "status": "PASS"
+        },
+        {
+          "layer": "live",
+          "id": "long-visible-answer",
+          "need": "N06,N07",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent3.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent13.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent12.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent2.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent10.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent4.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent8.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent14.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent7.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent11.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent5.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent6.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent9.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool0",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent1.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent15.turn0",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool1",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool2",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool3",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool4",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent0.tool5",
+          "need": "N02,N08,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent9.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent3.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent4.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent10.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent7.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent1.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent6.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent8.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent15.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent14.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent11.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent12.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent2.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent13.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent5.turn1",
+          "need": "N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "deep-context",
+          "need": "N09,N11,N12",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "agent-overlap",
+          "need": "N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "midstream-cancel",
+          "need": "N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "after-cancel",
+          "need": "N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "replay",
+          "id": "session-metrics",
+          "need": "N04,N11",
+          "status": "PASS"
+        },
+        {
+          "layer": "cliff",
+          "id": "mixed-prefill",
+          "need": "N15",
+          "status": "PASS"
+        },
+        {
+          "layer": "cliff",
+          "id": "prefill-contention",
+          "need": "N15",
+          "status": "PASS"
+        },
+        {
+          "layer": "cliff",
+          "id": "telemetry",
+          "need": "N16,N04",
+          "status": "PASS"
+        },
+        {
+          "layer": "cliff",
+          "id": "gpu-health",
+          "need": "N16",
+          "status": "PASS"
+        },
+        {
+          "layer": "cliff",
+          "id": "host-memory",
+          "need": "N16",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "id": "floor@c1",
+      "kind": "floor",
+      "concurrency": 1,
+      "requests": 12,
+      "errors": 0,
+      "wall_s": 24.395,
+      "max_tokens": 1024,
+      "gen_tokens_p50": 1024.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 2108.5,
+      "decode_tok_s_p50": 507.126,
+      "decode_tok_s_p10": 414.75,
+      "decode_aggregate_tok_s": 529.86,
+      "burst_tok_s": 503.712,
+      "ttft_s_p50": 0.102,
+      "ttft_s_p99": 0.103,
+      "step_ms_p50": 5.092,
+      "tokens_per_step": 2.697,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 50,
+        "kv_peak_pct": 1.4,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "floor@c4",
+      "kind": "floor",
+      "concurrency": 4,
+      "requests": 40,
+      "errors": 0,
+      "wall_s": 33.79,
+      "max_tokens": 1024,
+      "gen_tokens_p50": 1024.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 2109.0,
+      "decode_tok_s_p50": 338.433,
+      "decode_tok_s_p10": 263.5,
+      "decode_aggregate_tok_s": 1308.62,
+      "burst_tok_s": 1212.199,
+      "ttft_s_p50": 0.125,
+      "ttft_s_p99": 0.387,
+      "step_ms_p50": 7.408,
+      "tokens_per_step": 2.657,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 69,
+        "kv_peak_pct": 5.5,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "floor@c8",
+      "kind": "floor",
+      "concurrency": 8,
+      "requests": 40,
+      "errors": 0,
+      "wall_s": 22.424,
+      "max_tokens": 1024,
+      "gen_tokens_p50": 1024.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 2104.0,
+      "decode_tok_s_p50": 254.692,
+      "decode_tok_s_p10": 208.888,
+      "decode_aggregate_tok_s": 2051.294,
+      "burst_tok_s": 1826.625,
+      "ttft_s_p50": 0.128,
+      "ttft_s_p99": 0.738,
+      "step_ms_p50": 8.336,
+      "tokens_per_step": 2.464,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 46,
+        "kv_peak_pct": 10.9,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "floor@c16",
+      "kind": "floor",
+      "concurrency": 16,
+      "requests": 40,
+      "errors": 0,
+      "wall_s": 16.801,
+      "max_tokens": 1024,
+      "gen_tokens_p50": 1024.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 2111.0,
+      "decode_tok_s_p50": 173.424,
+      "decode_tok_s_p10": 152.529,
+      "decode_aggregate_tok_s": 2874.318,
+      "burst_tok_s": 2437.968,
+      "ttft_s_p50": 0.142,
+      "ttft_s_p99": 1.454,
+      "step_ms_p50": 11.418,
+      "tokens_per_step": 2.474,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 35,
+        "kv_peak_pct": 21.8,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "floor-long@c16",
+      "kind": "floor-long",
+      "concurrency": 16,
+      "requests": 43,
+      "errors": 0,
+      "wall_s": 18.621,
+      "max_tokens": 1024,
+      "gen_tokens_p50": 1024.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 2113.0,
+      "long_prompt_tokens": 265118.0,
+      "decode_tok_s_p50": 172.668,
+      "decode_tok_s_p10": 145.196,
+      "decode_aggregate_tok_s": 2766.293,
+      "burst_tok_s": 2364.705,
+      "ttft_s_p50": 0.141,
+      "ttft_s_p99": 1.705,
+      "step_ms_p50": 11.672,
+      "tokens_per_step": 2.467,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 39,
+        "kv_peak_pct": 28.7,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "ceiling@c1",
+      "kind": "ceiling",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 2.586,
+      "max_tokens": 2048,
+      "gen_tokens_p50": 2048.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 64657.0,
+      "decode_tok_s_p50": 830.597,
+      "decode_tok_s_p10": 830.597,
+      "decode_aggregate_tok_s": 830.597,
+      "burst_tok_s": 791.967,
+      "ttft_s_p50": 0.119,
+      "ttft_s_p99": 0.119,
+      "step_ms_p50": 5.267,
+      "tokens_per_step": 4.357,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 7,
+        "kv_peak_pct": 3.1,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "ceiling@c16",
+      "kind": "ceiling",
+      "concurrency": 16,
+      "requests": 16,
+      "errors": 0,
+      "wall_s": 8.242,
+      "max_tokens": 2048,
+      "gen_tokens_p50": 2048.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 64516.0,
+      "decode_tok_s_p50": 307.971,
+      "decode_tok_s_p10": 278.058,
+      "decode_aggregate_tok_s": 4807.682,
+      "burst_tok_s": 3975.91,
+      "ttft_s_p50": 0.831,
+      "ttft_s_p99": 1.217,
+      "step_ms_p50": 11.669,
+      "tokens_per_step": 3.641,
+      "prefill_tok_s": null,
+      "pressure": {
+        "samples": 18,
+        "kv_peak_pct": 49.2,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@4k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 0.683,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 4145.0,
+      "target_tokens": 4096,
+      "decode_tok_s_p50": 521.088,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 0.193,
+      "ttft_s_p99": 0.193,
+      "step_ms_p50": 5.088,
+      "tokens_per_step": 2.639,
+      "prefill_tok_s": 21466.956,
+      "pressure": {
+        "samples": 3,
+        "kv_peak_pct": 0.9,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@8k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 0.814,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 8252.0,
+      "target_tokens": 8192,
+      "cached_tokens_p50": 2240.0,
+      "decode_tok_s_p50": 476.734,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 0.279,
+      "ttft_s_p99": 0.279,
+      "step_ms_p50": 5.081,
+      "tokens_per_step": 2.415,
+      "prefill_tok_s": 21567.275,
+      "pressure": {
+        "samples": 3,
+        "kv_peak_pct": 1.1,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@16k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 1.0,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 16378.0,
+      "target_tokens": 16384,
+      "cached_tokens_p50": 6720.0,
+      "decode_tok_s_p50": 462.203,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 0.448,
+      "ttft_s_p99": 0.448,
+      "step_ms_p50": 5.092,
+      "tokens_per_step": 2.349,
+      "prefill_tok_s": 21559.576,
+      "pressure": {
+        "samples": 3,
+        "kv_peak_pct": 1.4,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@32k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 1.308,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 32689.0,
+      "target_tokens": 32768,
+      "cached_tokens_p50": 15680.0,
+      "decode_tok_s_p50": 497.804,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 0.795,
+      "ttft_s_p99": 0.795,
+      "step_ms_p50": 5.12,
+      "tokens_per_step": 2.535,
+      "prefill_tok_s": 21392.834,
+      "pressure": {
+        "samples": 4,
+        "kv_peak_pct": 2.6,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@64k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 2.114,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 65347.0,
+      "target_tokens": 65536,
+      "cached_tokens_p50": 31360.0,
+      "decode_tok_s_p50": 475.894,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 1.576,
+      "ttft_s_p99": 1.576,
+      "step_ms_p50": 5.135,
+      "tokens_per_step": 2.438,
+      "prefill_tok_s": 21560.89,
+      "pressure": {
+        "samples": 6,
+        "kv_peak_pct": 4.1,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@128k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 3.607,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 130473.0,
+      "target_tokens": 131072,
+      "cached_tokens_p50": 64960.0,
+      "decode_tok_s_p50": 510.429,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 3.105,
+      "ttft_s_p99": 3.105,
+      "step_ms_p50": 5.19,
+      "tokens_per_step": 2.639,
+      "prefill_tok_s": 21098.132,
+      "pressure": {
+        "samples": 9,
+        "kv_peak_pct": 5.9,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@256k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 7.039,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 261054.0,
+      "target_tokens": 262144,
+      "cached_tokens_p50": 129920.0,
+      "decode_tok_s_p50": 570.543,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 6.588,
+      "ttft_s_p99": 6.588,
+      "step_ms_p50": 5.235,
+      "tokens_per_step": 2.977,
+      "prefill_tok_s": 19906.384,
+      "pressure": {
+        "samples": 16,
+        "kv_peak_pct": 9.4,
+        "preemptions": 0.0
+      }
+    },
+    {
+      "id": "prefill@501k",
+      "kind": "prefill",
+      "concurrency": 1,
+      "requests": 1,
+      "errors": 0,
+      "wall_s": 14.252,
+      "max_tokens": 256,
+      "gen_tokens_p50": 256.0,
+      "early_stops": 0,
+      "prompt_tokens_p50": 510555.0,
+      "target_tokens": 512779,
+      "cached_tokens_p50": 259840.0,
+      "decode_tok_s_p50": 514.501,
+      "decode_tok_s_p10": null,
+      "decode_aggregate_tok_s": null,
+      "burst_tok_s": null,
+      "ttft_s_p50": 13.747,
+      "ttft_s_p99": 13.747,
+      "step_ms_p50": 5.306,
+      "tokens_per_step": 2.723,
+      "prefill_tok_s": 18237.356,
+      "pressure": {
+        "samples": 30,
+        "kv_peak_pct": 16.0,
+        "preemptions": 0.0
+      }
+    }
+  ],
+  "determinism": {
+    "digest": "token_ids:sha256:3287cc8cdfdf2bae83de69e74564995d2b1acbd3c1e8ec83cf6042657456d226",
+    "evidence": "token_ids",
+    "repeat_identical": true,
+    "reference": null,
+    "matches_reference": null,
+    "advisory": "vLLM's Gated DeltaNet attention has no batch-invariant mode (VLLM_BATCH_INVARIANT=1 refuses to boot: 'batch_invariant mode is not supported for GDN_ATTN'), so identical greedy requests fork at near-tie tokens with the batch shape; two boots of one Qwen4 recipe diverge on 5 of 6 identity prompts at tokens 12-99."
+  },
+  "kv_pool_tokens": 3193210,
+  "vision": {
+    "images": 16,
+    "width": 1280,
+    "height": 800,
+    "prompt_tokens": 16423,
+    "cached_tokens": 15680,
+    "cold_ttft_s": 1.547,
+    "cold_wall_s": 1.651,
+    "warm_ttft_s": 0.076,
+    "warm_wall_s": 0.2,
+    "cold_ms_per_image": 96.7,
+    "warm_ms_per_image": 4.7
+  },
+  "workload": {
+    "sha256": "sha256:effd7d645af19f171799db9a145258cb1998689685a33d42f328b6907e50be8a",
+    "components": {
+      "mode": "qualify",
+      "generator": "sha256:c8bab88902407f06e70826abbfd83d6d8b106309b1a967d3d5c67bbce8f6628a",
+      "api": "chat",
+      "request": {
+        "stream": true,
+        "temperature": 0
+      },
+      "length_field": "min_tokens",
+      "prompts": {
+        "categories": [
+          "reasoning",
+          "writing"
+        ],
+        "count": 16,
+        "sha256": "sha256:4b13b568788487428ae952b2da137dd6f69a9b3b6b0e9ba9335e20b6f9fa990b"
+      },
+      "floor": {
+        "concurrency": [
+          1,
+          4,
+          8,
+          16
+        ],
+        "requests_c1": 12,
+        "requests": 40,
+        "max_tokens": 1024,
+        "prefix_tokens": 2048
+      },
+      "floor_long": {
+        "concurrency": 16,
+        "context_tokens": 266240,
+        "requests": 40
+      },
+      "ceiling": {
+        "concurrency": [
+          1,
+          16
+        ],
+        "context_tokens": 65536,
+        "max_tokens": 2048,
+        "rounds": 1
+      },
+      "prefill": {
+        "depths": [
+          4096,
+          8192,
+          16384,
+          32768,
+          65536,
+          131072,
+          262144,
+          512779
+        ],
+        "max_tokens": 256
+      },
+      "vision": {
+        "images": 16,
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  "prompt_set": {
+    "id": "builtin/v1",
+    "sha256": "sha256:4b13b568788487428ae952b2da137dd6f69a9b3b6b0e9ba9335e20b6f9fa990b",
+    "count": 16
+  }
+}

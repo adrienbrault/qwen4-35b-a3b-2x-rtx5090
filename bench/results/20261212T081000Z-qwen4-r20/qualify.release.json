@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r20",
+  "description": "30-layer sign-SGD calibrated Swift-Qwen4 NVFP4 (0.0163/0.0348 KL, 84/84 gate)"
+}
