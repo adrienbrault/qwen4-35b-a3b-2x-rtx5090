@@ -162,6 +162,11 @@
       "label": "r22",
       "source": "20261213T092520Z-qwen4-r22/qualify.json",
       "sha256": "sha256:af0bc8d5803b0ab53a96ad0d5904b63024b33e25d9f47990a18238bf2a050446"
+    },
+    {
+      "label": "r23",
+      "source": "20261213T101640Z-qwen4-r23/qualify.json",
+      "sha256": "sha256:c05dd4f5e839ba3850a440168e48549e1275a11cf7e02c9335175c66f3b5eff5"
     }
   ]
 }

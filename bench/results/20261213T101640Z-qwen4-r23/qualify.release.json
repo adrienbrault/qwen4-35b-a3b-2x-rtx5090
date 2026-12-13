@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r23",
+  "description": "Fused shared_expert_gate (1-launch bit-exact Triton sigmoid-mul across 40 MoE layers; 3,047.4 floor@c16, 563.8 floor@c1, 84/84 gate)"
+}

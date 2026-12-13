@@ -495,3 +495,20 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
       org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
       org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
       qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify r22-midm r22-compact-fused"
+
+FROM r22 AS r23
+# r23 lossless overlay (generators/make_r23_overlay.py):
+#   Fused 1-launch bit-exact Triton shared_expert_gate sigmoid-mul (FLAN_FUSED_SHARED_GATE=1) across all 40 MoE layers.
+COPY overlay/r23/ /usr/local/share/flan-qwen4/r23/
+RUN cd /usr/local/lib/python3.14/dist-packages && S=/usr/local/share/flan-qwen4/r23 \
+    && while read -r h p; do install -m 0644 "$S/$p" "$p"; done < "$S/SHA256SUMS" \
+    && sha256sum -c "$S/SHA256SUMS" \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
+    && grep -q "FLAN_FUSED_SHARED_GATE" vllm/model_executor/models/qwen3_moe.py \
+    && python3 -B -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
+      org.opencontainers.image.version="r23" \
+      org.opencontainers.image.revision="168833ef852b30f3538f66f1fe6db8e7be633713" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
+      org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
+      qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify r22-midm r22-compact-fused r23-shared-gate"

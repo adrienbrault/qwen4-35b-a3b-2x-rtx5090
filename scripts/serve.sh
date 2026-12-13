@@ -19,7 +19,7 @@ NAME=qwen4-35b-a3b
 PORT=18022
 
 # Resolve image to an immutable sha256 ID so the compile cache is strictly per-image.
-IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r22)}
+IMAGE=${QWEN4_IMAGE:-$(docker image inspect -f '{{.Id}}' qwen4-35b-a3b-dflash2:r23)}
 [[ $IMAGE =~ ^sha256:[0-9a-f]{64}$ ]] || {
   echo "QWEN4_IMAGE=$IMAGE: not an image ID (sha256:...)" >&2
   exit 1
@@ -80,6 +80,11 @@ if [[ $VERSION =~ ^r(2[2-9]|[3-9][0-9])$ ]]; then
   R17_ENV+=(
     -e FLAN_COMPACT_FUSED=1
     -e FLAN_R22_MIDM=1
+  )
+fi
+if [[ $VERSION =~ ^r(2[3-9]|[3-9][0-9])$ ]]; then
+  R17_ENV+=(
+    -e FLAN_FUSED_SHARED_GATE=1
   )
 fi
 

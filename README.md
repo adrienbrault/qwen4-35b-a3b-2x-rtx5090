@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-13](docs/img/recipe-card-62a6c8eb.png)
+![Recipe card: qwen4-35b-a3b-dflash2-nvfp4kv, measured 2026-12-13](docs/img/recipe-card-30a552fe.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -19,12 +19,12 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
   - Smaller all-NVFP4 sibling (46.87 GB, `3.67M` KV): [AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6](https://huggingface.co/AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6)
   - Paired with [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
 - **Engine** ([Docker build](docker/README.md) · [Switches](docs/CONFIGURATION.md))
-  - [vLLM main](https://github.com/vllm-project/vllm/commit/168833ef852b30f3538f66f1fe6db8e7be633713) as a wheel over the [vLLM nightly image](https://hub.docker.com/r/vllm/vllm-openai/tags?name=nightly-f07ca06331e194be6b7ef56504f38a0f258535ee) (TP2), extended with [our overlay Dockerfile](docker/Dockerfile) (target `r22`):
-    - Non-stream-K MoE `w13` GEMMs, target & DFlash2 drafter mid-M Triton split-K (`FLAN_R22_MIDM=1`), PLE without a draft-block reservation, and `FLAN_HC_SM120_TABLE=0`
+  - [vLLM main](https://github.com/vllm-project/vllm/commit/168833ef852b30f3538f66f1fe6db8e7be633713) as a wheel over the [vLLM nightly image](https://hub.docker.com/r/vllm/vllm-openai/tags?name=nightly-f07ca06331e194be6b7ef56504f38a0f258535ee) (TP2), extended with [our overlay Dockerfile](docker/Dockerfile) (target `r23`):
+    - Non-stream-K MoE `w13` GEMMs, fused `shared_expert_gate` (`FLAN_FUSED_SHARED_GATE=1`), target & DFlash2 drafter mid-M Triton split-K (`FLAN_R22_MIDM=1`), PLE without a draft-block reservation, and `FLAN_HC_SM120_TABLE=0`
     - Single-slot Gated DeltaNet state replay, zero-alloc fused `cand_exchange`→`sparse_verifier` (`FLAN_COMPACT_VERIFY=1`, `FLAN_COMPACT_FUSED=1`), FULL-graph persistent QSA 512K indexer (`FLAN_QSA_BOUNDED_TOPK=1`, `FLAN_QSA_PERSISTENT_PROGS=2048`), and the drafter on Triton window segments
-    - Sampled DFlash2 drafts checked by exact rejection sampling, a Mamba in-flight state wait, tool-call argument fixes, and `#59848` exact-size PLE pin (`19.9 GiB` host RAM free)
+    - Sampled DFlash2 drafts checked by exact rejection sampling, a Mamba in-flight state wait, tool-call argument fixes, and `#59848` exact-size PLE pin (`20.2 GiB` host RAM free)
   - [Launcher](scripts/serve.sh): vLLM Python frontend, NVFP4 KV cache with NVMe offload tier, Humming MoE kernels (FP8/NVFP4 weights, BF16 activations)
-- **Window and KV pool** ([Boot log][boot-log-r22] · [Gate report][gate-r22])
+- **Window and KV pool** ([Boot log][boot-log-r23] · [Gate report][gate-r23])
   - **524,288** tokens per request
   - **16** concurrent slots
   - **3,191,232** NVFP4 KV tokens on GPU (6.09× window) + NVMe filesystem offload tier (2 GiB pinned host staging)
@@ -35,51 +35,51 @@ Serving configuration, vLLM image overlay, launch scripts and raw measurements f
 
 ## Numbers
 
-Measured on 2026-12-13 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-r22] · [Gate report][gate-r22]
+Measured on 2026-12-13 UTC at stock GPU power limits (`575 W` / `600 W`, `T=0`). [Qualify receipt][qualify-r23] · [Gate report][gate-r23]
 
-Benchmarks bracket real coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (68K cached-code prompts, where speculative acceptance peaks).
+Benchmarks bracket real coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (67K cached-code prompts, where speculative acceptance peaks).
 
 <p align="center">
   <img src="docs/img/decode.svg" alt="Decode throughput: aggregate output tok/s at 1, 4, 8 and 16 streams for floor, floor + long context, and cached code" width="49%" />
-  <img src="docs/img/prefill.svg" alt="Prefill and decode by context depth: appended prefill tok/s (left axis) and single-stream decode tok/s (right axis) from 4K to 515K tokens" width="49%" />
+  <img src="docs/img/prefill.svg" alt="Prefill and decode by context depth: appended prefill tok/s (left axis) and single-stream decode tok/s (right axis) from 4K to 507K tokens" width="49%" />
 </p>
 
 <details>
 <summary>Fresh prompts and cached code full tables (2026-12-13 UTC)</summary>
 
-**Fresh prompts (floor cells):** ~2,130-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~68K cached code prompts per stream, 2,048 forced output tokens. Both run at temperature 0, where every request drafts argmax tokens. [Qualify receipt][qualify-r22]
+**Fresh prompts (floor cells):** ~2,095-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~67K cached code prompts per stream, 2,048 forced output tokens. Both run at temperature 0, where every request drafts argmax tokens. [Qualify receipt][qualify-r23]
 
 | Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) | Step (ms) | Tokens per step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 550.0 | 516.0 | 490.9 | 0.10 / 0.10 | 5.1 | 2.61 |
-| Fresh prompts | 4 | 40 | 344.2 | 1,355.9 | 1,252.9 | 0.12 / 0.39 | 7.2 | 2.66 |
-| Fresh prompts | 8 | 40 | 257.9 | 2,071.3 | 1,845.0 | 0.13 / 0.76 | 8.1 | 2.44 |
-| Fresh prompts | 16 | 40 | 185.7 | 3,010.9 | 2,488.7 | 0.22 / 1.47 | 11.1 | 2.52 |
-| Fresh + 1 long stream | 16 | 43 | 179.1 | 2,836.8 | 2,439.4 | 0.14 / 1.70 | 11.2 | 2.47 |
-| Cached code (`68K`) | 1 | 1 | 932.2 | 932.2 | 905.2 | 0.07 / 0.07 | 5.2 | 4.89 |
-| Cached code (`68K`) | 16 | 16 | 330.2 | 5,253.9 | 4,771.5 | 0.46 / 0.51 | 11.1 | 3.66 |
+| Fresh prompts | 1 | 12 | 541.0 | 563.8 | 523.0 | 0.10 / 0.10 | 5.1 | 2.85 |
+| Fresh prompts | 4 | 40 | 327.3 | 1,354.6 | 1,250.0 | 0.12 / 0.39 | 7.2 | 2.64 |
+| Fresh prompts | 8 | 40 | 260.0 | 2,115.4 | 1,848.2 | 0.13 / 0.73 | 8.1 | 2.49 |
+| Fresh prompts | 16 | 40 | 182.4 | 3,047.4 | 2,505.8 | 0.14 / 1.44 | 11.1 | 2.53 |
+| Fresh + 1 long stream | 16 | 43 | 177.8 | 2,829.1 | 2,433.3 | 0.20 / 1.69 | 11.3 | 2.47 |
+| Cached code (`67K`) | 1 | 1 | 900.4 | 900.4 | 888.0 | 0.03 / 0.03 | 5.2 | 4.70 |
+| Cached code (`67K`) | 16 | 16 | 317.9 | 5,087.1 | 4,314.9 | 0.67 / 0.85 | 11.1 | 3.59 |
 
-Step is the engine's median decode step; tokens per step is the mean number of output tokens per step. Evidence: `receipt=bench/results/20261213T092520Z-qwen4-r22/qualify.json`.
+Step is the engine's median decode step; tokens per step is the mean number of output tokens per step. Evidence: `receipt=bench/results/20261213T101640Z-qwen4-r23/qualify.json`.
 
 </details>
 
 <details>
 <summary>Prefill and decode at depth full table (2026-12-13 UTC)</summary>
 
-One prompt grown in doubling steps from 4K to 515K tokens, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens of prose analysis at one stream ([method](bench/README.md#what-qualify-measures)). [Qualify receipt][qualify-r22]
+One prompt grown in doubling steps from 4K to 507K tokens, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens of prose analysis at one stream ([method](bench/README.md#what-qualify-measures)). [Qualify receipt][qualify-r23]
 
 | Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4,172 | 0 | 4,172 | 0.20 | 21,397 | 634.5 | 5.1 | 3.20 |
-| 8,262 | 2,240 | 6,022 | 0.28 | 21,454 | 636.1 | 5.0 | 3.20 |
-| 16,494 | 6,720 | 9,774 | 0.46 | 21,495 | 619.4 | 5.1 | 3.12 |
-| 32,928 | 15,680 | 17,248 | 0.81 | 21,350 | 521.9 | 5.1 | 2.64 |
-| 65,760 | 31,360 | 34,400 | 1.60 | 21,498 | 554.2 | 5.1 | 2.81 |
-| 131,557 | 64,960 | 66,597 | 3.14 | 21,199 | 539.8 | 5.2 | 2.78 |
-| 263,228 | 129,920 | 133,308 | 6.50 | 20,519 | 479.3 | 5.2 | 2.48 |
-| 514,915 | 262,080 | 252,835 | 13.20 | 19,181 | 517.6 | 5.3 | 2.72 |
+| 4,081 | 0 | 4,081 | 0.19 | 21,072 | 607.8 | 5.1 | 3.05 |
+| 8,099 | 2,240 | 5,859 | 0.27 | 21,432 | 580.2 | 5.0 | 2.91 |
+| 16,259 | 6,720 | 9,539 | 0.45 | 21,349 | 566.6 | 5.0 | 2.84 |
+| 32,473 | 15,680 | 16,793 | 0.79 | 21,405 | 516.5 | 4.9 | 2.54 |
+| 64,839 | 31,360 | 33,479 | 1.56 | 21,512 | 568.0 | 5.1 | 2.94 |
+| 129,600 | 62,720 | 66,880 | 3.15 | 21,259 | 575.0 | 5.1 | 2.94 |
+| 259,264 | 127,680 | 131,584 | 6.39 | 20,582 | 478.3 | 5.1 | 2.46 |
+| 507,031 | 257,600 | 249,431 | 12.90 | 19,266 | 555.3 | 5.2 | 2.91 |
 
-Appended prefill holds `19,181–21,498 tok/s` from 4K to 515K context with decode steps at `5.0–5.3 ms` ([Gate report][gate-r22]: 84/84 PASS, zero waivers).
+Appended prefill holds `19,266–21,512 tok/s` from 4K to 507K context with decode steps at `4.9–5.2 ms` ([Gate report][gate-r23]: 84/84 PASS, zero waivers).
 
 </details>
 
@@ -122,7 +122,7 @@ Requires x86-64 Linux, two RTX 5090s (32 GB each), 64 GB host RAM, CUDA 13 drive
 cp scripts/host.env.example scripts/host.env   # set BASE_MODEL_DIR, R14_MODEL_DIR, MODEL_DIR, DRAFT_DIR, CACHE_ROOT
 . scripts/host.env
 scripts/fetch.sh && scripts/fetch-dflash2.sh   # checkpoint and drafter at pinned revisions (SHA-256 verified)
-docker build --target r22 -t qwen4-35b-a3b-dflash2:r22 docker/
+docker build --target r23 -t qwen4-35b-a3b-dflash2:r23 docker/
 scripts/serve.sh                               # listens on 127.0.0.1:18022 (no API key)
 docker logs -f qwen4-35b-a3b
 ```
@@ -133,8 +133,10 @@ To rebuild the checkpoint from BF16 or switch to the all-NVFP4 variant, see [doc
 
 ## Changes, configs, and patches applied
 
-Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r22 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
+Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-openai:qwen4`, r17–r23 on vLLM main ([Dockerfile](docker/Dockerfile) · [launcher](scripts/serve.sh) · [all switches](docs/CONFIGURATION.md)):
 
+- **r23 — Fused `shared_expert_gate` sigmoid-mul across 40 MoE layers** ([Qualify][qualify-r23] · [Gate][gate-r23])
+  - Replaces `cublas gemvx` + `sigmoid` + `mul` (`F.sigmoid(self.expert_gate(x)[0]) * out`) with a single bit-exact Triton kernel (`FLAN_FUSED_SHARED_GATE=1`, `launch_pdl=True`), eliminating 80 kernel launches/step: `floor@c1` aggregate `563.8 tok/s`, `floor@c16` `3,047.4 tok/s`, `prefill@501k` `19,266 tok/s`, strict gate `84/84 PASS` with bit-exact greedy digest match vs r22
 - **r22 — Target & DFlash2 drafter mid-M Triton split-K + zero-alloc fused `cand_exchange`** ([Qualify][qualify-r22] · [Gate][gate-r22])
   - Adds and upgrades SM120 CUDA-graph-measured mid-M Triton split-K plans (`FLAN_R22_MIDM=1`) for `hc_up` (`8192×256`), `sh_dn` (`2048×256`), `gdn_qkvz` (`6144×2048 @ M=65..80`), `out_proj` (`2048×2048`), `qsa_qkv` (`5248×2048 @ M=70..80`), `sh_gu` (`512×2048 @ M=80`), and DFlash2 drafter linears (`M=24..80`, preserving `M=8/16` skinny plans)
   - Zero-alloc fused `cand_exchange` (`FLAN_COMPACT_FUSED=1`) reuses internal scratch buffers and inlines `gather_draft_sampled`, tail `-1` fill, and `get_num_sampled_and_rejected` with `launch_pdl=True`: `floor@c16` reaches `3,010.9 tok/s`, `ceiling@c1` `932.2 tok/s` (`+5.9%`), `ceiling@c16` `5,253.9 tok/s` (`+4.9%`), `code@c16-32k` step drops `11.21 → 11.00 ms` (`-1.92%`), strict gate `84/84 PASS`
@@ -189,7 +191,7 @@ Every optimization layered onto vLLM, newest first: r4–r16 on `vllm/vllm-opena
 
 ## Progression across served configurations
 
-The chart follows each qualify measurement from the first boot (2026-12-05) through r22 (2026-12-13). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r22 measurement][qualify-r22] · [r21 measurement][qualify-r21] · [r20 gate][gate-r20] · [r19 measurement][qualify-r19] · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
+The chart follows each qualify measurement from the first boot (2026-12-05) through r23 (2026-12-13). The vertical line separates the two r11 measurements; the second used only writing and reasoning prompts. [First boot](bench/results/20261205T152358Z-qwen4-day0/qualify.json) · [MTP baseline][mtp-qualify] · [Benchmark method](bench/README.md#what-qualify-measures) · [r23 measurement][qualify-r23] · [r22 measurement][qualify-r22] · [r21 measurement][qualify-r21] · [r20 gate][gate-r20] · [r19 measurement][qualify-r19] · [r18 measurement][qualify-r18] · [r17 measurement][qualify-r17]
 
 <p align="center">
   <img src="docs/img/release-history.svg" width="900" alt="Day 0 through r19/r20 on two RTX 5090s. The main panel shows per-stream decode at 1, 4, 8 and 16 requests with a break at the r11 prompt change. Smaller panels track aggregate decode, p50 and p99 first-token latency, prefill, recorded KV capacity and sampled KL." />
@@ -203,18 +205,18 @@ Newest first. The five rows below use writing/reasoning-only floor prompts; the 
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **r23**<br>`26-12-13` | 563.8 (541.0) | 1,354.6 (327.3) | 2,115.4 (260.0) | 3,047.4 (182.4) | 0.10<br>0.14 | 21.0k | 3.19M | `c05dd4f5` | Fused shared_expert_gate (1-launch bit-exact Triton sigmoid-mul across 40 MoE layers; 3,047.4 floor@c16, 563.8 floor@c1, 84/84 gate) |
 | **r22**<br>`26-12-13` | 516.0 (550.0) | 1,355.9 (344.2) | 2,071.3 (257.9) | 3,010.9 (185.7) | 0.10<br>0.22 | 21.0k | 3.19M | `af0bc8d5` | Target & DFlash2 drafter mid-M Triton split-K + zero-alloc fused cand_exchange (3,010.9 floor@c16, 5,253.9 ceiling@c16, 84/84 gate) |
 | **r21**<br>`26-12-13` | 530.5 (498.4) | 1,353.3 (355.7) | 2,138.1 (261.8) | 2,966.5 (178.0) | 0.10<br>0.14 | 21.0k | 3.19M | `e74cc72f` | FULL-graph persistent QSA 512K indexer + compact cand_exchange->sparse_verifier (+5.3% 501K prefill, +1.2-1.9% c4-c16 step, 46/46 gate) |
 | **r20**<br>`26-12-12` | 529.9 (507.1) | 1,308.6 (338.4) | 2,051.3 (254.7) | 2,874.3 (173.4) | 0.10<br>0.14 | 20.8k | 3.19M | `8383c22a` | 30-layer sign-SGD calibrated Swift-Qwen4 NVFP4 (0.0163/0.0348 KL, 84/84 gate) |
 | **r19**<br>`26-12-11` | 513.8 (482.3) | 1,363.5 (328.6) | 2,103.2 (270.3) | 2,861.6 (180.7) | 0.10<br>0.14 | 20.7k | 3.19M | `ccee1fb7` | Swift-Qwen4 mixed quant (FP8 15–24 + 4/6 NVFP4), HC table off, #59848 PLE pin ([Qualify][qualify-r19] · [Gate][gate-r19]) |
-| *Workload changed between the rows above and below (floor\_long.context\_tokens, prefill.depths): not comparable* |  |  |  |  |  |  |  |  |  |
-| **r17**<br>`26-12-10` | 481.9 (476.5) | 1,263.7 (308.9) | 2,021.4 (259.9) | 2,927.6 (175.5) | 0.10<br>0.14 | 21.1k | 2.86M | `68b162fb` | vLLM main with the r4–r16 changes carried over; sampled DFlash2 drafts (top 8 of 16 at `0.5 × T`, exact rejection): sampled 128K thinking decode per stream `+5.5 %` c4, `+7.9 %` c8 against argmax drafts ([Qualify][qualify-r17] · [Steady pair][sq-steady]) |
 
 <details>
-<summary>Earlier releases (15)</summary>
+<summary>Earlier releases (16; workload changed: floor_long.context_tokens, prefill.depths)</summary>
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **r17**<br>`26-12-10` | 481.9 (476.5) | 1,263.7 (308.9) | 2,021.4 (259.9) | 2,927.6 (175.5) | 0.10<br>0.14 | 21.1k | 2.86M | `68b162fb` | vLLM main with the r4–r16 changes carried over; sampled DFlash2 drafts (top 8 of 16 at `0.5 × T`, exact rejection): sampled 128K thinking decode per stream `+5.5 %` c4, `+7.9 %` c8 against argmax drafts ([Qualify][qualify-r17] · [Steady pair][sq-steady]) |
 | **r17-main**<br>`26-12-09` | 498.0 (507.3) | 1,331.7 (330.3) | 1,999.9 (250.8) | 2,831.0 (172.4) | 0.10<br>0.14 | 21.2k | 2.86M | `1ba20737` | r17 before sampled drafts: the vLLM main rebase with argmax drafts for every request; the floor cells are greedy, where r17 drafts argmax too ([Qualify][qualify-r17-main]) |
 | **r16**<br>`26-12-09` | 510.0 (482.9) | 1,318.8 (323.8) | 2,059.2 (267.7) | 2,879.0 (174.6) | 0.10<br>0.14 | 21.5k | 2.83M | `c4da1100` | Survey bundle on r15 (FP8 experts on layers 15–24, not listed: its receipt fails the strict gate's `chat-canberra` check): PLE without a draft-block reservation, small-M hyper-connections, HC split-K plans, batched drafter K/V, drafter on Triton window segments; steps `1.6..3.1 % faster` ([Qualify][qualify-r16] · [Screen][screen-r16]) |
 | **r14**<br>`26-12-08` | 494.4 (505.3) | 1,344.2 (331.2) | 2,088.0 (267.0) | 2,939.3 (178.5) | 0.10<br>0.14 | 22.2k | 3.25M | `19111833` | Four-Over-Six NVFP4 experts on the r13 image; sampled KL `0.0475 → 0.0455` ([Qualify][qualify-r14] · [KL][kl-bf16-sampled-txt]) |
@@ -248,7 +250,7 @@ A workload-changed row, or the summary of the earlier releases when it names one
 ## Method, caveats and repository map
 
 - **Method** ([Benchmark docs](bench/README.md))
-  - `## Numbers` comes from the 2026-12-13 `09:25 UTC` qualify boot of r22 (`84/84 PASS`, zero waivers) and the 2026-12-12 KL run of the same r20–r22 Swift-Qwen4 checkpoint against Swift-Qwen4 BF16. Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
+  - `## Numbers` comes from the 2026-12-13 `10:16 UTC` qualify boot of r23 (`84/84 PASS`, zero waivers) and the 2026-12-12 KL run of the same r20–r23 Swift-Qwen4 checkpoint against Swift-Qwen4 BF16. Overlay bytes in `docker/overlay/` are checked against measured images by `python3 scripts/check-overlay.py`.
 - **Checkpoint build and W8A8 activation handling**
   - `scripts/build-experts.sh` checks every shard against pinned SHA-256 sums (float32 tie-breaking in NumPy can differ across CPUs; pass `ALLOW_MISMATCH=1` only for unmeasured builds). FP8 layers declare W8A8 in `config.json` but run with BF16 activations under Humming MoE; a backend that quantizes activations will yield different numbers.
 - **Exactness and GDN non-determinism**
@@ -263,6 +265,9 @@ A workload-changed row, or the summary of the earlier releases when it names one
 
 Original work in this repository uses the [MIT licence](LICENSE). Third-party components and model assets keep their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md).
 
+[boot-log-r23]: bench/results/20261213T101640Z-qwen4-r23/boot-qualify.log.gz
+[qualify-r23]: bench/results/20261213T101640Z-qwen4-r23/qualify.json
+[gate-r23]: bench/results/20261213T101640Z-qwen4-r23/gate.json
 [boot-log-r22]: bench/results/20261213T092520Z-qwen4-r22/boot-qualify.log.gz
 [qualify-r22]: bench/results/20261213T092520Z-qwen4-r22/qualify.json
 [gate-r22]: bench/results/20261213T092520Z-qwen4-r22/gate.json
