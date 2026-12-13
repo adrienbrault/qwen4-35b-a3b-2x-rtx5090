@@ -1,0 +1,3 @@
+5275ecf0ff7646693c3ba94a5fa9098260ff9f4bbae4bc0a57eef13c049e1dec  vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+6fd24472e06571aa75694224a8a0f95a0bf8f859bb64c319e6eb90ec34e67314  vllm/v1/worker/gpu/sample/cand_exchange.py
+5c1572bfc237057c69547d756bbe923b7aabd2dff5209f7e446c04cc22a98a9f  vllm/v1/worker/gpu/model_runner.py

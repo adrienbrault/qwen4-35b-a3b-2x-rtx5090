@@ -453,3 +453,24 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
       org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
       org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
       qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args"
+
+FROM r17 AS r21
+# r21 lossless overlay (generators/make_r21_overlay.py):
+#   1. FULL-CUDA-graph-safe SM-bounded persistent QSA 512K indexer + launch_pdl=True (FLAN_QSA_PERSISTENT_PROGS=2048)
+#      paired with the baked bounded top-k kernel (FLAN_QSA_BOUNDED_TOPK=1).
+#   2. Compact cand_exchange -> sparse_verifier fast path (FLAN_COMPACT_VERIFY=1), bypassing dense [n_own, 248320]
+#      bf16/fp32 rebuilds and O(V) rejection/residual scans while preserving exact murmur3 Gumbel noise and min_tokens.
+COPY overlay/r21/ /usr/local/share/flan-qwen4/r21/
+RUN cd /usr/local/lib/python3.14/dist-packages && S=/usr/local/share/flan-qwen4/r21 \
+    && while read -r h p; do install -m 0644 "$S/$p" "$p"; done < "$S/SHA256SUMS" \
+    && sha256sum -c "$S/SHA256SUMS" \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
+    && grep -q "FLAN_QSA_PERSISTENT_PROGS" vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py \
+    && grep -q "FLAN_COMPACT_VERIFY" vllm/v1/worker/gpu/sample/cand_exchange.py \
+    && python3 -B -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
+      org.opencontainers.image.version="r21" \
+      org.opencontainers.image.revision="168833ef852b30f3538f66f1fe6db8e7be633713" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
+      org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
+      qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify"

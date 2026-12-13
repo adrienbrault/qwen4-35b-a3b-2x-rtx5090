@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r21",
+  "description": "FULL-graph persistent QSA 512K indexer + compact cand_exchange->sparse_verifier (+5.3% 501K prefill, +1.2-1.9% c4-c16 step, 46/46 gate)"
+}
