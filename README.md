@@ -100,6 +100,9 @@ Mean next-token KL divergence (nats, lower is better) and top-1 agreement agains
 - **Swift-Qwen4 vs ThinkingCap (paired 560-item held-out eval, 2026-12-11 UTC)**
   - **+3 AIME 2025** at low effort (`24/30` vs `21/30`; `27/30` tie at high effort), level on BFCL v3 tools (`156/180` low, `155/180` high), and **10–19% faster** time-to-correct-answer (`0.81×` low, `0.90×` high)
   - Passes every strict contract check (`46/46 PASS`, zero waivers — no bold-formatting mismatch on `live/chat-canberra`)
+- **Terminal-Bench 4.1 (`terminal-bench@4.1.0`, Claude Code `--effort max`, 2026-12-12 UTC)** ([Results][tb41-r20])
+  - **12 / 61 completed (`19.7%`)** on served r20 (`12 / 63` non-GPU = `19.0%`; `12 / 66` full = `18.2%`), against `21.2%` (`14 / 66`) published for BF16 Qwen4-35B-A3B
+  - Three H100 GPU tasks excluded, two long-running tasks stopped early (`ctr-optimization`, `layout-config-recreation`), one harness `RuntimeError` (`cumulative-layout-shift`)
 
 ### Serving checks and probes
 
@@ -318,3 +321,4 @@ Original work in this repository uses the [MIT licence](LICENSE). Third-party co
 [verdict-gs]: bench/results/20261206T085640Z-qwen4-screens/verdict-gs-vs-r10g.md
 [verdict-p10]: bench/results/20261206T085640Z-qwen4-screens/verdict-p10-vs-q14.md
 [verdict-cvb]: bench/results/20261206T085640Z-qwen4-screens/verdict-cvb-vs-r10v.md
+[tb41-r20]: bench/results/20261212-qwen4-r20-tb41/RESULTS.md

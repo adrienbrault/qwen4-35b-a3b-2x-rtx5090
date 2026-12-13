@@ -1,0 +1,106 @@
+{
+  "date_utc": "2026-12-12",
+  "dataset": "terminal-bench/terminal-bench@4.1.0",
+  "release": "r20",
+  "checkpoint": "AdrienBrault/Swift-Qwen4-35B-A3B-NVFP4A16-4o6-FP8-15-24@ecb71bed",
+  "agent": "claude-code",
+  "effort": "max",
+  "max_output_tokens": 64000,
+  "auto_compact_window": 400000,
+  "counts": {
+    "total_dataset_tasks": 66,
+    "excluded_h100_gpu_tasks": 3,
+    "non_gpu_tasks": 63,
+    "completed_tasks": 61,
+    "passed": 12,
+    "failed_zero_reward": 48,
+    "harness_runtime_error": 1,
+    "stopped_early": 2
+  },
+  "rates": {
+    "passed_over_completed": 0.1967,
+    "passed_over_non_gpu": 0.1905,
+    "passed_over_full_66": 0.1818
+  },
+  "passed_tasks": [
+    "coq-block-bound",
+    "intrastat-meldung",
+    "layout-config-recreation2",
+    "mp-checkpoint-consolidation",
+    "mvcc-lsm-compaction",
+    "protein-autointerp-disulfide",
+    "risk-scorer-replay",
+    "shadow-relay",
+    "sound-change-cascade",
+    "telecom-entity-resolution",
+    "vpp-loss-divergence",
+    "wdm-design"
+  ],
+  "failed_tasks": [
+    "atrx-vep-crispr",
+    "batched-eval-parity",
+    "biped-contact-dynamics",
+    "bun-sourcemap-leak",
+    "cad-model",
+    "cargo-flight-dispatch",
+    "data-anonymization",
+    "distributed-dedup",
+    "embedding-drift-monitor",
+    "fin-saccr-rwa",
+    "foodstuff-beta-activity",
+    "formal-crypto",
+    "freecad-impeller",
+    "freecad-platform-drawing",
+    "freecad-spring-clip",
+    "freight-dispatch-shift",
+    "glycan-ms2-elucidation",
+    "gsea-proteomics",
+    "heat-pump-warranty",
+    "hof-topology-interpenetration",
+    "html-js-filter",
+    "interleaved-vigenere",
+    "ks-solver-cpp",
+    "kv-live-surgery",
+    "lake-temp-glm",
+    "legacy-utility-triage",
+    "live-database-cutover",
+    "medical-claims-processing",
+    "music-harmony",
+    "nextjs-performance",
+    "ontology-kg-querying",
+    "payments-pipeline-fix",
+    "photonic-waveguide-routing",
+    "pretrain-shard-corruption",
+    "production-planning",
+    "react-lead-form",
+    "retro-console-soc",
+    "roy-polymorph-cn",
+    "rs-archive-clone",
+    "satb-audio-transcription",
+    "session-window-debug",
+    "sglang-qwen-burst",
+    "takens-embedding-lean",
+    "uefi-bootkit",
+    "vba-userform-port",
+    "vf2-speedup-networkx",
+    "vllm-deepseek-streaming",
+    "wal-recovery-ordering"
+  ],
+  "exceptions": {
+    "OutputTokenExceededError": [
+      "photonic-waveguide-routing"
+    ],
+    "RuntimeError": [
+      "cumulative-layout-shift"
+    ],
+    "CancelledError": [
+      "ctr-optimization",
+      "layout-config-recreation"
+    ]
+  },
+  "excluded_h100_gpu_tasks": [
+    "fp8-rmsnorm-gemm",
+    "jax-speedrun-gpu",
+    "math-eval-grader"
+  ]
+}
