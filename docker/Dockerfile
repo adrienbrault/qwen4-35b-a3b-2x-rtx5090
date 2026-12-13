@@ -474,3 +474,24 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
       org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
       org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
       qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify"
+
+FROM r21 AS r22
+# r22 lossless overlay (generators/make_r22_overlay.py):
+#   1. Target & DFlash2 drafter mid-M Triton split-K plans (FLAN_R22_MIDM=1) for hc_up, sh_dn, gdn_qkvz,
+#      out_proj, qsa_qkv, sh_gu, and drafter linears at M=24..80 (preserving M=8/16 skinny plans).
+#   2. Zero-alloc fused cand_exchange (FLAN_COMPACT_FUSED=1): pre-allocated scratch buffers + inlined
+#      gather_draft_sampled, tail -1 fill, and get_num_sampled_and_rejected + launch_pdl=True.
+COPY overlay/r22/ /usr/local/share/flan-qwen4/r22/
+RUN cd /usr/local/lib/python3.14/dist-packages && S=/usr/local/share/flan-qwen4/r22 \
+    && while read -r h p; do install -m 0644 "$S/$p" "$p"; done < "$S/SHA256SUMS" \
+    && sha256sum -c "$S/SHA256SUMS" \
+    && python3 -c "import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" $(awk '{print $2}' "$S/SHA256SUMS") \
+    && grep -q "FLAN_R22_MIDM" vllm/models/qwen4_exp/nvidia/low_latency_gemm.py \
+    && grep -q "FLAN_COMPACT_FUSED" vllm/v1/worker/gpu/sample/cand_exchange.py \
+    && python3 -B -c "import vllm; print('vllm', vllm.__version__)"
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
+      org.opencontainers.image.version="r22" \
+      org.opencontainers.image.revision="168833ef852b30f3538f66f1fe6db8e7be633713" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
+      org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
+      qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify r22-midm r22-compact-fused"

@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r22",
+  "description": "Target & DFlash2 drafter mid-M Triton split-K + zero-alloc fused cand_exchange (3,010.9 floor@c16, 5,253.9 ceiling@c16, 84/84 gate)"
+}

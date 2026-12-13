@@ -120,6 +120,10 @@
     {
       "path": "docker/overlay/r21/SHA256SUMS",
       "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlay/r22/SHA256SUMS",
+      "spdx": "MIT"
     }
   ]
 }

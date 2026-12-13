@@ -1,0 +1,5 @@
+a4c1cb78eb0a752af6837000ae0a142417fa651a1f32cb8565e356dfee1ef2f4  vllm/model_executor/models/qwen3_dflash.py
+adc798ac57a876d5eaca58500c71489d2c9e8aa43228101f6a49c17b7c918e69  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py
+5275ecf0ff7646693c3ba94a5fa9098260ff9f4bbae4bc0a57eef13c049e1dec  vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+5c1572bfc237057c69547d756bbe923b7aabd2dff5209f7e446c04cc22a98a9f  vllm/v1/worker/gpu/model_runner.py
+c0076222d4093751f5d6eb69a8142d33d41abfb2f34d4fa580d71b5783b2afcc  vllm/v1/worker/gpu/sample/cand_exchange.py
