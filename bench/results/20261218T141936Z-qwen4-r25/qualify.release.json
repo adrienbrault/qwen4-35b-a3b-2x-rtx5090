@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r25",
+  "description": "vLLM main bbeefbde4d rebase (0.36.0rc1, flashinfer 0.7.7, humming-kernels 0.1.21.post1, #72349/#74677/#72290/#72950/#73348/#74881/#69873/#75342) + baked r24 & sparse-q (3,216,952 KV, 23,285.7 prefill@64k, 20,590.4 prefill@501k, 3,023.6 floor@c16, 2,928.7 floor-long@c16, 559.0 floor@c1, 84/84 gate)"
+}

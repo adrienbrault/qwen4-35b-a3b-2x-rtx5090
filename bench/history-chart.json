@@ -167,6 +167,16 @@
       "label": "r23",
       "source": "20261213T101640Z-qwen4-r23/qualify.json",
       "sha256": "sha256:c05dd4f5e839ba3850a440168e48549e1275a11cf7e02c9335175c66f3b5eff5"
+    },
+    {
+      "label": "r24",
+      "source": "20261213T152400Z-qwen4-r24/qualify.json",
+      "sha256": "sha256:3bb772693ec91086a227b097fc48910b5c8c895396be93e02469203ea4699854"
+    },
+    {
+      "label": "r25",
+      "source": "20261218T141936Z-qwen4-r25/qualify.json",
+      "sha256": "sha256:37bb5f79235999e8280bb09073f0c1c1a909429dfaf8ba59c8860f0293f7931b"
     }
   ]
 }

@@ -512,3 +512,51 @@ LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
       org.opencontainers.image.base.name="vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee" \
       org.opencontainers.image.base.digest="sha256:ad8a31ae5f661762bac846071dbb57cdc42a2b090b6adf3b3f470005031d41ca" \
       qwen4-35b-a3b.optional-overlays="ple-nospec qsa-cake qsa-bounded-topk dflash-hotvocab mamba-wait qwen4-tool-args r21-qsa-pdl r21-compact-verify r22-midm r22-compact-fused r23-shared-gate"
+
+# r25: vLLM main bbeefbde4d rebase (vllm 0.36.0rc1, flashinfer 0.7.7, humming-kernels 0.1.21.post1)
+# with all r4..r24 + sparse-q overlays baked in (self-contained, zero external mounts).
+FROM vllm/vllm-openai@sha256:2abda28d50bf84be954eb207cbe0f0bae70579b7c457761cdf0b4131b86e0c1e AS r25
+COPY overlay/r25/ /usr/local/share/flan-qwen4/r25/
+COPY overlay/r17/r10/pcie-ar-r9.json /usr/local/share/flan-qwen4/pcie-ar-r9.json
+COPY overlay/r17/bounded-topk-src/ /usr/local/share/flan-qwen4/bounded-topk-src/
+RUN S=/usr/local/share/flan-qwen4/r25 \
+    && (cd "$S" && sha256sum --quiet -c SHA256SUMS) \
+    && cp -a "$S/vllm/." /usr/local/lib/python3.14/dist-packages/vllm/ \
+    && python3 -IB -c "import sys,runpy; sys.path.insert(0,'/usr/local/share/flan-qwen4/bounded-topk-src'); sys.argv=['compile_topk.py','/tmp/btk']; runpy.run_path('/usr/local/share/flan-qwen4/bounded-topk-src/compile_topk.py',run_name='__main__')" \
+    && install -m 0755 /tmp/btk/flan_bounded_topk.so /usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/ops/flan_bounded_topk.so \
+    && rm -rf /tmp/btk \
+    && python3 -c "from torch.utils.cpp_extension import load; load(name='_flan_moe_align_256', sources=['$S/_flan_moe_align_256.cu'], extra_cuda_cflags=['-O3', '--use_fast_math', '-gencode=arch=compute_120a,code=sm_120a'], build_directory='/tmp/ma256', verbose=False)" \
+    && install -m 0755 /tmp/ma256/_flan_moe_align_256.so /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/_flan_moe_align_256.so \
+    && rm -rf /tmp/ma256 \
+    && grep -q "FLAN_MOE_ALIGN_256" /usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/moe_align_block_size.py \
+    && python3 -B -c "import vllm; print('vllm', vllm.__version__)"
+ENV FLAN_HC_SM120_TABLE=0 \
+    FLAN_CAND_SAMPLE=1 \
+    FLAN_DFLASH_QROWS=1 \
+    FLAN_SKINNY_DRAFTER=1 \
+    FLAN_CONV1D_BLOCK_N=1-2:32,4-4:64,16-16:128 \
+    FLAN_HUMMING_W13_NO_STREAM_K=1 \
+    FLAN_QWEN4_EFFORT_ALIASES=1 \
+    FLAN_QSA_BOUNDED_TOPK=1 \
+    FLAN_QSA_PERSISTENT_PROGS=2048 \
+    FLAN_COMPACT_VERIFY=1 \
+    FLAN_COMPACT_FUSED=1 \
+    FLAN_R22_MIDM=1 \
+    FLAN_FUSED_SHARED_GATE=1 \
+    FLAN_MOE_ALIGN_256=1 \
+    FLAN_R24_M8_TRITON=1 \
+    FLAN_GDN_SLOTS=1 \
+    FLAN_GDN_REPLAY=5-16 \
+    FLAN_GDN_REPLAY_TILES=2=8/1/1,3=8/1/1,4=8/1/1,5=8/1/1,6=8/1/1,8=8/1/1,10=8/1/1,12=8/1/1,16=8/1/3 \
+    FLAN_MAMBA_WAIT_INFLIGHT=1 \
+    FLAN_TRITON_WINDOW_SEG=1 \
+    FLAN_DFLASH_BATCH_KV=1 \
+    FLAN_DFLASH_WINDOW_SPLITS=1-2:16,3-8:8 \
+    FLAN_MAIN_VERIFY_GEMM=1 \
+    FLAN_PLE_NOSPEC=1 \
+    FLAN_QWEN4_PARSER_FIXES=1
+LABEL org.opencontainers.image.title="qwen4-35b-a3b-dflash2-main" \
+      org.opencontainers.image.version="r25" \
+      org.opencontainers.image.revision="bbeefbde4d0914d96e92674cce4458e0bcce4b22" \
+      org.opencontainers.image.base.name="vllm/vllm-openai:nightly-bbeefbde4d0914d96e92674cce4458e0bcce4b22" \
+      org.opencontainers.image.base.digest="sha256:2abda28d50bf84be954eb207cbe0f0bae70579b7c457761cdf0b4131b86e0c1e"

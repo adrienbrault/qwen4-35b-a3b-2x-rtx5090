@@ -1,10 +1,10 @@
-<svg data-source-sha256="spec=sha256:8f2a6b779048ee4e02fadde165348bbc942e52b9bfc08768d998ecc0a2d01f88 row1=sha256:7c1ec621e1a5c6e3946699814ebe92b61bfe1e6670983ffc0a851795b4ff2490 row2=sha256:19bc37482d0396830f91ab4367e532f8d786afe8a473f36e142a7e685bd66624 row3=sha256:5008058a73485ab3c73bdb57f66e276cb0b2fb6fb5b3b4ada710a0d0f7fe77b3 row4=sha256:6ecf0f28c678ae289179f5e9d8e2fbc4062d401352af439f56f3fad73a3b61d2 row5=sha256:a87b12de75cd2938dc41b47443557367e11ccf478120e7f9833ffd8167eaed28 row6=sha256:3de03f33382cadd8d94a90c0a79ade722bd47afd4da5b669bf18b4ac928418ea row6-boot=sha256:2445485f5bbe5621fcb7ffac6364a125eb29430760e60eeaff9828adeacda68a row7=sha256:b44ef1aa14a3931d71f7835a863df712fc3634236b20f8b4fcdec3b5825141cd row7-boot=sha256:2b82d76cb403f4e263ba84c74bfc79095e536e64a107e6f246244308af6b9915 row8=sha256:55e16f08b170dc6887ffc865bbdb8dc56c5c9ac568d95d6f7bfe48f4bbb0fb78 row8-boot=sha256:f16447ecf0ce39b52077d5fb404bf38f2ab36048c7339a1db99804128c88b14d row9=sha256:d88b3ff2c168553d52a1441da3d0a84592fff0a350f268221c92d70eef9deac3 row9-boot=sha256:e5ad90544bd8c00e30384fc99008093ca9e7dc6174314e6a21851a213d6c6dea row10=sha256:e6b70fdd008b0a920673abeebc2e3c28c7758610fde2fc86ca94550667936b56 row11=sha256:f9fbd3b20215207ed022d163796a1ecca6c262cd657c9e33c69d736477c8243a row12=sha256:a490b4058814313ca44461a50c7022105d327d04f83ad2b4b5424bffb1afe97b row12-kl=sha256:bd03cd33338b9fb03e808aa2d3dec784f552dc253549853fbcb9783dff538058 row13=sha256:a17a4d11043ca6147b001b91beba366a8f7d90fbc7a45f9ff7c8593f609b0268 row14=sha256:1911183392d6f9d3f0cbac848129497d2ccf31a81cbab0399457b81bc22c6a57 row14-kl=sha256:9a1358f86999d272127c7a60321292a1626b0d7c6ffb1d973741a4539fd9060f row15=sha256:e458c6995591d39b3265df1bbc549b969d3bb0e9332b9b2ea60557f1a4fdc80f row15-kl=sha256:33e453b3327d6ec8dfbd3ad5f3352b9cc0369597d76bfc287c5a4f1bde351237 row16=sha256:c4da1100e2e76aaf9ea1ea1aee0d783c930c3325de165f76ca4239a68cb62b4a row16-kl=sha256:5517b3ea51df5038b457eea9fca975ff830359c27f090bba4fcdcb76ea258151 row17=sha256:1ba20737431f60ff5249e93346fb76fd277e72f5ea7d9cba1cd6daa6c727753a row17-kl=sha256:2d7690be75a6f75cb56133be643bebc8f022b0bd91839c17c3cfc92ee3e676fc row18=sha256:68b162fb4f118764a967e81e10b37cba80f31480650d9d7218dbd1e2212c2b63 row18-kl=sha256:1701bfea4031fbe0f869d006852f387ae1363574d686d10622b09065ab3e8872 row19=sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb row20=sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32 row21=sha256:8383c22a4fbd05b27b25f79a684391fa9c269cd597b3ee049ffd06b90c6e347b row22=sha256:e74cc72fae7b5d9f570ac9fc1fb921cf5426258d689f4e37d9dcb4a7ec11b140 row23=sha256:af0bc8d5803b0ab53a96ad0d5904b63024b33e25d9f47990a18238bf2a050446 row24=sha256:c05dd4f5e839ba3850a440168e48549e1275a11cf7e02c9335175c66f3b5eff5" font-family="DejaVu Sans, Arial, sans-serif" height="900" role="img" viewBox="0 0 1280 720" width="1600" xmlns="http://www.w3.org/2000/svg">
-<title>Qwen4 serving history · 2 × RTX 5090</title>
+<svg data-source-sha256="row1=sha256:7c1ec621e1a5c6e3946699814ebe92b61bfe1e6670983ffc0a851795b4ff2490 row2=sha256:19bc37482d0396830f91ab4367e532f8d786afe8a473f36e142a7e685bd66624 row3=sha256:f683804ff4352446e04e4c0fc4e639f757700a5a4f453d99fddce97dab2f93b8 row4=sha256:5008058a73485ab3c73bdb57f66e276cb0b2fb6fb5b3b4ada710a0d0f7fe77b3 row5=sha256:6ecf0f28c678ae289179f5e9d8e2fbc4062d401352af439f56f3fad73a3b61d2 row6=sha256:a87b12de75cd2938dc41b47443557367e11ccf478120e7f9833ffd8167eaed28 row7=sha256:3de03f33382cadd8d94a90c0a79ade722bd47afd4da5b669bf18b4ac928418ea row8=sha256:6e5875e9ff0d8da6f749c1081ae907c0274f40e4d5673fa25ce098e62c4e24f4 row9=sha256:780cdeea75f727cfd386dad05b2cabee04d30e19504bdb3607a5ae7e8893fd89 row10=sha256:b44ef1aa14a3931d71f7835a863df712fc3634236b20f8b4fcdec3b5825141cd row11=sha256:03ce8972836b64024a2b1a04b366f78c3c34af90c5fef993574766830520651c row12=sha256:e76293e400c12fbe646f22de2ee423f884c8a35144338d3889231dde4a76b6a6 row13=sha256:c888a4c56fc3c123591242da25aeb18841f772c66223b969d3d13d20f618a0ce row14=sha256:13fc9df82cf990f013aec453d46cfad05a67ea86bd4a9b1c3cf393590cd404f3 row15=sha256:62673d55d58372c2623df7cdaf8627526383b0dd5d2a535b6be9b886a48066ab row16=sha256:55e16f08b170dc6887ffc865bbdb8dc56c5c9ac568d95d6f7bfe48f4bbb0fb78 row17=sha256:ff05128f4f0716d4b1705304f86592d74b8155a57064712893d420311eb433e4 row18=sha256:d88b3ff2c168553d52a1441da3d0a84592fff0a350f268221c92d70eef9deac3 row19=sha256:e6b70fdd008b0a920673abeebc2e3c28c7758610fde2fc86ca94550667936b56 row20=sha256:f9fbd3b20215207ed022d163796a1ecca6c262cd657c9e33c69d736477c8243a row21=sha256:a490b4058814313ca44461a50c7022105d327d04f83ad2b4b5424bffb1afe97b row22=sha256:a17a4d11043ca6147b001b91beba366a8f7d90fbc7a45f9ff7c8593f609b0268 row23=sha256:1911183392d6f9d3f0cbac848129497d2ccf31a81cbab0399457b81bc22c6a57 row24=sha256:e458c6995591d39b3265df1bbc549b969d3bb0e9332b9b2ea60557f1a4fdc80f row25=sha256:c4da1100e2e76aaf9ea1ea1aee0d783c930c3325de165f76ca4239a68cb62b4a row26=sha256:1ba20737431f60ff5249e93346fb76fd277e72f5ea7d9cba1cd6daa6c727753a row27=sha256:68b162fb4f118764a967e81e10b37cba80f31480650d9d7218dbd1e2212c2b63 row28=sha256:cff13927d6a1120940b79872205a3160fa080b624a9dce48b50104a974c24dcb row29=sha256:ccee1fb77e970e8875fa25bdab35717a50a91df54774ebace5479ed01ec7ef32 row30=sha256:8383c22a4fbd05b27b25f79a684391fa9c269cd597b3ee049ffd06b90c6e347b row31=sha256:e74cc72fae7b5d9f570ac9fc1fb921cf5426258d689f4e37d9dcb4a7ec11b140 row32=sha256:af0bc8d5803b0ab53a96ad0d5904b63024b33e25d9f47990a18238bf2a050446 row33=sha256:c05dd4f5e839ba3850a440168e48549e1275a11cf7e02c9335175c66f3b5eff5 row34=sha256:3bb772693ec91086a227b097fc48910b5c8c895396be93e02469203ea4699854 row35=sha256:37bb5f79235999e8280bb09073f0c1c1a909429dfaf8ba59c8860f0293f7931b" font-family="DejaVu Sans, Arial, sans-serif" height="900" role="img" viewBox="0 0 1280 720" width="1600" xmlns="http://www.w3.org/2000/svg">
+<title>Qualification runs</title>
 <desc>Release measurements in chronological order. Each data point has an exact-value tooltip.</desc>
 <rect fill="#0e151f" height="100%" width="100%"/>
-<text fill="#f0f3f6" font-size="31" font-weight="700" x="18" y="37">Qwen4 serving history · 2 × RTX 5090</text>
-<text fill="#afc0d3" font-size="14" x="18" y="62">24 measurements  ·  2026-12-05 – 2026-12-13 UTC</text>
-<text fill="#f0f3f6" font-size="14" font-weight="700" text-anchor="end" x="1262" y="62">Latest values · r23</text>
+<text fill="#f0f3f6" font-size="31" font-weight="700" x="18" y="37">Qualification runs</text>
+<text fill="#afc0d3" font-size="14" x="18" y="62">35 measurements  ·  2026-12-05 – 2026-12-18 UTC</text>
+<text fill="#f0f3f6" font-size="14" font-weight="700" text-anchor="end" x="1262" y="62">Latest values · r25</text>
 <g>
 <rect fill="#151f2c" height="268.32" rx="12" stroke="#293649" width="1244" x="18" y="78"/>
 <text fill="#f0f3f6" font-size="24" font-weight="700" x="38" y="107">Per-stream decode</text>
@@ -12,754 +12,883 @@
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="1090.5" y1="320.3" y2="320.3"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="323.8">0</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="1090.5" y1="279" y2="279"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="282.5">200</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="282.5">250</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="1090.5" y1="237.7" y2="237.7"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="241.2">400</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="241.2">500</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="1090.5" y1="196.3" y2="196.3"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="199.8">600</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="199.8">750</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="1090.5" y1="155" y2="155"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="158.5">800</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="338.3">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="161.5" y="338.3">r4</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="250" y="338.3">r6</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="294.2" y="338.3">r7</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="382.7" y="338.3">r9</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="471.2" y="338.3">r11</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="559.6" y="338.3">r12</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="603.9" y="338.3">r13</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="692.3" y="338.3">r15</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="780.8" y="338.3">r17-main</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="869.3" y="338.3">r18</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="913.5" y="338.3">r19</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1002" y="338.3">r21</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1090.5" y="338.3">r23</text>
-<text fill="#f2c487" font-size="12" x="73" y="147">Mixed prompts</text>
-<text fill="#f2c487" font-size="12" x="501.3" y="147">Writing and reasoning prompts only</text>
-<text fill="#f2c487" font-size="12" x="855.2" y="147">Writing and reasoning prompts only</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="493.3" x2="493.3" y1="155" y2="320.3">
-<title>Writing and reasoning prompts only</title>
-</line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="485.77173913043475" y="155"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="493.3" y="166.5">2</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="847.2" x2="847.2" y1="155" y2="320.3">
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="158.5">1k</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="338.3">2026-12-05</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="162.8" y="338.3">r4</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="222.6" y="338.3">r6</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="312.4" y="338.3">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="372.3" y="338.3">r7</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="462" y="338.3">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="551.8" y="338.3">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="611.7" y="338.3">r11</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="701.5" y="338.3">r13</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="791.2" y="338.3">r16</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="851.1" y="338.3">r17</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="940.9" y="338.3">r20</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1000.7" y="338.3">r22</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1090.5" y="338.3">r25</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="866.1" x2="866.1" y1="155" y2="320.3">
 <title>Recorded benchmark workload changed</title>
 </line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="839.6847826086957" y="155"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="847.2" y="166.5">4</text>
-<circle cx="73" cy="236.2" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>Day 0 · 2026-12-05 UTC · Per-stream decode c1: 406.978 · Mixed prompts</title>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="858.5514705882354" y="155"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="866.1" y="166.5">2</text>
+<circle cx="73" cy="253" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c1: 406.978</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="73" x2="117.2" y1="236.2" y2="222.4"/>
-<circle cx="117.2" cy="222.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Per-stream decode c1: 473.644 · Mixed prompts</title>
+<circle cx="102.9" cy="242" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c1: 473.644</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="117.2" x2="161.5" y1="222.4" y2="193.9"/>
-<circle cx="161.5" cy="193.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Per-stream decode c1: 611.998 · Mixed prompts</title>
+<circle cx="132.9" cy="212.3" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 653.552</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="161.5" x2="205.7" y1="193.9" y2="205.7"/>
-<circle cx="205.7" cy="205.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Per-stream decode c1: 554.838 · Mixed prompts</title>
+<circle cx="162.8" cy="219.1" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Per-stream decode c1: 611.998</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="205.7" x2="250" y1="205.7" y2="200.5"/>
-<circle cx="250" cy="200.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Per-stream decode c1: 580.062 · Mixed prompts</title>
+<circle cx="192.7" cy="228.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Per-stream decode c1: 554.838</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="250" x2="294.2" y1="200.5" y2="188.9"/>
-<circle cx="294.2" cy="188.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Per-stream decode c1: 635.802 · Mixed prompts</title>
+<circle cx="222.6" cy="224.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Per-stream decode c1: 580.062</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="294.2" x2="338.4" y1="188.9" y2="204"/>
-<circle cx="338.4" cy="204" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Per-stream decode c1: 562.855 · Mixed prompts</title>
+<circle cx="252.6" cy="215.2" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c1: 635.802</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="338.4" x2="382.7" y1="204" y2="189.1"/>
-<circle cx="382.7" cy="189.1" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Per-stream decode c1: 634.827 · Mixed prompts</title>
+<circle cx="282.5" cy="232.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 530.39</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="382.7" x2="426.9" y1="189.1" y2="181.2"/>
-<circle cx="426.9" cy="181.2" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Per-stream decode c1: 673.333 · Mixed prompts</title>
+<circle cx="312.4" cy="225.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 572.62</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="426.9" x2="471.2" y1="181.2" y2="194.7"/>
-<circle cx="471.2" cy="194.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c1: 607.972 · Mixed prompts</title>
+<circle cx="342.3" cy="227.3" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Per-stream decode c1: 562.855</title>
 </circle>
-<circle cx="515.4" cy="220.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c1: 480.944 · Writing and reasoning prompts only</title>
+<circle cx="372.3" cy="218.1" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c1: 618.475</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="515.4" x2="559.6" y1="220.9" y2="217.9"/>
-<circle cx="559.6" cy="217.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Per-stream decode c1: 495.782 · Writing and reasoning prompts only</title>
+<circle cx="402.2" cy="185.3" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 816.521</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="559.6" x2="603.9" y1="217.9" y2="217.9"/>
-<circle cx="603.9" cy="217.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Per-stream decode c1: 495.651 · Writing and reasoning prompts only</title>
+<circle cx="432.1" cy="220" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 606.735</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="603.9" x2="648.1" y1="217.9" y2="215.9"/>
-<circle cx="648.1" cy="215.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Per-stream decode c1: 505.321 · Writing and reasoning prompts only</title>
+<circle cx="462" cy="223.8" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 584.01</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="648.1" x2="692.3" y1="215.9" y2="214.6"/>
-<circle cx="692.3" cy="214.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Per-stream decode c1: 511.686 · Writing and reasoning prompts only</title>
+<circle cx="492" cy="216.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 625.849</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="692.3" x2="736.6" y1="214.6" y2="220.5"/>
-<circle cx="736.6" cy="220.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Per-stream decode c1: 482.944 · Writing and reasoning prompts only</title>
+<circle cx="521.9" cy="215.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Per-stream decode c1: 634.827</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="736.6" x2="780.8" y1="220.5" y2="215.5"/>
-<circle cx="780.8" cy="215.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Per-stream decode c1: 507.32 · Writing and reasoning prompts only</title>
+<circle cx="551.8" cy="196.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c1: 747.835</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="780.8" x2="825.1" y1="215.5" y2="221.9"/>
-<circle cx="825.1" cy="221.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Per-stream decode c1: 476.484 · Writing and reasoning prompts only</title>
+<circle cx="581.8" cy="209" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Per-stream decode c1: 673.333</title>
 </circle>
-<circle cx="869.3" cy="213.2" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Per-stream decode c1: 518.224 · Writing and reasoning prompts only</title>
+<circle cx="611.7" cy="219.8" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c1: 607.972</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="869.3" x2="913.5" y1="213.2" y2="220.6"/>
-<circle cx="913.5" cy="220.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c1: 482.329 · Writing and reasoning prompts only</title>
+<circle cx="641.6" cy="240.8" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c1: 480.944</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="913.5" x2="957.8" y1="220.6" y2="215.5"/>
-<circle cx="957.8" cy="215.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Per-stream decode c1: 507.126 · Writing and reasoning prompts only</title>
+<circle cx="671.5" cy="238.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Per-stream decode c1: 495.782</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="957.8" x2="1002" y1="215.5" y2="217.3"/>
-<circle cx="1002" cy="217.3" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Per-stream decode c1: 498.358 · Writing and reasoning prompts only</title>
+<circle cx="701.5" cy="238.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Per-stream decode c1: 495.651</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="1002" x2="1046.3" y1="217.3" y2="206.7"/>
-<circle cx="1046.3" cy="206.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Per-stream decode c1: 550.048 · Writing and reasoning prompts only</title>
+<circle cx="731.4" cy="236.8" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Per-stream decode c1: 505.321</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.8" x1="1046.3" x2="1090.5" y1="206.7" y2="208.5"/>
-<circle cx="1090.5" cy="208.5" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Per-stream decode c1: 540.999 · Writing and reasoning prompts only</title>
+<circle cx="761.3" cy="235.7" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Per-stream decode c1: 511.686</title>
 </circle>
-<circle cx="73" cy="264.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>Day 0 · 2026-12-05 UTC · Per-stream decode c4: 270.514 · Mixed prompts</title>
+<circle cx="791.2" cy="240.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Per-stream decode c1: 482.944</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="73" x2="117.2" y1="264.4" y2="253.3"/>
-<circle cx="117.2" cy="253.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Per-stream decode c4: 324.18 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="791.2" x2="821.2" y1="240.5" y2="236.4"/>
+<circle cx="821.2" cy="236.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Per-stream decode c1: 507.32</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="117.2" x2="161.5" y1="253.3" y2="250.7"/>
-<circle cx="161.5" cy="250.7" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Per-stream decode c4: 337.103 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="821.2" x2="851.1" y1="236.4" y2="241.5"/>
+<circle cx="851.1" cy="241.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Per-stream decode c1: 476.484</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="161.5" x2="205.7" y1="250.7" y2="248.1"/>
-<circle cx="205.7" cy="248.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Per-stream decode c4: 349.621 · Mixed prompts</title>
+<circle cx="881" cy="234.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Per-stream decode c1: 518.224</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="205.7" x2="250" y1="248.1" y2="235.4"/>
-<circle cx="250" cy="235.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Per-stream decode c4: 410.786 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="881" x2="910.9" y1="234.6" y2="240.6"/>
+<circle cx="910.9" cy="240.6" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Per-stream decode c1: 482.329</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="250" x2="294.2" y1="235.4" y2="230.4"/>
-<circle cx="294.2" cy="230.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Per-stream decode c4: 434.897 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="910.9" x2="940.9" y1="240.6" y2="236.5"/>
+<circle cx="940.9" cy="236.5" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Per-stream decode c1: 507.126</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="294.2" x2="338.4" y1="230.4" y2="237.2"/>
-<circle cx="338.4" cy="237.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Per-stream decode c4: 402.165 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="940.9" x2="970.8" y1="236.5" y2="237.9"/>
+<circle cx="970.8" cy="237.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Per-stream decode c1: 498.358</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="338.4" x2="382.7" y1="237.2" y2="242.5"/>
-<circle cx="382.7" cy="242.5" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Per-stream decode c4: 376.593 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="970.8" x2="1000.7" y1="237.9" y2="229.4"/>
+<circle cx="1000.7" cy="229.4" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Per-stream decode c1: 550.048</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="382.7" x2="426.9" y1="242.5" y2="237.1"/>
-<circle cx="426.9" cy="237.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Per-stream decode c4: 402.902 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="1000.7" x2="1030.6" y1="229.4" y2="230.9"/>
+<circle cx="1030.6" cy="230.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Per-stream decode c1: 540.999</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="426.9" x2="471.2" y1="237.1" y2="243.3"/>
-<circle cx="471.2" cy="243.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c4: 372.832 · Mixed prompts</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="1030.6" x2="1060.6" y1="230.9" y2="230.9"/>
+<circle cx="1060.6" cy="230.9" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Per-stream decode c1: 541.109</title>
 </circle>
-<circle cx="515.4" cy="253.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c4: 324.922 · Writing and reasoning prompts only</title>
+<line stroke="#65dfc5" stroke-width="2.8" x1="1060.6" x2="1090.5" y1="230.9" y2="232.2"/>
+<circle cx="1090.5" cy="232.2" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Per-stream decode c1: 532.982</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="515.4" x2="559.6" y1="253.2" y2="250.9"/>
-<circle cx="559.6" cy="250.9" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Per-stream decode c4: 335.868 · Writing and reasoning prompts only</title>
+<circle cx="73" cy="275.6" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c4: 270.514</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="559.6" x2="603.9" y1="250.9" y2="249.4"/>
-<circle cx="603.9" cy="249.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Per-stream decode c4: 343.059 · Writing and reasoning prompts only</title>
+<circle cx="102.9" cy="266.7" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c4: 324.18</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="603.9" x2="648.1" y1="249.4" y2="251.9"/>
-<circle cx="648.1" cy="251.9" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Per-stream decode c4: 331.214 · Writing and reasoning prompts only</title>
+<circle cx="132.9" cy="263" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 346.857</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="648.1" x2="692.3" y1="251.9" y2="256.4"/>
-<circle cx="692.3" cy="256.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Per-stream decode c4: 309.311 · Writing and reasoning prompts only</title>
+<circle cx="162.8" cy="264.6" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Per-stream decode c4: 337.103</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="692.3" x2="736.6" y1="256.4" y2="253.4"/>
-<circle cx="736.6" cy="253.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Per-stream decode c4: 323.76 · Writing and reasoning prompts only</title>
+<circle cx="192.7" cy="262.5" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Per-stream decode c4: 349.621</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="736.6" x2="780.8" y1="253.4" y2="252.1"/>
-<circle cx="780.8" cy="252.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Per-stream decode c4: 330.323 · Writing and reasoning prompts only</title>
+<circle cx="222.6" cy="252.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Per-stream decode c4: 410.786</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="780.8" x2="825.1" y1="252.1" y2="256.5"/>
-<circle cx="825.1" cy="256.5" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Per-stream decode c4: 308.944 · Writing and reasoning prompts only</title>
+<circle cx="252.6" cy="248.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c4: 434.897</title>
 </circle>
-<circle cx="869.3" cy="255.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Per-stream decode c4: 315.804 · Writing and reasoning prompts only</title>
+<circle cx="282.5" cy="256.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 387.592</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="869.3" x2="913.5" y1="255.1" y2="252.4"/>
-<circle cx="913.5" cy="252.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c4: 328.617 · Writing and reasoning prompts only</title>
+<circle cx="312.4" cy="256.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 384.08</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="913.5" x2="957.8" y1="252.4" y2="250.4"/>
-<circle cx="957.8" cy="250.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Per-stream decode c4: 338.433 · Writing and reasoning prompts only</title>
+<circle cx="342.3" cy="253.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Per-stream decode c4: 402.165</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="957.8" x2="1002" y1="250.4" y2="246.8"/>
-<circle cx="1002" cy="246.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Per-stream decode c4: 355.729 · Writing and reasoning prompts only</title>
+<circle cx="372.3" cy="255.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c4: 390.13</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="1002" x2="1046.3" y1="246.8" y2="249.2"/>
-<circle cx="1046.3" cy="249.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Per-stream decode c4: 344.156 · Writing and reasoning prompts only</title>
+<circle cx="402.2" cy="257" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 382.77</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.8" x1="1046.3" x2="1090.5" y1="249.2" y2="252.7"/>
-<circle cx="1090.5" cy="252.7" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Per-stream decode c4: 327.306 · Writing and reasoning prompts only</title>
+<circle cx="432.1" cy="255.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 393.087</title>
 </circle>
-<circle cx="73" cy="278.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>Day 0 · 2026-12-05 UTC · Per-stream decode c8: 204.357 · Mixed prompts</title>
+<circle cx="462" cy="256.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 387.252</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="73" x2="117.2" y1="278.1" y2="270.7"/>
-<circle cx="117.2" cy="270.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Per-stream decode c8: 239.944 · Mixed prompts</title>
+<circle cx="492" cy="253.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 404.489</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="117.2" x2="161.5" y1="270.7" y2="262.9"/>
-<circle cx="161.5" cy="262.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Per-stream decode c8: 277.655 · Mixed prompts</title>
+<circle cx="521.9" cy="258.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Per-stream decode c4: 376.593</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="161.5" x2="205.7" y1="262.9" y2="265.7"/>
-<circle cx="205.7" cy="265.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Per-stream decode c8: 264.505 · Mixed prompts</title>
+<circle cx="551.8" cy="252.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c4: 412.011</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="205.7" x2="250" y1="265.7" y2="262.6"/>
-<circle cx="250" cy="262.6" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Per-stream decode c8: 279.397 · Mixed prompts</title>
+<circle cx="581.8" cy="253.7" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Per-stream decode c4: 402.902</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="250" x2="294.2" y1="262.6" y2="261"/>
-<circle cx="294.2" cy="261" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Per-stream decode c8: 287.015 · Mixed prompts</title>
+<circle cx="611.7" cy="258.7" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c4: 372.832</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="294.2" x2="338.4" y1="261" y2="255.9"/>
-<circle cx="338.4" cy="255.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Per-stream decode c8: 311.936 · Mixed prompts</title>
+<circle cx="641.6" cy="266.6" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c4: 324.922</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="338.4" x2="382.7" y1="255.9" y2="257.9"/>
-<circle cx="382.7" cy="257.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Per-stream decode c8: 301.832 · Mixed prompts</title>
+<circle cx="671.5" cy="264.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Per-stream decode c4: 335.868</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="382.7" x2="426.9" y1="257.9" y2="256.8"/>
-<circle cx="426.9" cy="256.8" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Per-stream decode c8: 307.547 · Mixed prompts</title>
+<circle cx="701.5" cy="263.6" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Per-stream decode c4: 343.059</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="426.9" x2="471.2" y1="256.8" y2="257.9"/>
-<circle cx="471.2" cy="257.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c8: 301.938 · Mixed prompts</title>
+<circle cx="731.4" cy="265.6" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Per-stream decode c4: 331.214</title>
 </circle>
-<circle cx="515.4" cy="266.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c8: 260.362 · Writing and reasoning prompts only</title>
+<circle cx="761.3" cy="269.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Per-stream decode c4: 309.311</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="515.4" x2="559.6" y1="266.5" y2="265.9"/>
-<circle cx="559.6" cy="265.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Per-stream decode c8: 263.369 · Writing and reasoning prompts only</title>
+<circle cx="791.2" cy="266.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Per-stream decode c4: 323.76</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="559.6" x2="603.9" y1="265.9" y2="264.5"/>
-<circle cx="603.9" cy="264.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Per-stream decode c8: 269.912 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="791.2" x2="821.2" y1="266.8" y2="265.7"/>
+<circle cx="821.2" cy="265.7" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Per-stream decode c4: 330.323</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="603.9" x2="648.1" y1="264.5" y2="265.1"/>
-<circle cx="648.1" cy="265.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Per-stream decode c8: 266.995 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="821.2" x2="851.1" y1="265.7" y2="269.2"/>
+<circle cx="851.1" cy="269.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Per-stream decode c4: 308.944</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="648.1" x2="692.3" y1="265.1" y2="269.1"/>
-<circle cx="692.3" cy="269.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Per-stream decode c8: 247.792 · Writing and reasoning prompts only</title>
+<circle cx="881" cy="268.1" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Per-stream decode c4: 315.804</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="692.3" x2="736.6" y1="269.1" y2="265"/>
-<circle cx="736.6" cy="265" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Per-stream decode c8: 267.664 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="881" x2="910.9" y1="268.1" y2="266"/>
+<circle cx="910.9" cy="266" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Per-stream decode c4: 328.617</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="736.6" x2="780.8" y1="265" y2="268.5"/>
-<circle cx="780.8" cy="268.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Per-stream decode c8: 250.8 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="910.9" x2="940.9" y1="266" y2="264.4"/>
+<circle cx="940.9" cy="264.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Per-stream decode c4: 338.433</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="780.8" x2="825.1" y1="268.5" y2="266.6"/>
-<circle cx="825.1" cy="266.6" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Per-stream decode c8: 259.929 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="940.9" x2="970.8" y1="264.4" y2="261.5"/>
+<circle cx="970.8" cy="261.5" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Per-stream decode c4: 355.729</title>
 </circle>
-<circle cx="869.3" cy="269.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Per-stream decode c8: 247.487 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="970.8" x2="1000.7" y1="261.5" y2="263.4"/>
+<circle cx="1000.7" cy="263.4" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Per-stream decode c4: 344.156</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="869.3" x2="913.5" y1="269.2" y2="264.5"/>
-<circle cx="913.5" cy="264.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c8: 270.274 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="1000.7" x2="1030.6" y1="263.4" y2="266.2"/>
+<circle cx="1030.6" cy="266.2" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Per-stream decode c4: 327.306</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="913.5" x2="957.8" y1="264.5" y2="267.7"/>
-<circle cx="957.8" cy="267.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Per-stream decode c8: 254.692 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="1030.6" x2="1060.6" y1="266.2" y2="266.3"/>
+<circle cx="1060.6" cy="266.3" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Per-stream decode c4: 326.726</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="957.8" x2="1002" y1="267.7" y2="266.2"/>
-<circle cx="1002" cy="266.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Per-stream decode c8: 261.776 · Writing and reasoning prompts only</title>
+<line stroke="#8db7ff" stroke-width="2.8" x1="1060.6" x2="1090.5" y1="266.3" y2="262"/>
+<circle cx="1090.5" cy="262" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Per-stream decode c4: 352.954</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="1002" x2="1046.3" y1="266.2" y2="267"/>
-<circle cx="1046.3" cy="267" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Per-stream decode c8: 257.936 · Writing and reasoning prompts only</title>
+<circle cx="73" cy="286.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c8: 204.357</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.8" x1="1046.3" x2="1090.5" y1="267" y2="266.6"/>
-<circle cx="1090.5" cy="266.6" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Per-stream decode c8: 260.011 · Writing and reasoning prompts only</title>
+<circle cx="102.9" cy="280.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c8: 239.944</title>
 </circle>
-<circle cx="117.2" cy="283.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Per-stream decode c16: 176.346 · Mixed prompts</title>
+<circle cx="132.9" cy="278.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 255.569</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="117.2" x2="161.5" y1="283.9" y2="277.5"/>
-<circle cx="161.5" cy="277.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Per-stream decode c16: 207.346 · Mixed prompts</title>
+<circle cx="162.8" cy="274.4" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Per-stream decode c8: 277.655</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="161.5" x2="205.7" y1="277.5" y2="283.4"/>
-<circle cx="205.7" cy="283.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Per-stream decode c16: 178.862 · Mixed prompts</title>
+<circle cx="192.7" cy="276.6" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Per-stream decode c8: 264.505</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="205.7" x2="250" y1="283.4" y2="279.5"/>
-<circle cx="250" cy="279.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Per-stream decode c16: 197.774 · Mixed prompts</title>
+<circle cx="222.6" cy="274.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Per-stream decode c8: 279.397</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="250" x2="294.2" y1="279.5" y2="276.8"/>
-<circle cx="294.2" cy="276.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Per-stream decode c16: 210.787 · Mixed prompts</title>
+<circle cx="252.6" cy="272.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c8: 287.015</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="294.2" x2="338.4" y1="276.8" y2="274"/>
-<circle cx="338.4" cy="274" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Per-stream decode c16: 224.186 · Mixed prompts</title>
+<circle cx="282.5" cy="269.3" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 308.399</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="338.4" x2="382.7" y1="274" y2="273.9"/>
-<circle cx="382.7" cy="273.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Per-stream decode c16: 224.421 · Mixed prompts</title>
+<circle cx="312.4" cy="270.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 299.064</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="382.7" x2="426.9" y1="273.9" y2="276"/>
-<circle cx="426.9" cy="276" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Per-stream decode c16: 214.233 · Mixed prompts</title>
+<circle cx="342.3" cy="268.8" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Per-stream decode c8: 311.936</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="426.9" x2="471.2" y1="276" y2="273.4"/>
-<circle cx="471.2" cy="273.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c16: 226.872 · Mixed prompts</title>
+<circle cx="372.3" cy="269.8" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c8: 305.833</title>
 </circle>
-<circle cx="515.4" cy="283.3" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Per-stream decode c16: 178.973 · Writing and reasoning prompts only</title>
+<circle cx="402.2" cy="270.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 303.278</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="515.4" x2="559.6" y1="283.3" y2="283.4"/>
-<circle cx="559.6" cy="283.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Per-stream decode c16: 178.848 · Writing and reasoning prompts only</title>
+<circle cx="432.1" cy="269.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 309.486</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="559.6" x2="603.9" y1="283.4" y2="281.9"/>
-<circle cx="603.9" cy="281.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Per-stream decode c16: 185.981 · Writing and reasoning prompts only</title>
+<circle cx="462" cy="272.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 287.901</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="603.9" x2="648.1" y1="281.9" y2="283.4"/>
-<circle cx="648.1" cy="283.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Per-stream decode c16: 178.487 · Writing and reasoning prompts only</title>
+<circle cx="492" cy="271.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 293.119</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="648.1" x2="692.3" y1="283.4" y2="283.4"/>
-<circle cx="692.3" cy="283.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Per-stream decode c16: 178.48 · Writing and reasoning prompts only</title>
+<circle cx="521.9" cy="270.4" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Per-stream decode c8: 301.832</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="692.3" x2="736.6" y1="283.4" y2="284.2"/>
-<circle cx="736.6" cy="284.2" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Per-stream decode c16: 174.59 · Writing and reasoning prompts only</title>
+<circle cx="551.8" cy="268.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c8: 312.142</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="736.6" x2="780.8" y1="284.2" y2="284.7"/>
-<circle cx="780.8" cy="284.7" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Per-stream decode c16: 172.448 · Writing and reasoning prompts only</title>
+<circle cx="581.8" cy="269.5" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Per-stream decode c8: 307.547</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="780.8" x2="825.1" y1="284.7" y2="284"/>
-<circle cx="825.1" cy="284" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Per-stream decode c16: 175.542 · Writing and reasoning prompts only</title>
+<circle cx="611.7" cy="270.4" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c8: 301.938</title>
 </circle>
-<circle cx="869.3" cy="284.7" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Per-stream decode c16: 172.181 · Writing and reasoning prompts only</title>
+<circle cx="641.6" cy="277.3" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c8: 260.362</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="869.3" x2="913.5" y1="284.7" y2="283"/>
-<circle cx="913.5" cy="283" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Per-stream decode c16: 180.699 · Writing and reasoning prompts only</title>
+<circle cx="671.5" cy="276.8" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Per-stream decode c8: 263.369</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="913.5" x2="957.8" y1="283" y2="284.5"/>
-<circle cx="957.8" cy="284.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Per-stream decode c16: 173.424 · Writing and reasoning prompts only</title>
+<circle cx="701.5" cy="275.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Per-stream decode c8: 269.912</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="957.8" x2="1002" y1="284.5" y2="283.5"/>
-<circle cx="1002" cy="283.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Per-stream decode c16: 178.027 · Writing and reasoning prompts only</title>
+<circle cx="731.4" cy="276.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Per-stream decode c8: 266.995</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="1002" x2="1046.3" y1="283.5" y2="281.9"/>
-<circle cx="1046.3" cy="281.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Per-stream decode c16: 185.749 · Writing and reasoning prompts only</title>
+<circle cx="761.3" cy="279.4" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Per-stream decode c8: 247.792</title>
 </circle>
-<line stroke="#d5a5f5" stroke-width="2.8" x1="1046.3" x2="1090.5" y1="281.9" y2="282.6"/>
-<circle cx="1090.5" cy="282.6" fill="#d5a5f5" r="4" stroke="#d5a5f5" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Per-stream decode c16: 182.437 · Writing and reasoning prompts only</title>
+<circle cx="791.2" cy="276.1" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Per-stream decode c8: 267.664</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="208.5" y2="208.5"/>
-<text fill="#65dfc5" font-size="15" font-weight="700" x="1107.5" y="213.5">1 stream · 541</text>
-<line stroke="#8db7ff" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="252.7" y2="252.7"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="1107.5" y="257.7">4 streams · 327</text>
-<line stroke="#ffbd77" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="266.6" y2="269.7"/>
-<text fill="#ffbd77" font-size="15" font-weight="700" x="1107.5" y="274.7">8 streams · 260</text>
-<line stroke="#d5a5f5" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="282.6" y2="286.7"/>
-<text fill="#d5a5f5" font-size="15" font-weight="700" x="1107.5" y="291.7">16 streams · 182</text>
+<line stroke="#ffbd77" stroke-width="2.8" x1="791.2" x2="821.2" y1="276.1" y2="278.9"/>
+<circle cx="821.2" cy="278.9" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Per-stream decode c8: 250.8</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="821.2" x2="851.1" y1="278.9" y2="277.3"/>
+<circle cx="851.1" cy="277.3" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Per-stream decode c8: 259.929</title>
+</circle>
+<circle cx="881" cy="279.4" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Per-stream decode c8: 247.487</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="881" x2="910.9" y1="279.4" y2="275.6"/>
+<circle cx="910.9" cy="275.6" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Per-stream decode c8: 270.274</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="910.9" x2="940.9" y1="275.6" y2="278.2"/>
+<circle cx="940.9" cy="278.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Per-stream decode c8: 254.692</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="940.9" x2="970.8" y1="278.2" y2="277"/>
+<circle cx="970.8" cy="277" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Per-stream decode c8: 261.776</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="970.8" x2="1000.7" y1="277" y2="277.7"/>
+<circle cx="1000.7" cy="277.7" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Per-stream decode c8: 257.936</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="1000.7" x2="1030.6" y1="277.7" y2="277.3"/>
+<circle cx="1030.6" cy="277.3" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Per-stream decode c8: 260.011</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="1030.6" x2="1060.6" y1="277.3" y2="275.2"/>
+<circle cx="1060.6" cy="275.2" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Per-stream decode c8: 272.681</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="1060.6" x2="1090.5" y1="275.2" y2="275.5"/>
+<circle cx="1090.5" cy="275.5" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Per-stream decode c8: 271.032</title>
+</circle>
+<circle cx="102.9" cy="291.2" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Per-stream decode c16: 176.346</title>
+</circle>
+<circle cx="132.9" cy="286.3" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 206.035</title>
+</circle>
+<circle cx="162.8" cy="286" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Per-stream decode c16: 207.346</title>
+</circle>
+<circle cx="192.7" cy="290.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Per-stream decode c16: 178.862</title>
+</circle>
+<circle cx="222.6" cy="287.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Per-stream decode c16: 197.774</title>
+</circle>
+<circle cx="252.6" cy="285.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c16: 210.787</title>
+</circle>
+<circle cx="282.5" cy="284.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 216.734</title>
+</circle>
+<circle cx="312.4" cy="286.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 203.976</title>
+</circle>
+<circle cx="342.3" cy="283.3" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Per-stream decode c16: 224.186</title>
+</circle>
+<circle cx="372.3" cy="285.7" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Per-stream decode c16: 209.271</title>
+</circle>
+<circle cx="402.2" cy="282.7" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 227.783</title>
+</circle>
+<circle cx="432.1" cy="283.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 222.291</title>
+</circle>
+<circle cx="462" cy="283.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 222.898</title>
+</circle>
+<circle cx="492" cy="284" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 219.912</title>
+</circle>
+<circle cx="521.9" cy="283.2" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Per-stream decode c16: 224.421</title>
+</circle>
+<circle cx="551.8" cy="285.1" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Per-stream decode c16: 213.121</title>
+</circle>
+<circle cx="581.8" cy="284.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Per-stream decode c16: 214.233</title>
+</circle>
+<circle cx="611.7" cy="282.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c16: 226.872</title>
+</circle>
+<circle cx="641.6" cy="290.7" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Per-stream decode c16: 178.973</title>
+</circle>
+<circle cx="671.5" cy="290.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Per-stream decode c16: 178.848</title>
+</circle>
+<circle cx="701.5" cy="289.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Per-stream decode c16: 185.981</title>
+</circle>
+<circle cx="731.4" cy="290.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Per-stream decode c16: 178.487</title>
+</circle>
+<circle cx="761.3" cy="290.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Per-stream decode c16: 178.48</title>
+</circle>
+<circle cx="791.2" cy="291.5" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Per-stream decode c16: 174.59</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="791.2" x2="821.2" y1="291.5" y2="291.8"/>
+<circle cx="821.2" cy="291.8" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Per-stream decode c16: 172.448</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="821.2" x2="851.1" y1="291.8" y2="291.3"/>
+<circle cx="851.1" cy="291.3" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Per-stream decode c16: 175.542</title>
+</circle>
+<circle cx="881" cy="291.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Per-stream decode c16: 172.181</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="881" x2="910.9" y1="291.9" y2="290.4"/>
+<circle cx="910.9" cy="290.4" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Per-stream decode c16: 180.699</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="910.9" x2="940.9" y1="290.4" y2="291.6"/>
+<circle cx="940.9" cy="291.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Per-stream decode c16: 173.424</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="940.9" x2="970.8" y1="291.6" y2="290.9"/>
+<circle cx="970.8" cy="290.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Per-stream decode c16: 178.027</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="970.8" x2="1000.7" y1="290.9" y2="289.6"/>
+<circle cx="1000.7" cy="289.6" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Per-stream decode c16: 185.749</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="1000.7" x2="1030.6" y1="289.6" y2="290.2"/>
+<circle cx="1030.6" cy="290.2" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Per-stream decode c16: 182.437</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="1030.6" x2="1060.6" y1="290.2" y2="289.9"/>
+<circle cx="1060.6" cy="289.9" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Per-stream decode c16: 183.976</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="1060.6" x2="1090.5" y1="289.9" y2="289.7"/>
+<circle cx="1090.5" cy="289.7" fill="#d5a5f5" r="4" stroke="#d5a5f5" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Per-stream decode c16: 185.446</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="232.2" y2="232.2"/>
+<text fill="#65dfc5" font-size="15" font-weight="700" x="1107.5" y="237.2">1 stream · 533</text>
+<line stroke="#8db7ff" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="262" y2="262"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="1107.5" y="267">4 streams · 353</text>
+<line stroke="#ffbd77" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="275.5" y2="279"/>
+<text fill="#ffbd77" font-size="15" font-weight="700" x="1107.5" y="284">8 streams · 271</text>
+<line stroke="#d5a5f5" stroke-width="1.2" x1="1094.5" x2="1103.5" y1="289.7" y2="296"/>
+<text fill="#d5a5f5" font-size="15" font-weight="700" x="1107.5" y="301">16 streams · 185</text>
 </g>
 <g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="387.3">Aggregate decode</text>
-<text fill="#afc0d3" font-size="13" x="34" y="407.3">Measured output tokens/s · 8 streams</text>
-<circle cx="37.5" cy="425.32" fill="#65dfc5" r="3.5"/>
-<text fill="#65dfc5" font-size="15" font-weight="700" x="47" y="430.3">2,115</text>
+<text fill="#afc0d3" font-size="13" x="34" y="407.3">Measured output tokens/s · 16 streams</text>
+<circle cx="356.2247721354167" cy="425.32" fill="#65dfc5" r="3.5"/>
+<text fill="#65dfc5" font-size="15" font-weight="700" x="365.7" y="430.3">3,024</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="498.2" y2="498.2"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="501.7">1.5k</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="501.7">2.5k</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="484.5" y2="484.5"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="488">2.75k</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="470.7" y2="470.7"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="474.2">2k</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="474.2">3k</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="457" y2="457"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="460.5">3.25k</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="443.3" y2="443.3"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="446.8">2.5k</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="516.2">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="189.8" y="516.2">r10</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="291.9" y="516.2">r16</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="516.2">r23</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="211.6" x2="211.6" y1="443.3" y2="498.2">
-<title>Writing and reasoning prompts only</title>
-</line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="204.14492753623188" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="211.6" y="454.8">2</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="328.4" x2="328.4" y1="443.3" y2="498.2">
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="446.8">3.5k</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="516.2">2026-12-05</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="181.6" y="516.2">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="300.1" y="516.2">2026-12-08</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="516.2">r25</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="334.6" x2="334.6" y1="443.3" y2="498.2">
 <title>Recorded benchmark workload changed</title>
 </line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="320.89855072463774" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="328.4" y="454.8">4</text>
-<circle cx="73" cy="490.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>Day 0 · 2026-12-05 UTC · Aggregate decode : 1636.66 · Mixed prompts</title>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="327.12254901960785" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="334.6" y="454.8">2</text>
+<circle cx="82.9" cy="484.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Aggregate decode : 2750.091</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="73" x2="87.6" y1="490.7" y2="476.1"/>
-<circle cx="87.6" cy="476.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Aggregate decode : 1901.387 · Mixed prompts</title>
+<circle cx="92.7" cy="469.8" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3017.27</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="87.6" x2="102.2" y1="476.1" y2="468.9"/>
-<circle cx="102.2" cy="468.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Aggregate decode : 2034.14 · Mixed prompts</title>
+<circle cx="102.6" cy="464.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Aggregate decode : 3116.417</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="102.2" x2="116.8" y1="468.9" y2="465.2"/>
-<circle cx="116.8" cy="465.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Aggregate decode : 2100.434 · Mixed prompts</title>
+<circle cx="112.5" cy="478.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Aggregate decode : 2863.401</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="116.8" x2="131.4" y1="465.2" y2="454.9"/>
-<circle cx="131.4" cy="454.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Aggregate decode : 2288.556 · Mixed prompts</title>
+<circle cx="122.4" cy="467.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Aggregate decode : 3061.576</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="131.4" x2="146" y1="454.9" y2="453.2"/>
-<circle cx="146" cy="453.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Aggregate decode : 2320.287 · Mixed prompts</title>
+<circle cx="132.2" cy="457.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Aggregate decode : 3249.421</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="146" x2="160.6" y1="453.2" y2="445.3"/>
-<circle cx="160.6" cy="445.3" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Aggregate decode : 2463.276 · Mixed prompts</title>
+<circle cx="142.1" cy="452.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3340.473</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="160.6" x2="175.2" y1="445.3" y2="445.5"/>
-<circle cx="175.2" cy="445.5" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Aggregate decode : 2460.646 · Mixed prompts</title>
+<circle cx="152" cy="454.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3297.116</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="175.2" x2="189.8" y1="445.5" y2="447.8"/>
-<circle cx="189.8" cy="447.8" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Aggregate decode : 2417.784 · Mixed prompts</title>
+<circle cx="161.9" cy="449.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Aggregate decode : 3379.616</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="189.8" x2="204.3" y1="447.8" y2="447.8"/>
-<circle cx="204.3" cy="447.8" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Aggregate decode : 2418.909 · Mixed prompts</title>
+<circle cx="171.7" cy="461.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Aggregate decode : 3170.268</title>
 </circle>
-<circle cx="218.9" cy="464.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Aggregate decode : 2115.486 · Writing and reasoning prompts only</title>
+<circle cx="181.6" cy="444.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3475.247</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="218.9" x2="233.5" y1="464.4" y2="465.9"/>
-<circle cx="233.5" cy="465.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Aggregate decode : 2088.162 · Writing and reasoning prompts only</title>
+<circle cx="191.5" cy="449.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3392.876</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="233.5" x2="248.1" y1="465.9" y2="465.4"/>
-<circle cx="248.1" cy="465.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Aggregate decode : 2096.77 · Writing and reasoning prompts only</title>
+<circle cx="201.3" cy="449.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3395.033</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="248.1" x2="262.7" y1="465.4" y2="465.9"/>
-<circle cx="262.7" cy="465.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Aggregate decode : 2087.987 · Writing and reasoning prompts only</title>
+<circle cx="211.2" cy="448.5" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3406.116</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="262.7" x2="277.3" y1="465.9" y2="469.7"/>
-<circle cx="277.3" cy="469.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Aggregate decode : 2018.531 · Writing and reasoning prompts only</title>
+<circle cx="221.1" cy="447.6" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Aggregate decode : 3422.442</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="277.3" x2="291.9" y1="469.7" y2="467.5"/>
-<circle cx="291.9" cy="467.5" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Aggregate decode : 2059.167 · Writing and reasoning prompts only</title>
+<circle cx="231" cy="449.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Aggregate decode : 3383.537</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="291.9" x2="306.5" y1="467.5" y2="470.7"/>
-<circle cx="306.5" cy="470.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Aggregate decode : 1999.862 · Writing and reasoning prompts only</title>
+<circle cx="240.8" cy="448" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Aggregate decode : 3415.448</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="306.5" x2="321.1" y1="470.7" y2="469.6"/>
-<circle cx="321.1" cy="469.6" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Aggregate decode : 2021.443 · Writing and reasoning prompts only</title>
+<circle cx="250.7" cy="448.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Aggregate decode : 3413.561</title>
 </circle>
-<circle cx="335.7" cy="472.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Aggregate decode : 1972.625 · Writing and reasoning prompts only</title>
+<circle cx="260.6" cy="475.3" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Aggregate decode : 2916.955</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="335.7" x2="350.3" y1="472.2" y2="465.1"/>
-<circle cx="350.3" cy="465.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Aggregate decode : 2103.237 · Writing and reasoning prompts only</title>
+<circle cx="270.5" cy="475.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Aggregate decode : 2918.435</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="350.3" x2="364.9" y1="465.1" y2="467.9"/>
-<circle cx="364.9" cy="467.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Aggregate decode : 2051.294 · Writing and reasoning prompts only</title>
+<circle cx="280.3" cy="472.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Aggregate decode : 2974.63</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="364.9" x2="379.5" y1="467.9" y2="463.2"/>
-<circle cx="379.5" cy="463.2" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Aggregate decode : 2138.092 · Writing and reasoning prompts only</title>
+<circle cx="290.2" cy="474.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Aggregate decode : 2939.348</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="379.5" x2="394.1" y1="463.2" y2="466.8"/>
-<circle cx="394.1" cy="466.8" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Aggregate decode : 2071.291 · Writing and reasoning prompts only</title>
+<circle cx="300.1" cy="482" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Aggregate decode : 2794.897</title>
 </circle>
-<line stroke="#65dfc5" stroke-width="2.1" x1="394.1" x2="408.7" y1="466.8" y2="464.4"/>
-<circle cx="408.7" cy="464.4" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Aggregate decode : 2115.42 · Writing and reasoning prompts only</title>
+<circle cx="309.9" cy="477.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Aggregate decode : 2879.034</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="309.9" x2="319.8" y1="477.4" y2="480"/>
+<circle cx="319.8" cy="480" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Aggregate decode : 2830.982</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="319.8" x2="329.7" y1="480" y2="474.7"/>
+<circle cx="329.7" cy="474.7" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Aggregate decode : 2927.585</title>
+</circle>
+<circle cx="339.6" cy="474.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Aggregate decode : 2933.661</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="339.6" x2="349.4" y1="474.4" y2="478.3"/>
+<circle cx="349.4" cy="478.3" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Aggregate decode : 2861.583</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="349.4" x2="359.3" y1="478.3" y2="477.6"/>
+<circle cx="359.3" cy="477.6" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Aggregate decode : 2874.318</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="359.3" x2="369.2" y1="477.6" y2="472.6"/>
+<circle cx="369.2" cy="472.6" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Aggregate decode : 2966.5</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="369.2" x2="379" y1="472.6" y2="470.1"/>
+<circle cx="379" cy="470.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Aggregate decode : 3010.863</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="379" x2="388.9" y1="470.1" y2="468.1"/>
+<circle cx="388.9" cy="468.1" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Aggregate decode : 3047.449</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="388.9" x2="398.8" y1="468.1" y2="469.9"/>
+<circle cx="398.8" cy="469.9" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Aggregate decode : 3015.655</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="398.8" x2="408.7" y1="469.9" y2="469.4"/>
+<circle cx="408.7" cy="469.4" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Aggregate decode : 3023.603</title>
 </circle>
 </g>
 <g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="387.3">Time to first token</text>
 <text fill="#afc0d3" font-size="13" x="452.7" y="407.3">Milliseconds · 16 streams</text>
-<circle cx="456.1666666666667" cy="425.32" fill="#ffbd77" r="3.5"/>
-<text fill="#ffbd77" font-size="15" font-weight="700" x="465.7" y="430.3">p50  139</text>
-<circle cx="544.9415690104167" cy="425.32" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="554.4" y="430.3">p99  1,437</text>
+<circle cx="640.9720052083334" cy="425.32" fill="#ffbd77" r="3.5"/>
+<text fill="#ffbd77" font-size="15" font-weight="700" x="650.5" y="430.3">p50  132</text>
+<circle cx="736.7469075520834" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="746.2" y="430.3">p99  1,337</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="498.2" y2="498.2"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="501.7">0</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="484.5" y2="484.5"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="488">500</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="470.7" y2="470.7"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="474.2">1k</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="457" y2="457"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="460.5">1.5k</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="443.3" y2="443.3"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="446.8">2k</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="491.7" y="516.2">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="608.4" y="516.2">r10</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="710.6" y="516.2">r16</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="827.3" y="516.2">r23</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="630.3" x2="630.3" y1="443.3" y2="498.2">
-<title>Writing and reasoning prompts only</title>
-</line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="622.8115942028986" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="630.3" y="454.8">2</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="747.1" x2="747.1" y1="443.3" y2="498.2">
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="491.7" y="516.2">2026-12-05</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="600.3" y="516.2">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="718.7" y="516.2">2026-12-08</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="827.3" y="516.2">r25</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="753.3" x2="753.3" y1="443.3" y2="498.2">
 <title>Recorded benchmark workload changed</title>
 </line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="739.5652173913044" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="747.1" y="454.8">4</text>
-<circle cx="506.3" cy="492" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Time to first token p50: 226 · Mixed prompts</title>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="745.7892156862745" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="753.3" y="454.8">2</text>
+<circle cx="501.5" cy="492" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Time to first token p50: 226</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="506.3" x2="520.9" y1="492" y2="491.9"/>
-<circle cx="520.9" cy="491.9" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Time to first token p50: 228 · Mixed prompts</title>
+<circle cx="511.4" cy="493" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 189</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="520.9" x2="535.4" y1="491.9" y2="489.7"/>
-<circle cx="535.4" cy="489.7" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Time to first token p50: 308 · Mixed prompts</title>
+<circle cx="521.3" cy="491.9" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Time to first token p50: 228</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="535.4" x2="550" y1="489.7" y2="491.6"/>
-<circle cx="550" cy="491.6" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Time to first token p50: 238 · Mixed prompts</title>
+<circle cx="531.2" cy="489.7" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Time to first token p50: 308</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="550" x2="564.6" y1="491.6" y2="494.1"/>
-<circle cx="564.6" cy="494.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Time to first token p50: 149 · Mixed prompts</title>
+<circle cx="541" cy="491.6" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Time to first token p50: 238</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="564.6" x2="579.2" y1="494.1" y2="494"/>
-<circle cx="579.2" cy="494" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Time to first token p50: 151 · Mixed prompts</title>
+<circle cx="550.9" cy="494.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Time to first token p50: 149</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="579.2" x2="593.8" y1="494" y2="494.2"/>
-<circle cx="593.8" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Time to first token p50: 146 · Mixed prompts</title>
+<circle cx="560.8" cy="491.9" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 229</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="593.8" x2="608.4" y1="494.2" y2="492.2"/>
-<circle cx="608.4" cy="492.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Time to first token p50: 219 · Mixed prompts</title>
+<circle cx="570.6" cy="491.8" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 233</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="608.4" x2="623" y1="492.2" y2="492.1"/>
-<circle cx="623" cy="492.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Time to first token p50: 221 · Mixed prompts</title>
+<circle cx="580.5" cy="494" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Time to first token p50: 151</title>
 </circle>
-<circle cx="637.6" cy="493.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Time to first token p50: 180 · Writing and reasoning prompts only</title>
+<circle cx="590.4" cy="492.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Time to first token p50: 222</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="637.6" x2="652.2" y1="493.2" y2="494.4"/>
-<circle cx="652.2" cy="494.4" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Time to first token p50: 136 · Writing and reasoning prompts only</title>
+<circle cx="600.3" cy="493.8" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 160</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="652.2" x2="666.8" y1="494.4" y2="491.9"/>
-<circle cx="666.8" cy="491.9" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Time to first token p50: 228 · Writing and reasoning prompts only</title>
+<circle cx="610.1" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 146</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="666.8" x2="681.4" y1="491.9" y2="494.2"/>
-<circle cx="681.4" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Time to first token p50: 143 · Writing and reasoning prompts only</title>
+<circle cx="620" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 144</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="681.4" x2="696" y1="494.2" y2="494.2"/>
-<circle cx="696" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Time to first token p50: 143 · Writing and reasoning prompts only</title>
+<circle cx="629.9" cy="494.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 149</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="696" x2="710.6" y1="494.2" y2="494.2"/>
-<circle cx="710.6" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Time to first token p50: 144 · Writing and reasoning prompts only</title>
+<circle cx="639.8" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Time to first token p50: 146</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="710.6" x2="725.2" y1="494.2" y2="494.3"/>
-<circle cx="725.2" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Time to first token p50: 141 · Writing and reasoning prompts only</title>
+<circle cx="649.6" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p50: 144</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="725.2" x2="739.8" y1="494.3" y2="494.2"/>
-<circle cx="739.8" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Time to first token p50: 143 · Writing and reasoning prompts only</title>
+<circle cx="659.5" cy="492.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Time to first token p50: 219</title>
 </circle>
-<circle cx="754.4" cy="492" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Time to first token p50: 224 · Writing and reasoning prompts only</title>
+<circle cx="669.4" cy="492.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Time to first token p50: 221</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="754.4" x2="769" y1="492" y2="494.3"/>
-<circle cx="769" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Time to first token p50: 142 · Writing and reasoning prompts only</title>
+<circle cx="679.2" cy="493.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Time to first token p50: 180</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="769" x2="783.6" y1="494.3" y2="494.3"/>
-<circle cx="783.6" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Time to first token p50: 142 · Writing and reasoning prompts only</title>
+<circle cx="689.1" cy="494.4" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Time to first token p50: 136</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="783.6" x2="798.1" y1="494.3" y2="494.3"/>
-<circle cx="798.1" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Time to first token p50: 140 · Writing and reasoning prompts only</title>
+<circle cx="699" cy="491.9" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Time to first token p50: 228</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="798.1" x2="812.7" y1="494.3" y2="492.1"/>
-<circle cx="812.7" cy="492.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Time to first token p50: 221 · Writing and reasoning prompts only</title>
+<circle cx="708.9" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Time to first token p50: 143</title>
 </circle>
-<line stroke="#ffbd77" stroke-width="2.1" x1="812.7" x2="827.3" y1="492.1" y2="494.3"/>
-<circle cx="827.3" cy="494.3" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Time to first token p50: 139 · Writing and reasoning prompts only</title>
+<circle cx="718.7" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Time to first token p50: 143</title>
 </circle>
-<circle cx="506.3" cy="457.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Time to first token p99: 1491 · Mixed prompts</title>
+<circle cx="728.6" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Time to first token p50: 144</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="506.3" x2="520.9" y1="457.3" y2="458.7"/>
-<circle cx="520.9" cy="458.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Time to first token p99: 1440 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="728.6" x2="738.5" y1="494.2" y2="494.3"/>
+<circle cx="738.5" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Time to first token p50: 141</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="520.9" x2="535.4" y1="458.7" y2="459.3"/>
-<circle cx="535.4" cy="459.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Time to first token p99: 1416 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="738.5" x2="748.4" y1="494.3" y2="494.2"/>
+<circle cx="748.4" cy="494.2" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Time to first token p50: 143</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="535.4" x2="550" y1="459.3" y2="457.9"/>
-<circle cx="550" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Time to first token p99: 1469 · Mixed prompts</title>
+<circle cx="758.2" cy="492" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Time to first token p50: 224</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="550" x2="564.6" y1="457.9" y2="459.8"/>
-<circle cx="564.6" cy="459.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Time to first token p99: 1398 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="758.2" x2="768.1" y1="492" y2="494.3"/>
+<circle cx="768.1" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Time to first token p50: 142</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="564.6" x2="579.2" y1="459.8" y2="458.6"/>
-<circle cx="579.2" cy="458.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Time to first token p99: 1443 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="768.1" x2="778" y1="494.3" y2="494.3"/>
+<circle cx="778" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Time to first token p50: 142</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="579.2" x2="593.8" y1="458.6" y2="458.6"/>
-<circle cx="593.8" cy="458.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Time to first token p99: 1443 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="778" x2="787.8" y1="494.3" y2="494.3"/>
+<circle cx="787.8" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Time to first token p50: 140</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="593.8" x2="608.4" y1="458.6" y2="459.7"/>
-<circle cx="608.4" cy="459.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Time to first token p99: 1401 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="787.8" x2="797.7" y1="494.3" y2="492.1"/>
+<circle cx="797.7" cy="492.1" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Time to first token p50: 221</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="608.4" x2="623" y1="459.7" y2="459.8"/>
-<circle cx="623" cy="459.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Time to first token p99: 1398 · Mixed prompts</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="797.7" x2="807.6" y1="492.1" y2="494.3"/>
+<circle cx="807.6" cy="494.3" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Time to first token p50: 139</title>
 </circle>
-<circle cx="637.6" cy="459.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Time to first token p99: 1411 · Writing and reasoning prompts only</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="807.6" x2="817.5" y1="494.3" y2="492"/>
+<circle cx="817.5" cy="492" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Time to first token p50: 226</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="637.6" x2="652.2" y1="459.5" y2="459.3"/>
-<circle cx="652.2" cy="459.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Time to first token p99: 1417 · Writing and reasoning prompts only</title>
+<line stroke="#ffbd77" stroke-width="2.1" x1="817.5" x2="827.3" y1="492" y2="494.5"/>
+<circle cx="827.3" cy="494.5" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Time to first token p50: 132</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="652.2" x2="666.8" y1="459.3" y2="458.5"/>
-<circle cx="666.8" cy="458.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Time to first token p99: 1447 · Writing and reasoning prompts only</title>
+<circle cx="501.5" cy="457.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Time to first token p99: 1491</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="666.8" x2="681.4" y1="458.5" y2="458"/>
-<circle cx="681.4" cy="458" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Time to first token p99: 1463 · Writing and reasoning prompts only</title>
+<circle cx="511.4" cy="458.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1436</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="681.4" x2="696" y1="458" y2="458.2"/>
-<circle cx="696" cy="458.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Time to first token p99: 1457 · Writing and reasoning prompts only</title>
+<circle cx="521.3" cy="458.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Time to first token p99: 1440</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="696" x2="710.6" y1="458.2" y2="458.5"/>
-<circle cx="710.6" cy="458.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Time to first token p99: 1447 · Writing and reasoning prompts only</title>
+<circle cx="531.2" cy="459.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Time to first token p99: 1416</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="710.6" x2="725.2" y1="458.5" y2="458.1"/>
-<circle cx="725.2" cy="458.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Time to first token p99: 1460 · Writing and reasoning prompts only</title>
+<circle cx="541" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Time to first token p99: 1469</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="725.2" x2="739.8" y1="458.1" y2="457.9"/>
-<circle cx="739.8" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Time to first token p99: 1468 · Writing and reasoning prompts only</title>
+<circle cx="550.9" cy="459.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Time to first token p99: 1398</title>
 </circle>
-<circle cx="754.4" cy="458.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Time to first token p99: 1459 · Writing and reasoning prompts only</title>
+<circle cx="560.8" cy="459.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1426</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="754.4" x2="769" y1="458.2" y2="458.3"/>
-<circle cx="769" cy="458.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Time to first token p99: 1452 · Writing and reasoning prompts only</title>
+<circle cx="570.6" cy="458.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1438</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="769" x2="783.6" y1="458.3" y2="458.3"/>
-<circle cx="783.6" cy="458.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Time to first token p99: 1454 · Writing and reasoning prompts only</title>
+<circle cx="580.5" cy="458.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Time to first token p99: 1443</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="783.6" x2="798.1" y1="458.3" y2="458"/>
-<circle cx="798.1" cy="458" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Time to first token p99: 1463 · Writing and reasoning prompts only</title>
+<circle cx="590.4" cy="459" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Time to first token p99: 1428</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="798.1" x2="812.7" y1="458" y2="457.9"/>
-<circle cx="812.7" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Time to first token p99: 1469 · Writing and reasoning prompts only</title>
+<circle cx="600.3" cy="450.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1734</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="812.7" x2="827.3" y1="457.9" y2="458.8"/>
-<circle cx="827.3" cy="458.8" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Time to first token p99: 1437 · Writing and reasoning prompts only</title>
+<circle cx="610.1" cy="459.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1399</title>
+</circle>
+<circle cx="620" cy="459" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1429</title>
+</circle>
+<circle cx="629.9" cy="459.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1423</title>
+</circle>
+<circle cx="639.8" cy="458.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Time to first token p99: 1443</title>
+</circle>
+<circle cx="649.6" cy="458.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Time to first token p99: 1451</title>
+</circle>
+<circle cx="659.5" cy="459.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Time to first token p99: 1401</title>
+</circle>
+<circle cx="669.4" cy="459.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Time to first token p99: 1398</title>
+</circle>
+<circle cx="679.2" cy="459.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Time to first token p99: 1411</title>
+</circle>
+<circle cx="689.1" cy="459.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Time to first token p99: 1417</title>
+</circle>
+<circle cx="699" cy="458.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Time to first token p99: 1447</title>
+</circle>
+<circle cx="708.9" cy="458" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Time to first token p99: 1463</title>
+</circle>
+<circle cx="718.7" cy="458.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Time to first token p99: 1457</title>
+</circle>
+<circle cx="728.6" cy="458.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Time to first token p99: 1447</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="728.6" x2="738.5" y1="458.5" y2="458.1"/>
+<circle cx="738.5" cy="458.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Time to first token p99: 1460</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="738.5" x2="748.4" y1="458.1" y2="457.9"/>
+<circle cx="748.4" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Time to first token p99: 1468</title>
+</circle>
+<circle cx="758.2" cy="458.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Time to first token p99: 1459</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="758.2" x2="768.1" y1="458.2" y2="458.3"/>
+<circle cx="768.1" cy="458.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Time to first token p99: 1452</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="768.1" x2="778" y1="458.3" y2="458.3"/>
+<circle cx="778" cy="458.3" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Time to first token p99: 1454</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="778" x2="787.8" y1="458.3" y2="458"/>
+<circle cx="787.8" cy="458" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Time to first token p99: 1463</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="787.8" x2="797.7" y1="458" y2="457.9"/>
+<circle cx="797.7" cy="457.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Time to first token p99: 1469</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="797.7" x2="807.6" y1="457.9" y2="458.8"/>
+<circle cx="807.6" cy="458.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Time to first token p99: 1437</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="807.6" x2="817.5" y1="458.8" y2="458.5"/>
+<circle cx="817.5" cy="458.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Time to first token p99: 1448</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="817.5" x2="827.3" y1="458.5" y2="461.5"/>
+<circle cx="827.3" cy="461.5" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Time to first token p99: 1337</title>
 </circle>
 </g>
 <g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="855.3333333333334" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="871.3" y="387.3">Prefill throughput</text>
 <text fill="#afc0d3" font-size="13" x="871.3" y="407.3">Mean input tokens/s · cached appends when measured</text>
-<circle cx="874.8333333333334" cy="425.32" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="884.3" y="430.3">20,972</text>
+<circle cx="1184.0146484375" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="1193.5" y="430.3">22,637</text>
 <line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="498.2" y2="498.2"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="501.7">16k</text>
 <line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="484.5" y2="484.5"/>
@@ -770,266 +899,227 @@
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="460.5">22k</text>
 <line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="443.3" y2="443.3"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="446.8">24k</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="910.3" y="516.2">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1027.1" y="516.2">r10</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1129.2" y="516.2">r16</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1246" y="516.2">r23</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1034.4" x2="1034.4" y1="443.3" y2="498.2">
-<title>Cold prompt → cached append ramp</title>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="910.3" y="516.2">2026-12-05</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1018.9" y="516.2">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1137.4" y="516.2">2026-12-08</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1246" y="516.2">r25</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1083.1" x2="1083.1" y1="443.3" y2="498.2">
+<title>Cached append ramp</title>
 </line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="1026.8840579710145" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1034.4" y="454.8">1</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1049" x2="1049" y1="443.3" y2="498.2">
-<title>Prose append ramp · output budget 1 → 256 tokens</title>
-</line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="1041.4782608695652" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1049" y="454.8">3</text>
-<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1165.7" x2="1165.7" y1="443.3" y2="498.2">
+<rect fill="#443a2b" height="15" rx="4" width="15" x="1075.6029411764707" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1083.1" y="454.8">1</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1172" x2="1172" y1="443.3" y2="498.2">
 <title>Recorded benchmark workload changed</title>
 </line>
-<rect fill="#443a2b" height="15" rx="4" width="15" x="1158.231884057971" y="443.32"/>
-<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1165.7" y="454.8">4</text>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="1164.4558823529412" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1172" y="454.8">2</text>
 <circle cx="910.3" cy="484.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>Day 0 · 2026-12-05 UTC · Prefill throughput : 18002.746 · Cold, single prompt</title>
+<title>2026-12-05 · 2026-12-05 UTC · Prefill throughput : 18002.746</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="910.3" x2="924.9" y1="484.4" y2="454.1"/>
-<circle cx="924.9" cy="454.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>MTP · 2026-12-05 UTC · Prefill throughput : 22431.205 · Cold, single prompt</title>
+<circle cx="920.2" cy="454.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-05 · 2026-12-05 UTC · Prefill throughput : 22431.205</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="924.9" x2="939.5" y1="454.1" y2="447.6"/>
-<circle cx="939.5" cy="447.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r4 · 2026-12-06 UTC · Prefill throughput : 23376.429 · Cold, single prompt</title>
+<circle cx="930.1" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23474.785</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="939.5" x2="954.1" y1="447.6" y2="447.6"/>
-<circle cx="954.1" cy="447.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r5 · 2026-12-06 UTC · Prefill throughput : 23381.215 · Cold, single prompt</title>
+<circle cx="940" cy="447.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r4 · 2026-12-06 UTC · Prefill throughput : 23376.429</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="954.1" x2="968.7" y1="447.6" y2="446.9"/>
-<circle cx="968.7" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r6 · 2026-12-06 UTC · Prefill throughput : 23483.148 · Cold, single prompt</title>
+<circle cx="949.8" cy="447.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r5 · 2026-12-06 UTC · Prefill throughput : 23381.215</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="968.7" x2="983.3" y1="446.9" y2="447.1"/>
-<circle cx="983.3" cy="447.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · Prefill throughput : 23443.615 · Cold, single prompt</title>
+<circle cx="959.7" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r6 · 2026-12-06 UTC · Prefill throughput : 23483.148</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="983.3" x2="997.9" y1="447.1" y2="446.9"/>
-<circle cx="997.9" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · Prefill throughput : 23471.595 · Cold, single prompt</title>
+<circle cx="969.6" cy="447.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Prefill throughput : 23443.615</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="997.9" x2="1012.5" y1="446.9" y2="448.6"/>
-<circle cx="1012.5" cy="448.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · Prefill throughput : 23223.634 · Cold, single prompt</title>
+<circle cx="979.4" cy="446.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23511.709</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1012.5" x2="1027.1" y1="448.6" y2="448.4"/>
-<circle cx="1027.1" cy="448.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · Prefill throughput : 23258.982 · Cold, single prompt</title>
+<circle cx="989.3" cy="447.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23376.521</title>
 </circle>
-<circle cx="1041.7" cy="453.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Prefill throughput : 22555.453000000005 · Cold prompt → cached append ramp</title>
+<circle cx="999.2" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r8 · 2026-12-06 UTC · Prefill throughput : 23471.595</title>
 </circle>
-<circle cx="1056.3" cy="452.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r11 · 2026-12-07 UTC · Prefill throughput : 22667.928499999998 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1009.1" cy="446.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r7 · 2026-12-06 UTC · Prefill throughput : 23483.804</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1056.3" x2="1070.9" y1="452.5" y2="452.9"/>
-<circle cx="1070.9" cy="452.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Prefill throughput : 22608.928833333335 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1018.9" cy="446.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23502.612</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1070.9" x2="1085.5" y1="452.9" y2="455.7"/>
-<circle cx="1085.5" cy="455.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r13 · 2026-12-08 UTC · Prefill throughput : 22195.475333333336 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1028.8" cy="446.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23496.37</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1085.5" x2="1100.1" y1="455.7" y2="455.6"/>
-<circle cx="1100.1" cy="455.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Prefill throughput : 22212.474000000002 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1038.7" cy="446.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23504.056</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1100.1" x2="1114.7" y1="455.6" y2="458.7"/>
-<circle cx="1114.7" cy="458.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Prefill throughput : 21761.987333333334 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1048.5" cy="446.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23508.672</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1114.7" x2="1129.2" y1="458.7" y2="460.2"/>
-<circle cx="1129.2" cy="460.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Prefill throughput : 21542.5015 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1058.4" cy="448.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r9 · 2026-12-06 UTC · Prefill throughput : 23223.634</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1129.2" x2="1143.8" y1="460.2" y2="462.7"/>
-<circle cx="1143.8" cy="462.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Prefill throughput : 21166.246 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1068.3" cy="448.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-06 · 2026-12-06 UTC · Prefill throughput : 23222.64</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1143.8" x2="1158.4" y1="462.7" y2="463.1"/>
-<circle cx="1158.4" cy="463.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Prefill throughput : 21108.942833333334 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1078.2" cy="448.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r10 · 2026-12-07 UTC · Prefill throughput : 23258.982</title>
 </circle>
-<circle cx="1173" cy="465.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r18 · 2026-12-11 UTC · Prefill throughput : 20750.37157142857 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1088" cy="453.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Prefill throughput : 22555.453000000005</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1173" x2="1187.6" y1="465.6" y2="466"/>
-<circle cx="1187.6" cy="466" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r19 · 2026-12-11 UTC · Prefill throughput : 20689.969714285715 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1097.9" cy="452.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r11 · 2026-12-07 UTC · Prefill throughput : 22667.928499999998</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1187.6" x2="1202.2" y1="466" y2="465.5"/>
-<circle cx="1202.2" cy="465.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r20 · 2026-12-12 UTC · Prefill throughput : 20760.34957142857 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1107.8" cy="452.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r12 · 2026-12-07 UTC · Prefill throughput : 22608.928833333335</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1202.2" x2="1216.8" y1="465.5" y2="464"/>
-<circle cx="1216.8" cy="464" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r21 · 2026-12-13 UTC · Prefill throughput : 20977.454285714284 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1117.7" cy="455.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r13 · 2026-12-08 UTC · Prefill throughput : 22195.475333333336</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1216.8" x2="1231.4" y1="464" y2="464.2"/>
-<circle cx="1231.4" cy="464.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r22 · 2026-12-13 UTC · Prefill throughput : 20956.63285714286 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1127.5" cy="455.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r14 · 2026-12-08 UTC · Prefill throughput : 22212.474000000002</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="1231.4" x2="1246" y1="464.2" y2="464.1"/>
-<circle cx="1246" cy="464.1" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
-<title>r23 · 2026-12-13 UTC · Prefill throughput : 20971.986142857146 · Prose append ramp · output budget 1 → 256 tokens</title>
+<circle cx="1137.4" cy="458.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · Prefill throughput : 21761.987333333334</title>
+</circle>
+<circle cx="1147.3" cy="460.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r16 · 2026-12-09 UTC · Prefill throughput : 21542.5015</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1147.3" x2="1157.1" y1="460.2" y2="462.7"/>
+<circle cx="1157.1" cy="462.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r17-main · 2026-12-09 UTC · Prefill throughput : 21166.246</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1157.1" x2="1167" y1="462.7" y2="463.1"/>
+<circle cx="1167" cy="463.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r17 · 2026-12-10 UTC · Prefill throughput : 21108.942833333334</title>
+</circle>
+<circle cx="1176.9" cy="465.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r18 · 2026-12-11 UTC · Prefill throughput : 20750.37157142857</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1176.9" x2="1186.8" y1="465.6" y2="466"/>
+<circle cx="1186.8" cy="466" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r19 · 2026-12-11 UTC · Prefill throughput : 20689.969714285715</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1186.8" x2="1196.6" y1="466" y2="465.5"/>
+<circle cx="1196.6" cy="465.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r20 · 2026-12-12 UTC · Prefill throughput : 20760.34957142857</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1196.6" x2="1206.5" y1="465.5" y2="464"/>
+<circle cx="1206.5" cy="464" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r21 · 2026-12-13 UTC · Prefill throughput : 20977.454285714284</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1206.5" x2="1216.4" y1="464" y2="464.2"/>
+<circle cx="1216.4" cy="464.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r22 · 2026-12-13 UTC · Prefill throughput : 20956.63285714286</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1216.4" x2="1226.3" y1="464.2" y2="464.1"/>
+<circle cx="1226.3" cy="464.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r23 · 2026-12-13 UTC · Prefill throughput : 20971.986142857146</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1226.3" x2="1236.1" y1="464.1" y2="463.7"/>
+<circle cx="1236.1" cy="463.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · Prefill throughput : 21024.645</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="1236.1" x2="1246" y1="463.7" y2="452.7"/>
+<circle cx="1246" cy="452.7" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · Prefill throughput : 22637.301428571427</title>
 </circle>
 </g>
 <g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="536.16"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="565.2">KV capacity</text>
 <text fill="#afc0d3" font-size="13" x="34" y="585.2">Million GPU KV tokens</text>
-<circle cx="37.5" cy="603.16" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="47" y="608.2">3.19M</text>
+<circle cx="352.8263346354167" cy="603.16" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="362.3" y="608.2">3.22M</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="676" y2="676"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="679.5">1</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="679.5">2.8</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="657.7" y2="657.7"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="661.2">2</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="661.2">3</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="639.4" y2="639.4"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="642.9">3</text>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="642.9">3.2</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="621.2" y2="621.2"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="624.7">4</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="694">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="189.8" y="694">r10</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="291.9" y="694">r16</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="694">r23</text>
-<circle cx="146" cy="662.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r7 · 2026-12-06 UTC · KV capacity : 1.73015</title>
-</circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="146" x2="160.6" y1="662.7" y2="662.7"/>
-<circle cx="160.6" cy="662.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r8 · 2026-12-06 UTC · KV capacity : 1.73015</title>
-</circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="160.6" x2="175.2" y1="662.7" y2="646.5"/>
-<circle cx="175.2" cy="646.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r9 · 2026-12-06 UTC · KV capacity : 2.611521</title>
-</circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="175.2" x2="189.8" y1="646.5" y2="646.4"/>
-<circle cx="189.8" cy="646.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r10 · 2026-12-07 UTC · KV capacity : 2.620023</title>
-</circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="189.8" x2="204.3" y1="646.4" y2="634.8"/>
-<circle cx="204.3" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="624.7">3.4</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="694">2026-12-05</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="181.6" y="694">2026-12-06</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="300.1" y="694">2026-12-08</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="694">r25</text>
+<circle cx="250.7" cy="634.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r11 · 2026-12-07 UTC · KV capacity : 3.253048</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="204.3" x2="218.9" y1="634.8" y2="634.8"/>
-<circle cx="218.9" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="250.7" x2="260.6" y1="634.6" y2="634.6"/>
+<circle cx="260.6" cy="634.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r11 · 2026-12-07 UTC · KV capacity : 3.253048</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="218.9" x2="233.5" y1="634.8" y2="634.8"/>
-<circle cx="233.5" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="260.6" x2="270.5" y1="634.6" y2="634.6"/>
+<circle cx="270.5" cy="634.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r12 · 2026-12-07 UTC · KV capacity : 3.253048</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="233.5" x2="248.1" y1="634.8" y2="634.8"/>
-<circle cx="248.1" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="270.5" x2="280.3" y1="634.6" y2="634.8"/>
+<circle cx="280.3" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r13 · 2026-12-08 UTC · KV capacity : 3.251289</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="248.1" x2="262.7" y1="634.8" y2="634.8"/>
-<circle cx="262.7" cy="634.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="280.3" x2="290.2" y1="634.8" y2="634.6"/>
+<circle cx="290.2" cy="634.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r14 · 2026-12-08 UTC · KV capacity : 3.253048</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="262.7" x2="277.3" y1="634.8" y2="642.7"/>
-<circle cx="277.3" cy="642.7" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · KV capacity : 2.823765</title>
+<line stroke="#8db7ff" stroke-width="2.1" x1="290.2" x2="300.1" y1="634.6" y2="673.8"/>
+<circle cx="300.1" cy="673.8" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>2026-12-08 · 2026-12-08 UTC · KV capacity : 2.823765</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="277.3" x2="291.9" y1="642.7" y2="642.5"/>
-<circle cx="291.9" cy="642.5" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="300.1" x2="309.9" y1="673.8" y2="672.9"/>
+<circle cx="309.9" cy="672.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r16 · 2026-12-09 UTC · KV capacity : 2.833989</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="291.9" x2="306.5" y1="642.5" y2="642"/>
-<circle cx="306.5" cy="642" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="309.9" x2="319.8" y1="672.9" y2="670.6"/>
+<circle cx="319.8" cy="670.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r17-main · 2026-12-09 UTC · KV capacity : 2.858786</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="306.5" x2="321.1" y1="642" y2="642"/>
-<circle cx="321.1" cy="642" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="319.8" x2="329.7" y1="670.6" y2="670.6"/>
+<circle cx="329.7" cy="670.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r17 · 2026-12-10 UTC · KV capacity : 2.858786</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="321.1" x2="335.7" y1="642" y2="636"/>
-<circle cx="335.7" cy="636" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="329.7" x2="339.6" y1="670.6" y2="640.6"/>
+<circle cx="339.6" cy="640.6" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r18 · 2026-12-11 UTC · KV capacity : 3.187275</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="335.7" x2="350.3" y1="636" y2="635.9"/>
-<circle cx="350.3" cy="635.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="339.6" x2="349.4" y1="640.6" y2="640.1"/>
+<circle cx="349.4" cy="640.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r19 · 2026-12-11 UTC · KV capacity : 3.19321</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="350.3" x2="364.9" y1="635.9" y2="635.9"/>
-<circle cx="364.9" cy="635.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="349.4" x2="359.3" y1="640.1" y2="640.1"/>
+<circle cx="359.3" cy="640.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r20 · 2026-12-12 UTC · KV capacity : 3.19321</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="364.9" x2="379.5" y1="635.9" y2="635.9"/>
-<circle cx="379.5" cy="635.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="359.3" x2="369.2" y1="640.1" y2="640.1"/>
+<circle cx="369.2" cy="640.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r21 · 2026-12-13 UTC · KV capacity : 3.19321</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="379.5" x2="394.1" y1="635.9" y2="635.9"/>
-<circle cx="394.1" cy="635.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="369.2" x2="379" y1="640.1" y2="640.2"/>
+<circle cx="379" cy="640.2" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r22 · 2026-12-13 UTC · KV capacity : 3.191232</title>
 </circle>
-<line stroke="#8db7ff" stroke-width="2.1" x1="394.1" x2="408.7" y1="635.9" y2="635.9"/>
-<circle cx="408.7" cy="635.9" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<line stroke="#8db7ff" stroke-width="2.1" x1="379" x2="388.9" y1="640.2" y2="640.1"/>
+<circle cx="388.9" cy="640.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
 <title>r23 · 2026-12-13 UTC · KV capacity : 3.19321</title>
 </circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="388.9" x2="398.8" y1="640.1" y2="639.9"/>
+<circle cx="398.8" cy="639.9" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r24 · 2026-12-13 UTC · KV capacity : 3.195189</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="398.8" x2="408.7" y1="639.9" y2="637.9"/>
+<circle cx="408.7" cy="637.9" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>r25 · 2026-12-18 UTC · KV capacity : 3.216952</title>
+</circle>
 </g>
-<g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="536.16"/>
-<text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="565.2">Divergence from reference</text>
-<text fill="#afc0d3" font-size="13" x="452.7" y="585.2">Mean KL · nats · lower is better</text>
-<circle cx="456.1666666666667" cy="603.16" fill="#d5a5f5" r="3.5"/>
-<text fill="#d5a5f5" font-size="15" font-weight="700" x="465.7" y="608.2">—</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="676" y2="676"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="679.5">0.035</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="657.7" y2="657.7"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="661.2">0.04</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="639.4" y2="639.4"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="642.9">0.045</text>
-<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="621.2" y2="621.2"/>
-<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="624.7">0.05</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="491.7" y="694">Day 0</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="608.4" y="694">r10</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="710.6" y="694">r16</text>
-<text fill="#afc0d3" font-size="12" text-anchor="middle" x="827.3" y="694">r23</text>
-<circle cx="652.2" cy="630.3" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r12 · 2026-12-07 UTC · Divergence from reference : 0.047509498096047084</title>
-</circle>
-<circle cx="681.4" cy="637.6" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r14 · 2026-12-08 UTC · Divergence from reference : 0.04551455474597689</title>
-</circle>
-<line stroke="#d5a5f5" stroke-width="2.1" x1="681.4" x2="696" y1="637.6" y2="666.7"/>
-<circle cx="696" cy="666.7" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r15 · 2026-12-08 UTC · Divergence from reference : 0.03755415755290053</title>
-</circle>
-<line stroke="#d5a5f5" stroke-width="2.1" x1="696" x2="710.6" y1="666.7" y2="666.7"/>
-<circle cx="710.6" cy="666.7" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r16 · 2026-12-09 UTC · Divergence from reference : 0.03755415755290053</title>
-</circle>
-<line stroke="#d5a5f5" stroke-width="2.1" x1="710.6" x2="725.2" y1="666.7" y2="663.8"/>
-<circle cx="725.2" cy="663.8" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r17-main · 2026-12-09 UTC · Divergence from reference : 0.038338222076024685</title>
-</circle>
-<line stroke="#d5a5f5" stroke-width="2.1" x1="725.2" x2="739.8" y1="663.8" y2="663.8"/>
-<circle cx="739.8" cy="663.8" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
-<title>r17 · 2026-12-10 UTC · Divergence from reference : 0.038338222076024685</title>
-</circle>
-</g>
-<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="855.3333333333334" y="536.16"/>
-<text fill="#f0f3f6" font-size="16" font-weight="700" x="871.3" y="562.2">Benchmark changes</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="572.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="584.7">1</text>
-<text fill="#f0f3f6" font-size="13" x="894.3" y="584.2">r11 · Cold prompt → cached append ramp</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="596.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="608.7">2</text>
-<text fill="#f0f3f6" font-size="13" x="894.3" y="608.2">r11 · Writing and reasoning prompts only</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="620.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="632.7">3</text>
-<text fill="#f0f3f6" font-size="13" x="894.3" y="632.2">r11 · Prose append ramp · output budget 1 → 256</text>
-<text fill="#f0f3f6" font-size="13" x="894.3" y="649.2">tokens</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="661.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="673.7">4</text>
-<text fill="#f0f3f6" font-size="13" x="894.3" y="673.2">r18 · Recorded benchmark workload changed</text>
+<text fill="#f0f3f6" font-size="16" font-weight="700" x="452.7" y="562.2">Benchmark changes</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="572.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="584.7">1</text>
+<text fill="#f0f3f6" font-size="13" x="475.7" y="584.2">r11 · Cached append ramp</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="596.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="608.7">2</text>
+<text fill="#f0f3f6" font-size="13" x="475.7" y="608.2">r18 · Recorded benchmark workload changed</text>
 </svg>

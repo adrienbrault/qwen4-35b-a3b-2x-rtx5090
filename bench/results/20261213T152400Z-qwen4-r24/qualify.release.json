@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "r24",
+  "description": "1-CTA CUDA moe_align_block_size with PDL + M=8/16 Triton split-K + GPU 0 +120 MHz SM clock equalization (3,015.7 floor@c16, 2,879.1 floor-long@c16, 2,155.1 floor@c8, 84/84 gate)"
+}
